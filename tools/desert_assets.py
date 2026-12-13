@@ -295,7 +295,7 @@ def scorpion_animations():
     for side, s in SC_SIDES:
         spread.update({f"arm_{side}": [0, 20 * s, 0], f"finger_{side}": [0, -12 * s, 0]})
     up = dict(windup, **spread)
-    allb = set(down) | set(up)
+    allb = sorted(set(down) | set(up))
     pad = lambda d: {b: d.get(b, [0, 0, 0]) for b in allb}
     A["emerge"] = {"loop": "hold_on_last_frame", "animation_length": 0.7, "bones": frames(
         (0.0, pad(down), {"root": [0, -SINK, 0]}),

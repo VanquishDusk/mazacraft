@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:mummy_pharaoh",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "wraps0": "textures/entity/mazacraft/mummy_pharaoh_0",
+        "wraps1": "textures/entity/mazacraft/mummy_pharaoh_1",
+        "wraps2": "textures/entity/mazacraft/mummy_pharaoh_2",
+        "wraps3": "textures/entity/mazacraft/mummy_pharaoh_3",
+        "wraps4": "textures/entity/mazacraft/mummy_pharaoh_4"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.mummy_pharaoh"
+      },
+      "animations": {
+        "walk": "animation.mazacraft.mummy_pharaoh.walk",
+        "look_at_target": "animation.mazacraft.mummy_pharaoh.look_at_target",
+        "tatters": "animation.mazacraft.mummy_pharaoh.tatters",
+        "hide_lash": "animation.mazacraft.mummy_pharaoh.hide_lash",
+        "rise": "animation.mazacraft.mummy_pharaoh.rise",
+        "swipe": "animation.mazacraft.mummy_pharaoh.swipe",
+        "lash_windup": "animation.mazacraft.mummy_pharaoh.lash_windup",
+        "lash": "animation.mazacraft.mummy_pharaoh.lash",
+        "summon": "animation.mazacraft.mummy_pharaoh.summon",
+        "stagger": "animation.mazacraft.mummy_pharaoh.stagger",
+        "enrage": "animation.mazacraft.mummy_pharaoh.enrage",
+        "die": "animation.mazacraft.mummy_pharaoh.die",
+        "pose": "controller.animation.mazacraft.mummy_pharaoh.pose"
+      },
+      "scripts": {
+        "animate": [
+          "tatters",
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.mummy_pharaoh"
+      ]
+    }
+  }
+}

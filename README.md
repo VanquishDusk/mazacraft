@@ -1,11 +1,11 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V10** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V11** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V10.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V11.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
-Tents, pillager cities, oases and desert shrines only appear in **newly generated chunks**, so use a new world or explore new land.
+Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
 Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 
@@ -59,6 +59,24 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   - **Desert Shrine:** a half-buried sandstone ruin with a crypt and a loot chest,
     guarded by buried scorpions.
 
+- **The Great Pyramid** (V11): one huge pyramid per desert region, very rare, built into
+  the dunes.
+  - **Inside:** passages and chambers laid out like the real Great Pyramid: the
+    Descending and Ascending Passages with granite plugs and a robbers' tunnel, the
+    Grand Gallery, the Queen's and King's chambers, relieving chambers, air shafts, the
+    Well and the Subterranean Chamber with its pit.
+  - **The Pharaoh's Hall:** deep below, a vast pillared hall with a starry ceiling, and
+    the boss's sarcophagus on a dais.
+  - **Mummy Pharaoh:** an easy boss, made for iron gear before the Wither. Get close to
+    the sarcophagus to wake it.
+    - Its four **canopic jars** shield it, each soaking up a fifth of every hit. Smash
+      them and its bandages tear away; with all four broken it gets angry and faster.
+    - Fire burns it badly.
+    - It lashes its bandages at you to drag you in (step sideways, or keep a column
+      between you), and calls up **scarabs** out of the sand.
+    - Beat it for the **Khopesh**, a hooked bronze sword, and the treasure vault behind
+      the false door.
+
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
@@ -97,6 +115,10 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   fog, and the icons and hat model for his rewards
 - `tools/city_assets.py` – the pillager city's building pieces (also writes
   `scripts/city/pieces.js`)
+- `tools/desert_assets.py` – the scorpion, fennec fox, antivenom, desert particles and the
+  desert sites' worldgen markers
+- `tools/pyramid_assets.py` – the Mummy Pharaoh, canopic jars, scarab and Khopesh (models,
+  textures, animations, particles) and the pyramid's worldgen marker
 
 ![Scorpion: walking, winding up, stinging, buried, glowing at night](docs/scorpion.png)
 
@@ -105,3 +127,11 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 ![Oasis](docs/oasis.png)
 
 ![Desert Shrine](docs/desert_shrine.png) ![Desert Shrine crypt (cut away)](docs/desert_shrine_crypt.png)
+
+![The Great Pyramid (preview rendered from the build simulation)](docs/pyramid.png)
+
+![The pyramid cut away: passages, the King's Chamber, and the Pharaoh's Hall far below](docs/pyramid_cutaway.png)
+
+![The Pharaoh's Hall from the balcony](docs/pyramid_hall.png)
+
+![Mummy Pharaoh: rising, walking, winding up the lash, calling scarabs, enraged with its bandages torn; the four canopic jars and a scarab](docs/mummy_pharaoh.png)

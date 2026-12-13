@@ -1,5 +1,115 @@
 # Changelog
 
+## V11
+The Great Pyramid, and the boss who sleeps under it: the Mummy Pharaoh.
+
+- **The Great Pyramid** (new mega structure, deserts):
+  - **Rare and alone:** pyramids are at least 1600 blocks apart, so a desert gets one
+    at most. Each one also keeps well clear of oases and shrines. Only in **newly
+    generated chunks**.
+  - **Outside:** a huge pyramid about 80 blocks wide and 40 high. It is cased in smooth
+    sandstone stairs that step up its faces, worn away in patches, with a gold
+    capstone on top.
+  - **Fitting the land:** it is built the same way as the oases and shrines:
+    - It stands on a levelled sand plaza at the median height of the desert around it.
+    - The plaza slopes back down to the dunes, and sand drifts pile up against the
+      base.
+    - Nothing is propped up on blocks underneath it.
+    - Spots that are too bumpy, steep or wet, or too close to other buildings, are
+      skipped.
+  - **Inside, laid out like the real Great Pyramid:**
+    - **Entrance:** high on the north face, under a chevron gable of cut sandstone.
+    - **Descending Passage:** runs down through the pyramid and into the rock.
+    - **Ascending Passage:** blocked by three polished granite plugs. A rough robbers'
+      tunnel winds round them.
+    - **Grand Gallery:** a tall gallery with a stepped, corbelled roof and the Great
+      Step at its top.
+    - **Queen's Chamber:** has a gabled roof and a niche.
+    - **King's Chamber:** a granite chamber with an empty granite sarcophagus, behind
+      a portcullis antechamber.
+    - **Above the King's Chamber:** sealed relieving chambers stacked one over
+      another. The top one hides a secret chest for those who dig.
+    - **Air shafts:** two narrow shafts run out from the King's Chamber to the faces.
+    - **The Well:** a ladder shaft that links the upper passages to the lower ones.
+    - **Subterranean Chamber:** an unfinished, rough-hewn room deep in the rock, with a
+      pit in its floor.
+  - **The Pharaoh's Hall:** a pillared hall hidden deep under it all. Climb down the
+    pit and follow the corridor out onto a balcony.
+    - **Size:** 33 by 33 blocks and 20 high.
+    - **Columns:** sixteen banded, painted columns with coloured capitals, and
+      lanterns hanging from chains between them.
+    - **Walls and ceiling:** glyph friezes on the walls, and a deep blue ceiling
+      scattered with glowstone stars.
+    - **Floor:** fire pits, and a grand stair down from the balcony.
+    - **Dais:** at the far end it holds the sealed sarcophagus, canopic jar pedestals
+      and soul-fire braziers. A false door stands behind it.
+  - **Loot:**
+    - Chests in the Queen's and King's chambers.
+    - The secret chest in the top relieving chamber.
+    - The **vault** behind the false door, which only opens when the Pharaoh is
+      beaten. It holds three chests of gold, emeralds, lapis, diamonds and golden
+      apples, plus dune armor trims, and maybe an enchanted golden apple.
+- **Mummy Pharaoh** (new boss). It is an easy boss, made for iron gear before you take
+  on the Wither. Its 150 health shows in a boss bar, and there is no other text on
+  screen.
+  - **Body:** its own tall, gaunt, hunched body, nothing like a zombie's.
+    - **Arms:** long and bony, with bare fingers poking out of the wrappings.
+    - **Headdress:** a striped gold-and-lapis nemes with a cobra on the brow, and a
+      false beard.
+    - **Clothes:** a broad jewelled collar, and a pleated linen kilt with a gold belt.
+    - **Hands:** a crook in one hand and a flail of bandages in the other.
+    - **Eyes:** one glows gold, and the other is bandaged over.
+    - **Walk:** a limping shamble, with loose bandage strips trailing behind.
+  - **Waking it:** come within about 11 blocks of the sarcophagus.
+    - The lid cracks open block by block.
+    - The Pharaoh rises from it with its arms crossed, then throws them wide.
+    - Its four **canopic jars** rise out of the sand round the dais. Each has a
+      different lid: human, baboon, jackal and falcon.
+  - **The gimmick: the canopic jars guard it.**
+    - **The shield:** golden motes stream from each jar into the Pharaoh. While they
+      do, your blows glance off in gold sparks with a clank. Each intact jar soaks up
+      a fifth of every hit, so with all four up it only takes a fifth of the damage.
+    - **Breaking the jars:** a jar breaks in two hits with an iron sword. Each one you
+      break makes the Pharaoh reel, and its bandages tear away to show the dried body
+      underneath.
+    - **The last jar:** with all four gone it roars, throws its arms wide, glows gold
+      through the tears, and fights faster.
+    - **Fire:** it is old dry linen, so fire burns it for two and a half times the
+      damage, jars or no jars. The fire pits, flint and steel, lava and Fire Aspect
+      all work.
+  - **Attacks:**
+    - **Crook swipe:** up close.
+    - **Bandage lash:** it winds up, aims, and flings its bandages up to 12 blocks.
+      Whoever it catches takes damage, is yanked back to its feet and slowed.
+      - The aim is fixed when it winds up, so **step sideways** to dodge.
+      - A column or wall in the way stops the lash short.
+    - **Scarab swarm:** it raises its arms and the sand boils up round you. A moment
+      later **scarabs** burst out of the floor. There are never more than six at once.
+  - **Resetting:** leave the hall for 30 seconds and it lies back down, healed, with its
+    jars sealed again. Die and come back for another try.
+  - **Beating it:**
+    - It sinks to its knees and crumbles to sand.
+    - It drops the **Khopesh**, gold ingots, emeralds, golden apples and experience.
+    - The false door behind the dais falls in, opening the vault.
+    - It doesn't rise again.
+  - **Peaceful:** in Peaceful it sleeps on.
+- **Scarab** (new mob, summoned by the Pharaoh):
+  - **Look:** a small dark-shelled beetle with gold edges and red eyes.
+  - **Fight:** it leaps at you and bites.
+  - **Lifespan:** it crumbles away after about 40 seconds, and when the Pharaoh dies.
+- **Khopesh** (new weapon, the Pharaoh's drop):
+  - **Blade:** a hooked bronze sword with 750 durability. It takes sword enchantments
+    and is repaired with gold ingots.
+  - **Hook:** it drags what it hits towards you, and sometimes slows it.
+- **Command for testing:** `/function mazacraft/pyramid` builds a pyramid 80 blocks in
+  front of you.
+- **Spawn eggs:**
+  - Scarab.
+  - The Pharaoh and its jars have no eggs: they belong to the pyramid. A Pharaoh
+    summoned by command just rises and fights as a plain mob, without jars.
+- **Desert Shrine and Oasis:** no changes. The terrain-fitting code they share with the
+  pyramid moved into its own file.
+
 ## V10
 New desert content: two creatures, two structures, two items.
 

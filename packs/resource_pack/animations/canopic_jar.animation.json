@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.canopic_jar.wobble": {
+      "loop": true,
+      "bones": {
+        "jar": {
+          "rotation": [
+            "q.hurt_time > 0 ? math.sin(q.life_time * 2400) * 7 : 0",
+            0,
+            "q.hurt_time > 0 ? math.cos(q.life_time * 2000) * 7 : 0"
+          ]
+        }
+      }
+    }
+  }
+}

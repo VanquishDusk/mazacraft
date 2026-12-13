@@ -23,360 +23,47 @@
 //   with pillars, and stairs down into a candle-lit crypt with a chest and
 //   pots. Scorpions lie buried in the sand around it.
 
-import { BlockPermutation, BlockVolume, ItemStack, system, world } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
+import {
+  Survey,
+  addArea,
+  cheb,
+  distanceField,
+  loadSites,
+  put,
+  removeArea,
+  rescuePlayers,
+  rngFor,
+  runJob,
+  saveSite,
+  shapeGround,
+  sloped,
+  spawn,
+  waitLoaded,
+} from "./terrain.js";
 import { SCORPION, FENNEC, setPose } from "./common.js";
+import { PYRAMID_SURVEY, buildPyramid } from "./pyramid.js";
 
-const SITES_PROP = "mazacraft:desert_sites";
-const AREA = "mazacraft_desert";
 const KINDS = {
   oasis: { survey: 22, spacing: 384 },
   shrine: { survey: 13, spacing: 256 },
+  // One Great Pyramid per desert region.
+  pyramid: { survey: PYRAMID_SURVEY, spacing: 1600 },
 };
 const ANY_SPACING = 64;
 
 let busy = false;
-
-// ------------------------------------------------------------------ helpers
-function rngFor(x, z, salt) {
-  let a = (Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ salt ^ 0x2f6b1a3d) >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function runJob(gen) {
-  return new Promise((resolve, reject) => {
-    system.runJob(
-      (function* () {
-        try {
-          yield* gen;
-          resolve();
-        } catch (e) {
-          reject(e);
-        }
-      })()
-    );
-  });
-}
-
-function loadSites() {
-  try {
-    const raw = world.getDynamicProperty(SITES_PROP);
-    return typeof raw === "string" ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveSite(kind, x, z, y, state) {
-  const sites = loadSites().filter((s) => !(s.x === x && s.z === z));
-  sites.push({ kind, x, z, y, state });
-  world.setDynamicProperty(SITES_PROP, JSON.stringify(sites));
-}
 
 /** A site already here (to finish), or too close to another; else undefined. */
 function blockedBy(kind, x, z) {
   for (const s of loadSites()) {
     const d = Math.hypot(s.x - x, s.z - z);
     if (d === 0) return s;
-    if (d < ANY_SPACING || (s.kind === kind && d < KINDS[kind].spacing)) return s;
+    // Never overlap another site (a pyramid levels a wide area round itself).
+    const apart = Math.max(ANY_SPACING, KINDS[kind].survey + (KINDS[s.kind]?.survey ?? 0) + 8);
+    if (d < apart || (s.kind === kind && d < KINDS[kind].spacing)) return s;
   }
   return undefined;
-}
-
-const perms = new Map();
-function perm(id, states) {
-  const key = states ? id + JSON.stringify(states) : id;
-  let p = perms.get(key);
-  if (p === undefined) {
-    try {
-      p = BlockPermutation.resolve(id, states);
-    } catch {
-      p = states ? perm(id) : null; // fall back to the plain block
-    }
-    perms.set(key, p);
-  }
-  return p;
-}
-
-function put(dim, x, y, z, id, states) {
-  try {
-    const p = perm(id, states);
-    if (p) dim.setBlockPermutation({ x, y, z }, p);
-  } catch {
-    // Not loaded or outside the world.
-  }
-}
-
-function fill(dim, x, z, y0, y1, id) {
-  if (y1 < y0) return;
-  try {
-    dim.fillBlocks(new BlockVolume({ x, y: y0, z }, { x, y: y1, z }), id);
-  } catch {
-    for (let y = y0; y <= y1; y++) put(dim, x, y, z, id);
-  }
-}
-
-const NOT_GROUND =
-  /(leaves|_log$|_wood$|stem|fence|wall|slab|stairs|torch|lantern|carpet|cactus|deadbush|dead_bush|reeds|sugar_cane|grass$|fern|bush|sapling|flower|pot|candle|chest|mazacraft:)/;
-const GROUND = /(grass_block|dirt|stone|granite|diorite|andesite|sand|gravel|clay|terracotta|_ore$|tuff|calcite|deepslate|bedrock|grass_path)/;
-const isGround = (id) => GROUND.test(id) && !NOT_GROUND.test(id);
-const isFluid = (id) => id.endsWith("water") || id.endsWith("lava");
-const cheb = (dx, dz) => Math.max(Math.abs(dx), Math.abs(dz));
-
-// ------------------------------------------------------------------ loading
-function areaLoaded(dim, cx, cz, r, y) {
-  for (let x = cx - r; x <= cx + r + 15; x += 16) {
-    for (let z = cz - r; z <= cz + r + 15; z += 16) {
-      const p = { x: Math.min(x, cx + r), y, z: Math.min(z, cz + r) };
-      try {
-        if (!dim.isChunkLoaded(p) || dim.getBlock(p) === undefined) return false;
-      } catch {
-        return false;
-      }
-    }
-  }
-  return true;
-}
-
-function addArea(dim, cx, cy, cz, r) {
-  try {
-    dim.runCommand(`tickingarea add ${cx - r} ${cy} ${cz - r} ${cx + r} ${cy} ${cz + r} ${AREA}`);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function removeArea(dim) {
-  try {
-    dim.runCommand(`tickingarea remove ${AREA}`);
-  } catch {
-    // Already gone.
-  }
-}
-
-async function waitLoaded(dim, cx, cy, cz, r, ticks) {
-  for (let t = 0; t < ticks; t += 10) {
-    if (areaLoaded(dim, cx, cz, r, cy)) return true;
-    await system.waitTicks(10);
-  }
-  return false;
-}
-
-// ------------------------------------------------------------------- survey
-class Survey {
-  constructor(r) {
-    this.r = r;
-    this.n = r * 2 + 1;
-    const size = this.n * this.n;
-    this.h = new Int16Array(size); // ground height
-    this.s = new Int16Array(size); // surface (water top if wet)
-    this.top = new Int16Array(size); // highest block of any kind
-    this.wet = new Uint8Array(size);
-    this.sand = new Uint8Array(size); // ground block is sand
-    this.complete = false;
-  }
-
-  index(dx, dz) {
-    return (dz + this.r) * this.n + (dx + this.r);
-  }
-
-  *run(dim, cx, cz) {
-    const r = this.r;
-    for (let dz = -r; dz <= r; dz++) {
-      for (let dx = -r; dx <= r; dx++) {
-        const col = this.column(dim, cx + dx, cz + dz);
-        if (!col) return;
-        const i = this.index(dx, dz);
-        this.h[i] = col.h;
-        this.s[i] = col.s;
-        this.top[i] = col.top;
-        this.wet[i] = col.wet ? 1 : 0;
-        this.sand[i] = col.sand ? 1 : 0;
-        if ((dx & 15) === 0) yield;
-      }
-    }
-    this.complete = true;
-  }
-
-  column(dim, x, z) {
-    let top;
-    try {
-      top = dim.getTopmostBlock({ x, z });
-    } catch {
-      return undefined;
-    }
-    if (!top) return undefined;
-    const topY = top.location.y;
-    let water;
-    for (let y = topY; y > topY - 48; y--) {
-      let b;
-      try {
-        b = dim.getBlock({ x, y, z });
-      } catch {
-        return undefined;
-      }
-      if (!b) return undefined;
-      const id = b.typeId;
-      if (isFluid(id)) {
-        if (water === undefined) water = y;
-        continue;
-      }
-      if (isGround(id)) {
-        return { h: y, s: water ?? y, top: topY, wet: water !== undefined, sand: /sand/.test(id) };
-      }
-    }
-    return { h: topY - 48, s: water ?? topY - 48, top: topY, wet: water !== undefined, sand: false };
-  }
-
-  /**
-   * The site level: the median surface height of the cells `inside(dx, dz)`.
-   * Undefined if the spot is not sandy, is wet, too bumpy, or the land
-   * around is too steep to slope into.
-   */
-  evaluate(inside, forced, maxDev) {
-    const r = this.r;
-    const cells = [];
-    let wet = 0;
-    let sand = 0;
-    for (let dz = -r; dz <= r; dz++) {
-      for (let dx = -r; dx <= r; dx++) {
-        if (!inside(dx, dz)) continue;
-        const i = this.index(dx, dz);
-        cells.push(this.s[i]);
-        wet += this.wet[i];
-        sand += this.sand[i];
-      }
-    }
-    const sorted = cells.slice().sort((a, b) => a - b);
-    const level = sorted[sorted.length >> 1];
-    if (forced) return level;
-    let dev = 0;
-    for (const s of cells) dev += Math.abs(s - level);
-    let edge = 0;
-    let edgeBad = 0;
-    for (let dz = -r; dz <= r; dz++) {
-      for (let dx = -r; dx <= r; dx++) {
-        if (cheb(dx, dz) !== r) continue;
-        edge++;
-        if (Math.abs(this.s[this.index(dx, dz)] - level) > 6) edgeBad++;
-      }
-    }
-    const n = cells.length;
-    const ok = level >= 60 && wet === 0 && sand >= n * 0.6 && dev / n <= maxDev && edgeBad <= edge * 0.05;
-    return ok ? level : undefined;
-  }
-}
-
-/** Slope clamp: flat at `level` inside, at most one block per block outside. */
-function sloped(level, surface, k) {
-  const c = Math.ceil(k);
-  return Math.min(level + c, Math.max(level - c, surface));
-}
-
-// Shape the ground. `plan(dx, dz)` returns { d, kind } per column:
-//   kind "flat" or "slope": sand top over sandstone (slope cells keep their
-//   plants when they are not cut); "grass": grass over dirt over sandstone;
-//   "beach": sand; "water": water down to a sand or clay bottom at d.
-function* shapeGround(dim, cx, cz, survey, plan, level, rng) {
-  const r = survey.r;
-  let n = 0;
-  for (let dz = -r; dz <= r; dz++) {
-    for (let dx = -r; dx <= r; dx++) {
-      const cell = plan(dx, dz);
-      if (!cell) continue;
-      const i = survey.index(dx, dz);
-      const h = survey.h[i];
-      const s = survey.s[i];
-      const top = Math.max(survey.top[i], s);
-      const x = cx + dx;
-      const z = cz + dz;
-      const { d, kind } = cell;
-      const surfaceTop = kind === "water" ? level - 1 : d;
-      if (top > surfaceTop && (kind !== "slope" || s > d)) fill(dim, x, z, surfaceTop + 1, top + 1, "minecraft:air");
-      if (h < d) {
-        fill(dim, x, z, h + 1, d - 3, "minecraft:sandstone");
-        fill(dim, x, z, Math.max(h + 1, d - 2), d - 1, "minecraft:sand");
-      }
-      if (kind === "water") {
-        put(dim, x, d, z, rng() < 0.35 ? "minecraft:clay" : "minecraft:sand");
-        fill(dim, x, z, d + 1, level - 1, "minecraft:water");
-      } else if (kind === "grass") {
-        fill(dim, x, z, d - 2, d - 1, "minecraft:dirt");
-        put(dim, x, d, z, "minecraft:grass_block");
-      } else if (h !== d || kind !== "slope") {
-        put(dim, x, d, z, "minecraft:sand");
-      }
-      if (++n % 40 === 0) yield;
-    }
-  }
-}
-
-function rescuePlayers(dim, cx, cz, r) {
-  for (const p of dim.getPlayers()) {
-    const l = p.location;
-    if (cheb(l.x - cx, l.z - cz) > r) continue;
-    try {
-      const feet = dim.getBlock({ x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(l.z) });
-      const head = feet?.above();
-      if ((feet && !feet.isAir && !feet.isLiquid) || (head && !head.isAir && !head.isLiquid)) {
-        const top = dim.getTopmostBlock({ x: l.x, z: l.z });
-        if (top) p.teleport({ x: l.x, y: top.location.y + 1, z: l.z });
-      }
-    } catch {
-      // Not loaded.
-    }
-  }
-}
-
-function spawn(dim, id, x, y, z) {
-  try {
-    return dim.spawnEntity(id, { x: x + 0.5, y, z: z + 0.5 }, { initialPersistence: true });
-  } catch {
-    return undefined;
-  }
-}
-
-/**
- * Steps from the flat area for every survey cell (8-way, so neighbouring
- * cells never differ by more than one). The slope uses this, so it climbs
- * at most one block per block however wavy the flat area's edge is.
- */
-function distanceField(survey, isFlat) {
-  const r = survey.r;
-  const n = survey.n;
-  const dist = new Int16Array(n * n).fill(-1);
-  const queue = [];
-  for (let dz = -r; dz <= r; dz++) {
-    for (let dx = -r; dx <= r; dx++) {
-      if (!isFlat(dx, dz)) continue;
-      const i = survey.index(dx, dz);
-      dist[i] = 0;
-      queue.push(i);
-    }
-  }
-  for (let q = 0; q < queue.length; q++) {
-    const i = queue[q];
-    const x = i % n;
-    const z = (i - x) / n;
-    for (let oz = -1; oz <= 1; oz++) {
-      for (let ox = -1; ox <= 1; ox++) {
-        const nx = x + ox;
-        const nz = z + oz;
-        if (nx < 0 || nz < 0 || nx >= n || nz >= n) continue;
-        const j = nz * n + nx;
-        if (dist[j] !== -1) continue;
-        dist[j] = dist[i] + 1;
-        queue.push(j);
-      }
-    }
-  }
-  return dist;
 }
 
 // ==================================================================== oasis
@@ -795,6 +482,7 @@ async function buildSite(kind, dim, cx, cy, cz, options = {}) {
     const survey = new Survey(r);
     await runJob(survey.run(dim, cx, cz));
     if (!survey.complete) return "retry";
+    if (kind === "pyramid") return await buildPyramid(dim, cx, cz, survey, options);
     return kind === "oasis" ? await buildOasis(dim, cx, cz, survey, options) : await buildShrine(dim, cx, cz, survey, options);
   } finally {
     if (area) removeArea(dim);
@@ -829,27 +517,35 @@ function onMarker(kind, block, dim) {
     .catch(() => {});
 }
 
+const kindOf = (params) => {
+  const k = /** @type {any} */ (params)?.kind;
+  return k in KINDS ? k : "oasis";
+};
+
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   blockComponentRegistry.registerCustomComponent("mazacraft:desert_site", {
     onTick({ block, dimension }, { params }) {
-      onMarker(/** @type {any} */ (params)?.kind === "shrine" ? "shrine" : "oasis", block, dimension);
+      onMarker(kindOf(params), block, dimension);
     },
     onRandomTick({ block, dimension }, { params }) {
-      onMarker(/** @type {any} */ (params)?.kind === "shrine" ? "shrine" : "oasis", block, dimension);
+      onMarker(kindOf(params), block, dimension);
     },
   });
 });
 
-// "/function mazacraft/oasis" and "/function mazacraft/desert_shrine" build
-// one 30 blocks in front of you, for testing or creative worlds.
+// "/function mazacraft/oasis", "/function mazacraft/desert_shrine" and
+// "/function mazacraft/pyramid" build one in front of you, for testing or
+// creative worlds (the pyramid's centre is 80 blocks ahead).
+const COMMANDS = { "mazacraft:oasis": "oasis", "mazacraft:desert_shrine": "shrine", "mazacraft:pyramid": "pyramid" };
 system.afterEvents.scriptEventReceive.subscribe((e) => {
-  const kind = e.id === "mazacraft:oasis" ? "oasis" : e.id === "mazacraft:desert_shrine" ? "shrine" : undefined;
+  const kind = COMMANDS[e.id];
   if (!kind) return;
   const p = e.sourceEntity;
   if (!p || p.typeId !== "minecraft:player" || busy) return;
   const v = p.getViewDirection();
   const len = Math.hypot(v.x, v.z) || 1;
-  const x = Math.floor(p.location.x + (v.x / len) * 30);
-  const z = Math.floor(p.location.z + (v.z / len) * 30);
+  const ahead = kind === "pyramid" ? 80 : 30;
+  const x = Math.floor(p.location.x + (v.x / len) * ahead);
+  const z = Math.floor(p.location.z + (v.z / len) * ahead);
   buildSite(kind, p.dimension, x, Math.floor(p.location.y), z, { forced: true }).catch(() => {});
 });

@@ -1,0 +1,307 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.mummy_pharaoh.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "walk",
+            "look_at_target",
+            "hide_lash"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "rise": {
+          "animations": [
+            "rise",
+            "hide_lash"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "swipe": {
+          "animations": [
+            "swipe",
+            "hide_lash"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "lash_windup": {
+          "animations": [
+            "lash_windup",
+            "hide_lash"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "lash": {
+          "animations": [
+            "lash"
+          ],
+          "blend_transition": 0.04,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "summon": {
+          "animations": [
+            "summon",
+            "hide_lash"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "stagger": {
+          "animations": [
+            "stagger",
+            "hide_lash"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "enrage": {
+          "animations": [
+            "enrage",
+            "hide_lash"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "die": "q.property('mazacraft:pose') == 'die'"
+            }
+          ]
+        },
+        "die": {
+          "animations": [
+            "die",
+            "hide_lash"
+          ],
+          "blend_transition": 0.3,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "rise": "q.property('mazacraft:pose') == 'rise'"
+            },
+            {
+              "swipe": "q.property('mazacraft:pose') == 'swipe'"
+            },
+            {
+              "lash_windup": "q.property('mazacraft:pose') == 'lash_windup'"
+            },
+            {
+              "lash": "q.property('mazacraft:pose') == 'lash'"
+            },
+            {
+              "summon": "q.property('mazacraft:pose') == 'summon'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "enrage": "q.property('mazacraft:pose') == 'enrage'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

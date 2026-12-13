@@ -15,3 +15,4 @@ import "./city/city.js";
 import "./desert/scorpion.js";
 import "./desert/fennec.js";
 import "./desert/sites.js";
+import "./desert/mummy.js";

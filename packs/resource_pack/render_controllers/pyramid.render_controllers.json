@@ -1,0 +1,55 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mazacraft.mummy_pharaoh": {
+      "arrays": {
+        "textures": {
+          "Array.wraps": [
+            "Texture.wraps0",
+            "Texture.wraps1",
+            "Texture.wraps2",
+            "Texture.wraps3",
+            "Texture.wraps4"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.wraps[q.property('mazacraft:wraps')]"
+      ]
+    },
+    "controller.render.mazacraft.canopic_jar": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "lid_*": false
+        },
+        {
+          "lid_human": "q.property('mazacraft:lid') == 0"
+        },
+        {
+          "lid_baboon": "q.property('mazacraft:lid') == 1"
+        },
+        {
+          "lid_jackal": "q.property('mazacraft:lid') == 2"
+        },
+        {
+          "lid_falcon": "q.property('mazacraft:lid') == 3"
+        }
+      ]
+    }
+  }
+}

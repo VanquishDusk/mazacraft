@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:scarab",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/scarab"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.scarab"
+      },
+      "animations": {
+        "walk": "animation.mazacraft.scarab.walk",
+        "emerge": "animation.mazacraft.scarab.emerge"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          {
+            "emerge": "q.life_time < 0.6"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#22343A",
+        "overlay_color": "#B27E1E"
+      }
+    }
+  }
+}
