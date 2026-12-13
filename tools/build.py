@@ -464,6 +464,18 @@ def stamp_version(manifest_path, v, label):
     manifest_path.write_text(json.dumps(m, indent=2) + "\n")
 
 
+def check_block_states():
+    """The game drops a block whose state has more than 16 values (and with
+    it the block's item and every recipe that makes it)."""
+    for f in sorted((BP / "blocks").rglob("*.json")):
+        states = json.loads(f.read_text())["minecraft:block"]["description"].get("states", {})
+        for name, spec in states.items():
+            values = spec.get("values", spec) if isinstance(spec, dict) else spec
+            n = values["max"] - values["min"] + 1 if isinstance(values, dict) else len(values)
+            if n > 16:
+                raise SystemExit(f"{f.name}: state {name} has {n} values; the most a block state can have is 16")
+
+
 def main():
     v = int((ROOT / "VERSION").read_text().strip())
     stamp_version(BP / "manifest.json", v, "BP")
@@ -484,6 +496,7 @@ def main():
     cooking_assets.write_all(BP, RP, png)
     savior_assets.write_all(RP, png)
     city_assets.write_all(BP, sys.modules[__name__])
+    check_block_states()
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"

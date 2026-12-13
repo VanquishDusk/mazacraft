@@ -4,8 +4,7 @@
     "description": {
       "identifier": "mazacraft:fried_egg",
       "menu_category": {
-        "category": "items",
-        "group": "minecraft:itemGroup.name.miscFood"
+        "category": "items"
       }
     },
     "components": {

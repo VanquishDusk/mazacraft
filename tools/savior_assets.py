@@ -545,9 +545,10 @@ def animation_controller():
             "blend_transition": 0.12 if p not in ("dash", "slash1", "slash2", "slash3") else 0.05,
             "transitions": [{q: f"q.property('mazacraft:pose') == '{q}'"} for q in POSES if q != p],
         }
-    states["default"] = {"transitions": [{p: f"q.property('mazacraft:pose') == '{p}'"} for p in POSES]}
+    # Start out idling (not in an empty state), so he always moves even
+    # before his first pose reaches the client.
     return {"format_version": "1.10.0", "animation_controllers": {
-        "controller.animation.mazacraft.savior.pose": {"initial_state": "default", "states": states}}}
+        "controller.animation.mazacraft.savior.pose": {"initial_state": "idle", "states": states}}}
 
 
 def client_entity():

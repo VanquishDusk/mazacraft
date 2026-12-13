@@ -4,8 +4,7 @@
     "description": {
       "identifier": "mazacraft:nether_chili",
       "menu_category": {
-        "category": "items",
-        "group": "minecraft:itemGroup.name.miscFood"
+        "category": "items"
       }
     },
     "components": {
@@ -20,8 +19,7 @@
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
         "nutrition": 9,
-        "saturation_modifier": 0.9,
-        "using_converts_to": "minecraft:bowl"
+        "saturation_modifier": 0.9
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -30,8 +28,7 @@
       },
       "minecraft:tags": {
         "tags": [
-          "minecraft:is_food",
-          "mazacraft:dish"
+          "minecraft:is_food"
         ]
       },
       "mazacraft:meal": {
@@ -46,7 +43,8 @@
             "seconds": 90,
             "level": 1
           }
-        ]
+        ],
+        "bowl": true
       }
     }
   }

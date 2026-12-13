@@ -6,8 +6,9 @@
 // they have nothing to do they hand control back to the normal mob AI and
 // wander around their home spot.
 
-import { BlockVolume, ItemStack, MolangVariableMap, system, world } from "@minecraft/server";
+import { ItemStack, MolangVariableMap, system, world } from "@minecraft/server";
 import { RAINBOW_ID } from "../rainbow/dimension.js";
+import { scanBlocks } from "../scan.js";
 
 export const HAY = "mazacraft:hay_golem";
 export const DIRT = "mazacraft:dirt_golem";
@@ -116,17 +117,7 @@ export function standY(dim, x, z, fromY, height) {
 export function findBlocks(dim, middle, r, dy, filter) {
   const from = v3(Math.floor(middle.x) - r, Math.floor(middle.y) - dy, Math.floor(middle.z) - r);
   const to = v3(Math.floor(middle.x) + r, Math.floor(middle.y) + dy, Math.floor(middle.z) + r);
-  const out = [];
-  try {
-    const list = dim.getBlocks(new BlockVolume(from, to), filter, true);
-    for (const loc of list.getBlockLocationIterator()) {
-      const b = dim.getBlock(loc);
-      if (b) out.push(b);
-    }
-  } catch (e) {
-    // Not loaded.
-  }
-  return out;
+  return scanBlocks(dim, from, to, filter.includeTypes);
 }
 
 export function state(b, name) {

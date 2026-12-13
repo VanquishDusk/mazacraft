@@ -4,8 +4,7 @@
     "description": {
       "identifier": "mazacraft:miners_goulash",
       "menu_category": {
-        "category": "items",
-        "group": "minecraft:itemGroup.name.miscFood"
+        "category": "items"
       }
     },
     "components": {
@@ -20,8 +19,7 @@
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
         "nutrition": 10,
-        "saturation_modifier": 1.0,
-        "using_converts_to": "minecraft:bowl"
+        "saturation_modifier": 1.0
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -30,8 +28,7 @@
       },
       "minecraft:tags": {
         "tags": [
-          "minecraft:is_food",
-          "mazacraft:dish"
+          "minecraft:is_food"
         ]
       },
       "mazacraft:meal": {
@@ -41,7 +38,8 @@
             "seconds": 180,
             "level": 2
           }
-        ]
+        ],
+        "bowl": true
       }
     }
   }

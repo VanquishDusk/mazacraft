@@ -30,7 +30,7 @@
         "mazacraft:progress": {
           "values": {
             "min": 0,
-            "max": 16
+            "max": 15
           }
         }
       }

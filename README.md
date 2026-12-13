@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V8** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V9** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V8.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V9.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents and pillager cities only appear in **newly generated chunks**, so use a new world or explore new land.
 

@@ -26,6 +26,7 @@
 
 import { world, system, BlockPermutation, BlockVolume, StructureRotation } from "@minecraft/server";
 import { PIECES, KIND } from "./pieces.js";
+import { scanBlocks } from "../scan.js";
 
 const MARKER_COMPONENT = "mazacraft:pillager_city";
 const CAPTIVE = "mazacraft:captive_villager";
@@ -684,16 +685,9 @@ function* scanCity(dim, cx, cz, T, spawns) {
     for (let z = cz - r; z <= cz + r; z += 16) {
       const from = { x, y: T, z };
       const to = { x: Math.min(x + 15, cx + r), y: T + HEIGHT, z: Math.min(z + 15, cz + r) };
-      let found;
-      try {
-        found = dim.getBlocks(new BlockVolume(from, to), { includeTypes: types }, true);
-      } catch {
-        continue;
-      }
       const bars = [];
-      for (const loc of found.getBlockLocationIterator()) {
-        const b = dim.getBlock(loc);
-        if (!b) continue;
+      for (const b of scanBlocks(dim, from, to, types)) {
+        const loc = { x: b.x, y: b.y, z: b.z };
         if (b.typeId === "mazacraft:city_spawn") {
           spawns.push({ kind: b.permutation.getState("mazacraft:kind") ?? 0, loc: { ...loc } });
           b.setType("minecraft:air");

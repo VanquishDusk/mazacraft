@@ -4,8 +4,7 @@
     "description": {
       "identifier": "mazacraft:chicken_soup",
       "menu_category": {
-        "category": "items",
-        "group": "minecraft:itemGroup.name.miscFood"
+        "category": "items"
       }
     },
     "components": {
@@ -21,8 +20,7 @@
       "minecraft:food": {
         "nutrition": 8,
         "saturation_modifier": 1.0,
-        "can_always_eat": true,
-        "using_converts_to": "minecraft:bowl"
+        "can_always_eat": true
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -31,8 +29,7 @@
       },
       "minecraft:tags": {
         "tags": [
-          "minecraft:is_food",
-          "mazacraft:dish"
+          "minecraft:is_food"
         ]
       },
       "mazacraft:meal": {
@@ -50,7 +47,8 @@
           "nausea",
           "weakness",
           "slowness"
-        ]
+        ],
+        "bowl": true
       }
     }
   }

@@ -83,8 +83,11 @@ def food_item(ident, nutrition, saturation, effects, cures, stack, bowl, sparkle
     food = {"nutrition": nutrition, "saturation_modifier": saturation}
     if cures or sparkle:
         food["can_always_eat"] = True
+    # The empty bowl is handed back by scripts/cooking/meals.js rather than
+    # by "using_converts_to", so these items match the Prismatic Jelly, a
+    # custom food that is known to show up in game.
     if bowl:
-        food["using_converts_to"] = "minecraft:bowl"
+        meal["bowl"] = True
     components = {
         "minecraft:display_name": {"value": f"item.mazacraft:{ident}.name"},
         "minecraft:icon": {"textures": {"default": f"mazacraft_{ident}"}},
@@ -92,15 +95,15 @@ def food_item(ident, nutrition, saturation, effects, cures, stack, bowl, sparkle
         "minecraft:food": food,
         "minecraft:use_animation": "eat",
         "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": 0.35},
-        "minecraft:tags": {"tags": ["minecraft:is_food", "mazacraft:dish"] if bowl else ["minecraft:is_food"]},
+        "minecraft:tags": {"tags": ["minecraft:is_food"]},
     }
-    if effects or cures or sparkle:
+    if effects or cures or sparkle or bowl:
         components["mazacraft:meal"] = meal
     return {
         "format_version": "1.21.90",
         "minecraft:item": {
             "description": {"identifier": f"mazacraft:{ident}",
-                            "menu_category": {"category": "items", "group": "minecraft:itemGroup.name.miscFood"}},
+                            "menu_category": {"category": "items"}},
             "components": components,
         },
     }
@@ -179,7 +182,7 @@ def pot_block():
                 "states": {
                     "mazacraft:contents": CONTENTS,
                     "mazacraft:servings": {"values": {"min": 0, "max": 3}},
-                    "mazacraft:progress": {"values": {"min": 0, "max": 16}},
+                    "mazacraft:progress": {"values": {"min": 0, "max": 15}},
                 },
             },
             "components": {

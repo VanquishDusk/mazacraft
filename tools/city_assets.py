@@ -24,10 +24,12 @@ kit = None  # the build.py module, set by write_all
 # city_spawn kinds; must match KINDS in scripts/city/city.js
 KIND = {
     "pillager": 0, "vindicator": 1, "evoker": 2, "witch": 3, "ravager": 4,
-    "farmer": 6, "armorer": 7, "weaponsmith": 8, "toolsmith": 9,
-    "fletcher": 10, "librarian": 11, "mason": 12, "butcher": 13,
-    "leatherworker": 14, "cleric": 15, "captain": 16,
+    "farmer": 5, "armorer": 6, "weaponsmith": 7, "toolsmith": 8,
+    "fletcher": 9, "librarian": 10, "mason": 11, "butcher": 12,
+    "leatherworker": 13, "cleric": 14, "captain": 15,
 }
+# A block state can hold at most 16 values, so there are at most 16 kinds.
+assert len(KIND) <= 16 and sorted(KIND.values()) == list(range(len(KIND)))
 
 # Stair "weirdo_direction": the side the stair climbs towards.
 E, W, S, N = 0, 1, 2, 3

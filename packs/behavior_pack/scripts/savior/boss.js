@@ -139,8 +139,10 @@ function pose(e, p) {
 function health(e) {
   return e.getComponent("minecraft:health");
 }
+// Everyone near the arena except spectators. Players in Creative are fought
+// too, so the fight can be watched there, but victims() keeps them from harm.
 function fighters(dim, center) {
-  return dim.getPlayers({ location: center, maxDistance: ARENA, excludeGameModes: [GameMode.Creative, GameMode.Spectator] });
+  return dim.getPlayers({ location: center, maxDistance: ARENA, excludeGameModes: [GameMode.Spectator] });
 }
 function victims(dim, loc, r) {
   try {

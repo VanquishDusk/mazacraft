@@ -1,11 +1,27 @@
 // Effects of the new foods. Each food item lists its effects in its own JSON
 // under the "mazacraft:meal" component, for example
 //   "mazacraft:meal": { "effects": [{ "id": "haste", "seconds": 180, "level": 2 }], "cures": ["poison"] }
+// Stews also have "bowl": true, and give the empty bowl back.
 
-import { MolangVariableMap, system } from "@minecraft/server";
+import { ItemStack, MolangVariableMap, system } from "@minecraft/server";
+
+/** Give back the empty bowl a stew was served in (or drop it if full). */
+function returnBowl(player) {
+  system.run(() => {
+    try {
+      if (!player.isValid) return;
+      const bowl = new ItemStack("minecraft:bowl", 1);
+      const left = player.getComponent("minecraft:inventory")?.container?.addItem(bowl);
+      if (left) player.dimension.spawnItem(left, player.location);
+    } catch (e) {
+      // Gone.
+    }
+  });
+}
 
 function eat(player, params) {
   if (!player || !params) return;
+  if (params.bowl && player.typeId === "minecraft:player") returnBowl(player);
   for (const name of params.cures ?? []) {
     try {
       player.removeEffect(name);

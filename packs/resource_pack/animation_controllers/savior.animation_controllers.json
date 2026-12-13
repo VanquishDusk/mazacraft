@@ -2,7 +2,7 @@
   "format_version": "1.10.0",
   "animation_controllers": {
     "controller.animation.mazacraft.savior.pose": {
-      "initial_state": "default",
+      "initial_state": "idle",
       "states": {
         "idle": {
           "animations": [
@@ -849,58 +849,6 @@
             },
             {
               "kneel": "q.property('mazacraft:pose') == 'kneel'"
-            }
-          ]
-        },
-        "default": {
-          "transitions": [
-            {
-              "idle": "q.property('mazacraft:pose') == 'idle'"
-            },
-            {
-              "walk": "q.property('mazacraft:pose') == 'walk'"
-            },
-            {
-              "ready": "q.property('mazacraft:pose') == 'ready'"
-            },
-            {
-              "slash1": "q.property('mazacraft:pose') == 'slash1'"
-            },
-            {
-              "slash2": "q.property('mazacraft:pose') == 'slash2'"
-            },
-            {
-              "slash3": "q.property('mazacraft:pose') == 'slash3'"
-            },
-            {
-              "stance": "q.property('mazacraft:pose') == 'stance'"
-            },
-            {
-              "dash": "q.property('mazacraft:pose') == 'dash'"
-            },
-            {
-              "sweep": "q.property('mazacraft:pose') == 'sweep'"
-            },
-            {
-              "guard": "q.property('mazacraft:pose') == 'guard'"
-            },
-            {
-              "stagger": "q.property('mazacraft:pose') == 'stagger'"
-            },
-            {
-              "raise": "q.property('mazacraft:pose') == 'raise'"
-            },
-            {
-              "leap": "q.property('mazacraft:pose') == 'leap'"
-            },
-            {
-              "land": "q.property('mazacraft:pose') == 'land'"
-            },
-            {
-              "kneel": "q.property('mazacraft:pose') == 'kneel'"
-            },
-            {
-              "intro": "q.property('mazacraft:pose') == 'intro'"
             }
           ]
         }

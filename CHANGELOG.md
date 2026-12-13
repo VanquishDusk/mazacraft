@@ -1,5 +1,31 @@
 # Changelog
 
+## V9
+Bug fixes.
+- **Cooking Pot can be crafted again.** One of the pot's block states (cooking progress)
+  had 17 values, and the game allows at most 16. The game threw the whole block out,
+  and with it the pot item and its recipe. It now has 16. The build now refuses any
+  block state with more than 16 values.
+- **Pillager Cities:** the hidden spawn-marker block had the same problem (18 values),
+  so city mobs and captive villagers could not spawn. Fixed (16 values).
+- **Pillager Cities and golems:** they searched for blocks with a function that the
+  script version this add-on uses doesn't have. The search failed quietly, so cities
+  couldn't find their spawn markers or join their fences and bars, and the golems
+  couldn't find crops, farmland or chests. They now use a search that this version has.
+- **Stews and other new foods should show up again.** These items are now set up the
+  same way as the Prismatic Jelly, a custom food that already shows up in game:
+  - Stews no longer use the item setting that swaps them for a bowl. The add-on's
+    script now gives the empty bowl back when you eat one, or drops it at your feet
+    if your inventory is full.
+  - A tag that nothing used is gone.
+  - The foods are now listed under Items in the Creative inventory instead of the
+    vanilla food group.
+- **Savior animations:**
+  - He now fights players in **Creative** too. Before, he ignored them and just stood
+    idle after his entrance. In Creative he still deals no damage.
+  - His pose animations now start idling straight away instead of waiting in an empty
+    state until his first pose reaches the client.
+
 ## V8
 - New structure: **Pillager Cities**. Very rare walled cities that generate on open land
   (plains, savanna and meadow), never two within 640 blocks of each other. They are
