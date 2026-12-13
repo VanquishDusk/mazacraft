@@ -12,6 +12,51 @@
     },
     "mazacraft_prismatic_core": {
       "textures": "textures/blocks/prismatic_core"
+    },
+    "mazacraft_pot_side": {
+      "textures": "textures/blocks/mazacraft/pot_side"
+    },
+    "mazacraft_pot_inner": {
+      "textures": "textures/blocks/mazacraft/pot_inner"
+    },
+    "mazacraft_pot_rim": {
+      "textures": "textures/blocks/mazacraft/pot_rim"
+    },
+    "mazacraft_pot_bottom": {
+      "textures": "textures/blocks/mazacraft/pot_bottom"
+    },
+    "mazacraft_pot_water": {
+      "textures": "textures/blocks/mazacraft/pot_water"
+    },
+    "mazacraft_pot_broth": {
+      "textures": "textures/blocks/mazacraft/pot_broth"
+    },
+    "mazacraft_pot_hearty_stew": {
+      "textures": "textures/blocks/mazacraft/pot_hearty_stew"
+    },
+    "mazacraft_pot_chicken_soup": {
+      "textures": "textures/blocks/mazacraft/pot_chicken_soup"
+    },
+    "mazacraft_pot_fish_chowder": {
+      "textures": "textures/blocks/mazacraft/pot_fish_chowder"
+    },
+    "mazacraft_pot_pumpkin_soup": {
+      "textures": "textures/blocks/mazacraft/pot_pumpkin_soup"
+    },
+    "mazacraft_pot_forest_stew": {
+      "textures": "textures/blocks/mazacraft/pot_forest_stew"
+    },
+    "mazacraft_pot_miners_goulash": {
+      "textures": "textures/blocks/mazacraft/pot_miners_goulash"
+    },
+    "mazacraft_pot_nether_chili": {
+      "textures": "textures/blocks/mazacraft/pot_nether_chili"
+    },
+    "mazacraft_pot_rainbow_stew": {
+      "textures": "textures/blocks/mazacraft/pot_rainbow_stew"
+    },
+    "mazacraft_pot_mystery_mush": {
+      "textures": "textures/blocks/mazacraft/pot_mystery_mush"
     }
   }
 }

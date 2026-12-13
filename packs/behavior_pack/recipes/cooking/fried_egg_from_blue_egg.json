@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "mazacraft:fried_egg_from_blue_egg"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "minecraft:blue_egg",
+    "output": "mazacraft:fried_egg"
+  }
+}

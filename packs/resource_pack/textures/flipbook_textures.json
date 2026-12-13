@@ -10,5 +10,60 @@
     "atlas_tile": "mazacraft_prismatic_core",
     "ticks_per_frame": 3,
     "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_water",
+    "atlas_tile": "mazacraft_pot_water",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_broth",
+    "atlas_tile": "mazacraft_pot_broth",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_hearty_stew",
+    "atlas_tile": "mazacraft_pot_hearty_stew",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_chicken_soup",
+    "atlas_tile": "mazacraft_pot_chicken_soup",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_fish_chowder",
+    "atlas_tile": "mazacraft_pot_fish_chowder",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_pumpkin_soup",
+    "atlas_tile": "mazacraft_pot_pumpkin_soup",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_forest_stew",
+    "atlas_tile": "mazacraft_pot_forest_stew",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_miners_goulash",
+    "atlas_tile": "mazacraft_pot_miners_goulash",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_nether_chili",
+    "atlas_tile": "mazacraft_pot_nether_chili",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_rainbow_stew",
+    "atlas_tile": "mazacraft_pot_rainbow_stew",
+    "ticks_per_frame": 5
+  },
+  {
+    "flipbook_texture": "textures/blocks/mazacraft/pot_mystery_mush",
+    "atlas_tile": "mazacraft_pot_mystery_mush",
+    "ticks_per_frame": 5
   }
 ]

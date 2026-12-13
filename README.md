@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V5** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V6** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V5.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V6.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -28,6 +28,9 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   and fills your chest.
 - **Dirt Golem** (two free-standing dirt blocks + a sapling on top): tills the land by
   the water, plants trees and digs up treasure.
+- **Copper Cooking Pot**: fill it with water, add three ingredients and put it over a
+  campfire to cook three bowls of stew. Eight recipes with strong effects (full list in
+  `CHANGELOG.md`), plus fried eggs, a breakfast sandwich and pies.
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
@@ -40,6 +43,8 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 ![Hay Golem](docs/hay_golem.png)
 
 ![Dirt Golem](docs/dirt_golem.png)
+
+![Cooking pots and the new foods](docs/cooking.png)
 
 ## Building / updating
 ```
@@ -55,3 +60,5 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 - `tools/build.py` – structure and texture generator, and packager
 - `tools/biaurelia_assets.py` – Biaurelia's model, animations, textures and particles
 - `tools/golem_assets.py` – the golems' models, animations, render passes and particles
+- `tools/cooking_assets.py` – the cooking pot, the dishes and their recipes, icons and
+  particles (also writes `scripts/cooking/recipes.js`)

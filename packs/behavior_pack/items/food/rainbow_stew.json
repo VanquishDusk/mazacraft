@@ -1,0 +1,65 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:rainbow_stew",
+      "menu_category": {
+        "category": "items",
+        "group": "minecraft:itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.mazacraft:rainbow_stew.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_rainbow_stew"
+        }
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:food": {
+        "nutrition": 12,
+        "saturation_modifier": 1.2,
+        "can_always_eat": true,
+        "using_converts_to": "minecraft:bowl"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food",
+          "mazacraft:dish"
+        ]
+      },
+      "mazacraft:meal": {
+        "effects": [
+          {
+            "id": "regeneration",
+            "seconds": 15,
+            "level": 2
+          },
+          {
+            "id": "speed",
+            "seconds": 300,
+            "level": 1
+          },
+          {
+            "id": "jump_boost",
+            "seconds": 300,
+            "level": 1
+          },
+          {
+            "id": "night_vision",
+            "seconds": 300,
+            "level": 1
+          }
+        ],
+        "sparkle": true
+      }
+    }
+  }
+}

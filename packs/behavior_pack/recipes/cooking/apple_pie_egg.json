@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mazacraft:apple_pie_egg"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:apple"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:egg"
+      },
+      {
+        "item": "minecraft:wheat"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:apple"
+      }
+    ],
+    "result": {
+      "item": "mazacraft:apple_pie"
+    }
+  }
+}

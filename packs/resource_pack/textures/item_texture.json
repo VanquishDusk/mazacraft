@@ -7,6 +7,45 @@
     },
     "mazacraft_prismatic_jelly": {
       "textures": "textures/items/prismatic_jelly"
+    },
+    "mazacraft_hearty_stew": {
+      "textures": "textures/items/mazacraft/hearty_stew"
+    },
+    "mazacraft_chicken_soup": {
+      "textures": "textures/items/mazacraft/chicken_soup"
+    },
+    "mazacraft_fish_chowder": {
+      "textures": "textures/items/mazacraft/fish_chowder"
+    },
+    "mazacraft_pumpkin_soup": {
+      "textures": "textures/items/mazacraft/pumpkin_soup"
+    },
+    "mazacraft_forest_stew": {
+      "textures": "textures/items/mazacraft/forest_stew"
+    },
+    "mazacraft_miners_goulash": {
+      "textures": "textures/items/mazacraft/miners_goulash"
+    },
+    "mazacraft_nether_chili": {
+      "textures": "textures/items/mazacraft/nether_chili"
+    },
+    "mazacraft_rainbow_stew": {
+      "textures": "textures/items/mazacraft/rainbow_stew"
+    },
+    "mazacraft_mystery_mush": {
+      "textures": "textures/items/mazacraft/mystery_mush"
+    },
+    "mazacraft_fried_egg": {
+      "textures": "textures/items/mazacraft/fried_egg"
+    },
+    "mazacraft_breakfast_sandwich": {
+      "textures": "textures/items/mazacraft/breakfast_sandwich"
+    },
+    "mazacraft_apple_pie": {
+      "textures": "textures/items/mazacraft/apple_pie"
+    },
+    "mazacraft_berry_pie": {
+      "textures": "textures/items/mazacraft/berry_pie"
     }
   }
 }

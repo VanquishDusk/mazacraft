@@ -1,5 +1,48 @@
 # Changelog
 
+## V6
+- Cooking revamp: a **Copper Cooking Pot**, eight stews with strong effects, and a few
+  simple new foods. No text is shown on screen.
+- **Copper Cooking Pot**: crafted from 5 copper ingots and a stick.
+  ```
+  .       stick   .
+  copper  .       copper
+  copper  copper  copper
+  ```
+  - **Fill it** with a water bucket.
+  - **Add three ingredients** by right-clicking with them (a milk bucket gives the bucket
+    back). The order doesn't matter.
+  - **Put heat under it**: a lit campfire or soul campfire, fire, lava, a magma block, or
+    a lit furnace, smoker or blast furnace. It bubbles and steams for about 8 seconds
+    and turns into **3 servings** of stew.
+  - **Serve** with bowls. Each serving gives a little experience.
+  - Ingredients that don't make a recipe turn into 2 bowls of **Mystery Mush**.
+  - Changed your mind? An **empty bucket** scoops the water back out and returns the
+    ingredients. Breaking the pot also gives them back.
+  - The stew rises and falls in the pot as you add water and serve it, and each dish has
+    its own colour.
+- **Stews** (raw or cooked meat and fish both work; potato or baked potato):
+  | Dish | Ingredients | Effects |
+  |---|---|---|
+  | Hearty Stew | beef, potato, carrot | Health Boost (3 min), Regeneration |
+  | Chicken Soup | chicken, carrot, wheat | cures poison, wither, hunger, nausea, weakness and slowness; Regeneration |
+  | Fish Chowder | cod or salmon, potato, milk bucket | Water Breathing (4 min), Conduit Power (2 min) |
+  | Pumpkin Soup | pumpkin, milk bucket, sugar | Absorption II (2 min) |
+  | Forest Stew | brown mushroom, red mushroom, sweet berries | Night Vision (3 min), Speed (2 min) |
+  | Miner's Goulash | porkchop, beetroot, potato | Haste II (3 min) |
+  | Nether Chili | beef, porkchop or mutton, beetroot, blaze powder | Fire Resistance (4 min), Strength (1.5 min) |
+  | Rainbow Stew | Prismatic Jelly, glow berries, sweet berries | Regeneration II, Speed, Jump Boost and Night Vision (5 min) |
+
+  Stews fill 8-12 hunger points, stack up to 16 (vanilla stews don't stack), and give
+  the bowl back when eaten. Chicken Soup and Rainbow Stew can be eaten when you're full.
+- **New foods**:
+  - **Fried Egg**: cook any egg in a furnace, smoker or campfire.
+  - **Breakfast Sandwich**: bread + fried egg + cooked porkchop (crafting). Fills 14
+    hunger points.
+  - **Apple Pie**: apple + sugar + egg + wheat (crafting). Gives a short burst of Speed.
+  - **Sweet Berry Pie**: 2 sweet berries + sugar + egg + wheat (crafting). Gives a short
+    burst of Speed.
+
 ## V5
 - Two new farm golems. Both have their own original bodies (not the iron golem's) and
   are textured with the game's own block textures, so they look like the blocks they

@@ -1,0 +1,406 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mazacraft:cooking_pot",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "mazacraft:contents": [
+          "empty",
+          "water",
+          "broth",
+          "hearty_stew",
+          "chicken_soup",
+          "fish_chowder",
+          "pumpkin_soup",
+          "forest_stew",
+          "miners_goulash",
+          "nether_chili",
+          "rainbow_stew",
+          "mystery_mush"
+        ],
+        "mazacraft:servings": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "mazacraft:progress": {
+          "values": {
+            "min": 0,
+            "max": 16
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.mazacraft.cooking_pot",
+        "bone_visibility": {
+          "surface_1": "q.block_state('mazacraft:contents') != 'empty' && q.block_state('mazacraft:servings') == 1",
+          "surface_2": "q.block_state('mazacraft:contents') != 'empty' && q.block_state('mazacraft:servings') == 2",
+          "surface_3": "q.block_state('mazacraft:contents') != 'empty' && q.block_state('mazacraft:servings') == 3"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mazacraft_pot_side",
+          "render_method": "opaque"
+        },
+        "inner": {
+          "texture": "mazacraft_pot_inner",
+          "render_method": "opaque"
+        },
+        "rim": {
+          "texture": "mazacraft_pot_rim",
+          "render_method": "opaque"
+        },
+        "bottom": {
+          "texture": "mazacraft_pot_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          9,
+          14
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          9,
+          14
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#C06A45",
+      "minecraft:tick": {
+        "interval_range": [
+          10,
+          10
+        ],
+        "looping": true
+      },
+      "mazacraft:cooking_pot": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'water'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_water",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'broth'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_broth",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'hearty_stew'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_hearty_stew",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'chicken_soup'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_chicken_soup",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'fish_chowder'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_fish_chowder",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'pumpkin_soup'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_pumpkin_soup",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'forest_stew'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_forest_stew",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'miners_goulash'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_miners_goulash",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'nether_chili'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_nether_chili",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'rainbow_stew'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_rainbow_stew",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:contents') == 'mystery_mush'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "mazacraft_pot_side",
+              "render_method": "opaque"
+            },
+            "inner": {
+              "texture": "mazacraft_pot_inner",
+              "render_method": "opaque"
+            },
+            "rim": {
+              "texture": "mazacraft_pot_rim",
+              "render_method": "opaque"
+            },
+            "bottom": {
+              "texture": "mazacraft_pot_bottom",
+              "render_method": "opaque"
+            },
+            "surface": {
+              "texture": "mazacraft_pot_mystery_mush",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

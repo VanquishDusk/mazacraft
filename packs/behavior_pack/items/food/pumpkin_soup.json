@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:pumpkin_soup",
+      "menu_category": {
+        "category": "items",
+        "group": "minecraft:itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.mazacraft:pumpkin_soup.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_pumpkin_soup"
+        }
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:food": {
+        "nutrition": 8,
+        "saturation_modifier": 0.9,
+        "using_converts_to": "minecraft:bowl"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food",
+          "mazacraft:dish"
+        ]
+      },
+      "mazacraft:meal": {
+        "effects": [
+          {
+            "id": "absorption",
+            "seconds": 120,
+            "level": 2
+          }
+        ]
+      }
+    }
+  }
+}
