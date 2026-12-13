@@ -9,6 +9,9 @@
     },
     "mazacraft_rainbow_portal": {
       "textures": "textures/blocks/rainbow_portal"
+    },
+    "mazacraft_prismatic_core": {
+      "textures": "textures/blocks/prismatic_core"
     }
   }
 }

@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:biaurelia",
+      "materials": {
+        "default": "slime_outer",
+        "core": "entity_alphatest"
+      },
+      "textures": {
+        "f0": "textures/entity/mazacraft/biaurelia_0",
+        "f1": "textures/entity/mazacraft/biaurelia_1",
+        "f2": "textures/entity/mazacraft/biaurelia_2",
+        "f3": "textures/entity/mazacraft/biaurelia_3",
+        "f4": "textures/entity/mazacraft/biaurelia_4",
+        "f5": "textures/entity/mazacraft/biaurelia_5",
+        "f6": "textures/entity/mazacraft/biaurelia_6",
+        "f7": "textures/entity/mazacraft/biaurelia_7"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.biaurelia"
+      },
+      "particle_effects": {
+        "drip": "mazacraft:prism_drip",
+        "burst": "mazacraft:prism_spark"
+      },
+      "animations": {
+        "pulse": "animation.mazacraft.biaurelia.pulse",
+        "death": "animation.mazacraft.biaurelia.death",
+        "ctrl": "controller.animation.mazacraft.biaurelia"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.dying = q.property('mazacraft:mode') == 'dying';",
+          "v.speed = v.dying ? 0.2 : (q.property('mazacraft:mode') == 'stunned' ? 0.3 : (q.property('mazacraft:mode') == 'slam' ? 2.2 : 0.45 + 0.25 * q.property('mazacraft:phase')));",
+          "v.flare = q.property('mazacraft:mode') == 'sting' ? 2.6 : (q.property('mazacraft:mode') == 'stunned' ? 0.3 : (q.property('mazacraft:mode') == 'slam' ? 0.4 : 1.0));",
+          "v.charge = (q.property('mazacraft:mode') == 'volley' || q.property('mazacraft:mode') == 'rain' || q.property('mazacraft:mode') == 'pulse' || q.property('mazacraft:mode') == 'intro' || q.property('mazacraft:mode') == 'shield') ? 1.0 : 0.0;",
+          "v.pt = (v.pt ?? 0) + q.delta_time * v.speed * 360;",
+          "v.death_t = v.dying ? (v.death_t ?? 0) + q.delta_time : 0;",
+          "v.ft = (v.ft ?? 0) + q.delta_time * (v.dying ? 4 + v.death_t * 6 : 1 + q.property('mazacraft:phase') * 1.5);",
+          "v.frame = math.mod(math.floor(v.ft), 8);",
+          "v.flash = v.dying ? math.clamp((math.sin(v.death_t * v.death_t * 100) * 0.5 + 0.5) * v.death_t / 5, 0, 0.85) : (q.property('mazacraft:mode') == 'stunned' ? 0.15 + 0.1 * math.sin(q.life_time * 720) : 0);"
+        ],
+        "animate": [
+          "ctrl"
+        ],
+        "scale": "1.6"
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.biaurelia_core",
+        "controller.render.mazacraft.biaurelia_body",
+        {
+          "controller.render.mazacraft.biaurelia_shield": "q.property('mazacraft:shielded')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#FF7AD9",
+        "overlay_color": "#5CE1FF"
+      }
+    }
+  }
+}

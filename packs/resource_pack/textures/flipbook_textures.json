@@ -4,5 +4,11 @@
     "atlas_tile": "mazacraft_rainbow_portal",
     "ticks_per_frame": 2,
     "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/blocks/prismatic_core",
+    "atlas_tile": "mazacraft_prismatic_core",
+    "ticks_per_frame": 3,
+    "blend_frames": true
   }
 ]

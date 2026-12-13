@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:jellyling",
+      "materials": {
+        "default": "slime_outer",
+        "core": "entity_alphatest"
+      },
+      "textures": {
+        "f0": "textures/entity/mazacraft/biaurelia_0",
+        "f1": "textures/entity/mazacraft/biaurelia_1",
+        "f2": "textures/entity/mazacraft/biaurelia_2",
+        "f3": "textures/entity/mazacraft/biaurelia_3",
+        "f4": "textures/entity/mazacraft/biaurelia_4",
+        "f5": "textures/entity/mazacraft/biaurelia_5",
+        "f6": "textures/entity/mazacraft/biaurelia_6",
+        "f7": "textures/entity/mazacraft/biaurelia_7"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.biaurelia"
+      },
+      "particle_effects": {
+        "drip": "mazacraft:prism_drip"
+      },
+      "animations": {
+        "pulse": "animation.mazacraft.biaurelia.pulse"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.speed = 1.3;",
+          "v.flare = 1.4;",
+          "v.charge = 0;",
+          "v.pt = (v.pt ?? 0) + q.delta_time * v.speed * 360;",
+          "v.ft = (v.ft ?? 0) + q.delta_time * 4;",
+          "v.frame = math.mod(math.floor(v.ft), 8);",
+          "v.flash = 0;"
+        ],
+        "animate": [
+          "pulse"
+        ],
+        "scale": "0.3"
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.biaurelia_core",
+        "controller.render.mazacraft.biaurelia_body"
+      ],
+      "spawn_egg": {
+        "base_color": "#C9A7FF",
+        "overlay_color": "#FF9BE0"
+      }
+    }
+  }
+}

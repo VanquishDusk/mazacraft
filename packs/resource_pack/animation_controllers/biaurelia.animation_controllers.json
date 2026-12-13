@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.biaurelia": {
+      "initial_state": "alive",
+      "states": {
+        "alive": {
+          "animations": [
+            "pulse"
+          ],
+          "transitions": [
+            {
+              "dying": "q.property('mazacraft:mode') == 'dying'"
+            }
+          ]
+        },
+        "dying": {
+          "animations": [
+            "pulse",
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,39 @@
 # Changelog
 
+## V4
+- New boss: **Biaurelia**, a giant pulsating rainbow jellyfish that rules the Rainbow
+  Dimension. Her bell glows and cycles through rainbow colours, beating like a heart.
+  She has 600 health and a boss bar. No text is shown on screen.
+- **Summoning:** craft a **Prismatic Pearl** (ender pearl in the middle, amethyst shard,
+  and red, orange, yellow, lime, light blue, blue and purple dye around it) and use it
+  in the Rainbow Dimension. A ritual of sparkles and rings plays where you stand, then
+  Biaurelia slowly descends from the sky. The pearl only works in the Rainbow Dimension
+  and fizzles if she is already nearby.
+- **The fight:**
+  - *Phase 1:* she drifts around the arena firing fans of **Prism Bolts**, and dives
+    down to sting everything under her bell (poison). This is when you can reach her with
+    a sword. **Hit a Prism Bolt to knock it back into her** for big damage (arrows work too).
+  - *At 2/3 health:* she rises inside a crystal **shield** and releases **Jellylings**
+    (small poisonous jellyfish). Kill them all to shatter the shield; she drops to the
+    ground stunned and takes extra damage.
+  - *Phase 2:* adds **Rainbow Rain** (glowing circles under every player turn into
+    beams of light a moment later: keep moving) and her tentacles pull you in while she
+    stings.
+  - *At 1/3 health:* shield and Jellylings again.
+  - *Phase 3:* faster attacks, plus **Bell Slam** (she rises, tracks a player, hangs for
+    a moment and plunges into the ground, leaving herself stunned) and **Prism
+    Shockwaves** (rings racing along the ground: jump over them).
+  - If everyone leaves or dies, she heals back to full after 30 seconds.
+- **Death:** she spins, flails and strobes white as her heartbeat speeds up, swelling
+  while rainbow rings and beams rise off her. After six seconds she bursts in a huge
+  rainbow explosion with a white screen flash, fireworks and camera shake, and showers
+  loot: **Prismatic Jelly**, a **Prismatic Core**, diamonds, emeralds, amethyst,
+  glowstone, bottles o' enchanting, dyes and lots of experience.
+- **Prismatic Jelly:** food that gives regeneration, absorption, night vision, jump
+  boost and slow falling.
+- **Prismatic Core:** a decorative block of swirling rainbow light (light level 15).
+- Biaurelia and Jellylings have spawn eggs in Creative.
+
 ## V3
 - The **Rainbow Dimension** is now a full overworld-style landscape instead of a thin
   floating crust:

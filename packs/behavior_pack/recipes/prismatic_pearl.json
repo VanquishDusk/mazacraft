@@ -1,0 +1,54 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mazacraft:prismatic_pearl"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ROY",
+      "AEG",
+      "VBC"
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:red_dye"
+      },
+      "O": {
+        "item": "minecraft:orange_dye"
+      },
+      "Y": {
+        "item": "minecraft:yellow_dye"
+      },
+      "G": {
+        "item": "minecraft:lime_dye"
+      },
+      "C": {
+        "item": "minecraft:light_blue_dye"
+      },
+      "B": {
+        "item": "minecraft:blue_dye"
+      },
+      "V": {
+        "item": "minecraft:purple_dye"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "E": {
+        "item": "minecraft:ender_pearl"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:ender_pearl"
+      }
+    ],
+    "result": {
+      "item": "mazacraft:prismatic_pearl",
+      "count": 1
+    }
+  }
+}

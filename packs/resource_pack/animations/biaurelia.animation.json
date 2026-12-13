@@ -1,0 +1,972 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.biaurelia.pulse": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "bell": {
+          "scale": [
+            "1 + 0.08 * math.sin(v.pt)",
+            "1 - 0.11 * math.sin(v.pt)",
+            "1 + 0.08 * math.sin(v.pt)"
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "1.6 * math.sin(v.pt - 70)",
+            0
+          ]
+        },
+        "core": {
+          "scale": "1 + 0.12 * math.sin(v.pt * 2) + 0.25 * v.charge"
+        },
+        "tentacle0_0": {
+          "rotation": [
+            "0.000 * ((6 * math.sin(v.pt - 0)) + 6 * (v.flare - 1)) * v.flare + -1.000 * 3.6 * math.cos(v.pt * 0.5 + 0)",
+            0,
+            "-1.000 * ((6 * math.sin(v.pt - 0)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 3.6 * math.cos(v.pt * 0.5 + 0)"
+          ]
+        },
+        "tentacle0_1": {
+          "rotation": [
+            "0.000 * ((10 * math.sin(v.pt - 40)) + 6 * (v.flare - 1)) * v.flare + -1.000 * 6.0 * math.cos(v.pt * 0.5 + 30)",
+            0,
+            "-1.000 * ((10 * math.sin(v.pt - 40)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 6.0 * math.cos(v.pt * 0.5 + 30)"
+          ]
+        },
+        "tentacle0_2": {
+          "rotation": [
+            "0.000 * ((14 * math.sin(v.pt - 80)) + 6 * (v.flare - 1)) * v.flare + -1.000 * 8.4 * math.cos(v.pt * 0.5 + 60)",
+            0,
+            "-1.000 * ((14 * math.sin(v.pt - 80)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 8.4 * math.cos(v.pt * 0.5 + 60)"
+          ]
+        },
+        "tentacle1_0": {
+          "rotation": [
+            "0.707 * ((6 * math.sin(v.pt - 25)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 3.6 * math.cos(v.pt * 0.5 + 45)",
+            0,
+            "-0.707 * ((6 * math.sin(v.pt - 25)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 3.6 * math.cos(v.pt * 0.5 + 45)"
+          ]
+        },
+        "tentacle1_1": {
+          "rotation": [
+            "0.707 * ((10 * math.sin(v.pt - 65)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 6.0 * math.cos(v.pt * 0.5 + 75)",
+            0,
+            "-0.707 * ((10 * math.sin(v.pt - 65)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 6.0 * math.cos(v.pt * 0.5 + 75)"
+          ]
+        },
+        "tentacle1_2": {
+          "rotation": [
+            "0.707 * ((14 * math.sin(v.pt - 105)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 8.4 * math.cos(v.pt * 0.5 + 105)",
+            0,
+            "-0.707 * ((14 * math.sin(v.pt - 105)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 8.4 * math.cos(v.pt * 0.5 + 105)"
+          ]
+        },
+        "tentacle2_0": {
+          "rotation": [
+            "1.000 * ((6 * math.sin(v.pt - 50)) + 6 * (v.flare - 1)) * v.flare + -0.000 * 3.6 * math.cos(v.pt * 0.5 + 90)",
+            0,
+            "-0.000 * ((6 * math.sin(v.pt - 50)) + 6 * (v.flare - 1)) * v.flare - 1.000 * 3.6 * math.cos(v.pt * 0.5 + 90)"
+          ]
+        },
+        "tentacle2_1": {
+          "rotation": [
+            "1.000 * ((10 * math.sin(v.pt - 90)) + 6 * (v.flare - 1)) * v.flare + -0.000 * 6.0 * math.cos(v.pt * 0.5 + 120)",
+            0,
+            "-0.000 * ((10 * math.sin(v.pt - 90)) + 6 * (v.flare - 1)) * v.flare - 1.000 * 6.0 * math.cos(v.pt * 0.5 + 120)"
+          ]
+        },
+        "tentacle2_2": {
+          "rotation": [
+            "1.000 * ((14 * math.sin(v.pt - 130)) + 6 * (v.flare - 1)) * v.flare + -0.000 * 8.4 * math.cos(v.pt * 0.5 + 150)",
+            0,
+            "-0.000 * ((14 * math.sin(v.pt - 130)) + 6 * (v.flare - 1)) * v.flare - 1.000 * 8.4 * math.cos(v.pt * 0.5 + 150)"
+          ]
+        },
+        "tentacle3_0": {
+          "rotation": [
+            "0.707 * ((6 * math.sin(v.pt - 75)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 3.6 * math.cos(v.pt * 0.5 + 135)",
+            0,
+            "0.707 * ((6 * math.sin(v.pt - 75)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 3.6 * math.cos(v.pt * 0.5 + 135)"
+          ]
+        },
+        "tentacle3_1": {
+          "rotation": [
+            "0.707 * ((10 * math.sin(v.pt - 115)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 6.0 * math.cos(v.pt * 0.5 + 165)",
+            0,
+            "0.707 * ((10 * math.sin(v.pt - 115)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 6.0 * math.cos(v.pt * 0.5 + 165)"
+          ]
+        },
+        "tentacle3_2": {
+          "rotation": [
+            "0.707 * ((14 * math.sin(v.pt - 155)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 8.4 * math.cos(v.pt * 0.5 + 195)",
+            0,
+            "0.707 * ((14 * math.sin(v.pt - 155)) + 6 * (v.flare - 1)) * v.flare - 0.707 * 8.4 * math.cos(v.pt * 0.5 + 195)"
+          ]
+        },
+        "tentacle4_0": {
+          "rotation": [
+            "0.000 * ((6 * math.sin(v.pt - 100)) + 6 * (v.flare - 1)) * v.flare + 1.000 * 3.6 * math.cos(v.pt * 0.5 + 180)",
+            0,
+            "1.000 * ((6 * math.sin(v.pt - 100)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 3.6 * math.cos(v.pt * 0.5 + 180)"
+          ]
+        },
+        "tentacle4_1": {
+          "rotation": [
+            "0.000 * ((10 * math.sin(v.pt - 140)) + 6 * (v.flare - 1)) * v.flare + 1.000 * 6.0 * math.cos(v.pt * 0.5 + 210)",
+            0,
+            "1.000 * ((10 * math.sin(v.pt - 140)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 6.0 * math.cos(v.pt * 0.5 + 210)"
+          ]
+        },
+        "tentacle4_2": {
+          "rotation": [
+            "0.000 * ((14 * math.sin(v.pt - 180)) + 6 * (v.flare - 1)) * v.flare + 1.000 * 8.4 * math.cos(v.pt * 0.5 + 240)",
+            0,
+            "1.000 * ((14 * math.sin(v.pt - 180)) + 6 * (v.flare - 1)) * v.flare - 0.000 * 8.4 * math.cos(v.pt * 0.5 + 240)"
+          ]
+        },
+        "tentacle5_0": {
+          "rotation": [
+            "-0.707 * ((6 * math.sin(v.pt - 125)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 3.6 * math.cos(v.pt * 0.5 + 225)",
+            0,
+            "0.707 * ((6 * math.sin(v.pt - 125)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 3.6 * math.cos(v.pt * 0.5 + 225)"
+          ]
+        },
+        "tentacle5_1": {
+          "rotation": [
+            "-0.707 * ((10 * math.sin(v.pt - 165)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 6.0 * math.cos(v.pt * 0.5 + 255)",
+            0,
+            "0.707 * ((10 * math.sin(v.pt - 165)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 6.0 * math.cos(v.pt * 0.5 + 255)"
+          ]
+        },
+        "tentacle5_2": {
+          "rotation": [
+            "-0.707 * ((14 * math.sin(v.pt - 205)) + 6 * (v.flare - 1)) * v.flare + 0.707 * 8.4 * math.cos(v.pt * 0.5 + 285)",
+            0,
+            "0.707 * ((14 * math.sin(v.pt - 205)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 8.4 * math.cos(v.pt * 0.5 + 285)"
+          ]
+        },
+        "tentacle6_0": {
+          "rotation": [
+            "-1.000 * ((6 * math.sin(v.pt - 150)) + 6 * (v.flare - 1)) * v.flare + 0.000 * 3.6 * math.cos(v.pt * 0.5 + 270)",
+            0,
+            "0.000 * ((6 * math.sin(v.pt - 150)) + 6 * (v.flare - 1)) * v.flare - -1.000 * 3.6 * math.cos(v.pt * 0.5 + 270)"
+          ]
+        },
+        "tentacle6_1": {
+          "rotation": [
+            "-1.000 * ((10 * math.sin(v.pt - 190)) + 6 * (v.flare - 1)) * v.flare + 0.000 * 6.0 * math.cos(v.pt * 0.5 + 300)",
+            0,
+            "0.000 * ((10 * math.sin(v.pt - 190)) + 6 * (v.flare - 1)) * v.flare - -1.000 * 6.0 * math.cos(v.pt * 0.5 + 300)"
+          ]
+        },
+        "tentacle6_2": {
+          "rotation": [
+            "-1.000 * ((14 * math.sin(v.pt - 230)) + 6 * (v.flare - 1)) * v.flare + 0.000 * 8.4 * math.cos(v.pt * 0.5 + 330)",
+            0,
+            "0.000 * ((14 * math.sin(v.pt - 230)) + 6 * (v.flare - 1)) * v.flare - -1.000 * 8.4 * math.cos(v.pt * 0.5 + 330)"
+          ]
+        },
+        "tentacle7_0": {
+          "rotation": [
+            "-0.707 * ((6 * math.sin(v.pt - 175)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 3.6 * math.cos(v.pt * 0.5 + 315)",
+            0,
+            "-0.707 * ((6 * math.sin(v.pt - 175)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 3.6 * math.cos(v.pt * 0.5 + 315)"
+          ]
+        },
+        "tentacle7_1": {
+          "rotation": [
+            "-0.707 * ((10 * math.sin(v.pt - 215)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 6.0 * math.cos(v.pt * 0.5 + 345)",
+            0,
+            "-0.707 * ((10 * math.sin(v.pt - 215)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 6.0 * math.cos(v.pt * 0.5 + 345)"
+          ]
+        },
+        "tentacle7_2": {
+          "rotation": [
+            "-0.707 * ((14 * math.sin(v.pt - 255)) + 6 * (v.flare - 1)) * v.flare + -0.707 * 8.4 * math.cos(v.pt * 0.5 + 375)",
+            0,
+            "-0.707 * ((14 * math.sin(v.pt - 255)) + 6 * (v.flare - 1)) * v.flare - -0.707 * 8.4 * math.cos(v.pt * 0.5 + 375)"
+          ]
+        },
+        "arm0_0": {
+          "rotation": [
+            "5 * math.sin(v.pt * 0.7 + 0)",
+            0,
+            "4 * math.cos(v.pt * 0.6 + 0)"
+          ]
+        },
+        "arm0_1": {
+          "rotation": [
+            "9 * math.sin(v.pt * 0.7 + 50)",
+            0,
+            "8 * math.cos(v.pt * 0.6 + 50)"
+          ]
+        },
+        "arm1_0": {
+          "rotation": [
+            "5 * math.sin(v.pt * 0.7 + 90)",
+            0,
+            "4 * math.cos(v.pt * 0.6 + 90)"
+          ]
+        },
+        "arm1_1": {
+          "rotation": [
+            "9 * math.sin(v.pt * 0.7 + 140)",
+            0,
+            "8 * math.cos(v.pt * 0.6 + 140)"
+          ]
+        },
+        "arm2_0": {
+          "rotation": [
+            "5 * math.sin(v.pt * 0.7 + 180)",
+            0,
+            "4 * math.cos(v.pt * 0.6 + 180)"
+          ]
+        },
+        "arm2_1": {
+          "rotation": [
+            "9 * math.sin(v.pt * 0.7 + 230)",
+            0,
+            "8 * math.cos(v.pt * 0.6 + 230)"
+          ]
+        },
+        "arm3_0": {
+          "rotation": [
+            "5 * math.sin(v.pt * 0.7 + 270)",
+            0,
+            "4 * math.cos(v.pt * 0.6 + 270)"
+          ]
+        },
+        "arm3_1": {
+          "rotation": [
+            "9 * math.sin(v.pt * 0.7 + 320)",
+            0,
+            "8 * math.cos(v.pt * 0.6 + 320)"
+          ]
+        }
+      },
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "drip",
+            "locator": "tip0"
+          },
+          {
+            "effect": "drip",
+            "locator": "tip5"
+          }
+        ],
+        "0.25": [
+          {
+            "effect": "drip",
+            "locator": "tip2"
+          },
+          {
+            "effect": "drip",
+            "locator": "tip7"
+          }
+        ],
+        "0.5": [
+          {
+            "effect": "drip",
+            "locator": "tip4"
+          },
+          {
+            "effect": "drip",
+            "locator": "tip1"
+          }
+        ],
+        "0.75": [
+          {
+            "effect": "drip",
+            "locator": "tip6"
+          },
+          {
+            "effect": "drip",
+            "locator": "tip3"
+          }
+        ]
+      }
+    },
+    "animation.mazacraft.biaurelia.death": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 6.0,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            "math.pow(q.anim_time, 2.2) * 55",
+            0
+          ],
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "4.5": [
+              1.08,
+              1.08,
+              1.08
+            ],
+            "5.6": [
+              1.35,
+              1.35,
+              1.35
+            ],
+            "5.85": [
+              1.6,
+              1.6,
+              1.6
+            ],
+            "6.0": [
+              0.01,
+              0.01,
+              0.01
+            ]
+          }
+        },
+        "bell": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "3.5": [
+              "1 + 0.15 * math.sin(q.anim_time * 1400)",
+              "1 - 0.15 * math.sin(q.anim_time * 1400)",
+              "1 + 0.15 * math.sin(q.anim_time * 1400)"
+            ],
+            "5.0": [
+              1.5,
+              1.2,
+              1.5
+            ],
+            "5.7": [
+              1.9,
+              1.5,
+              1.9
+            ]
+          }
+        },
+        "core": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "4.0": [
+              1.6,
+              1.6,
+              1.6
+            ],
+            "5.5": [
+              2.6,
+              2.6,
+              2.6
+            ],
+            "5.9": [
+              3.2,
+              3.2,
+              3.2
+            ]
+          }
+        },
+        "body": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.0": [
+              "math.sin(q.anim_time * 2000) * 0.8",
+              "math.cos(q.anim_time * 1700) * 0.8",
+              0
+            ],
+            "5.5": [
+              0,
+              4,
+              0
+            ]
+          }
+        },
+        "tentacle0_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 0) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-1.000 * math.sin(q.anim_time * 700 + 0) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 60",
+              0,
+              "-1.000 * 60"
+            ]
+          }
+        },
+        "tentacle0_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 0) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-1.000 * math.sin(q.anim_time * 790 + 0) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 95",
+              0,
+              "-1.000 * 95"
+            ]
+          }
+        },
+        "tentacle0_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 0) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-1.000 * math.sin(q.anim_time * 880 + 0) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 130",
+              0,
+              "-1.000 * 130"
+            ]
+          }
+        },
+        "tentacle1_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 70) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 700 + 70) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 60",
+              0,
+              "-0.707 * 60"
+            ]
+          }
+        },
+        "tentacle1_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 70) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 790 + 70) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 95",
+              0,
+              "-0.707 * 95"
+            ]
+          }
+        },
+        "tentacle1_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 70) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 880 + 70) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 130",
+              0,
+              "-0.707 * 130"
+            ]
+          }
+        },
+        "tentacle2_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 140) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.000 * math.sin(q.anim_time * 700 + 140) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "1.000 * 60",
+              0,
+              "-0.000 * 60"
+            ]
+          }
+        },
+        "tentacle2_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 140) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.000 * math.sin(q.anim_time * 790 + 140) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "1.000 * 95",
+              0,
+              "-0.000 * 95"
+            ]
+          }
+        },
+        "tentacle2_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 140) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.000 * math.sin(q.anim_time * 880 + 140) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "1.000 * 130",
+              0,
+              "-0.000 * 130"
+            ]
+          }
+        },
+        "tentacle3_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 210) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 700 + 210) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 60",
+              0,
+              "0.707 * 60"
+            ]
+          }
+        },
+        "tentacle3_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 210) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 790 + 210) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 95",
+              0,
+              "0.707 * 95"
+            ]
+          }
+        },
+        "tentacle3_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 210) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 880 + 210) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.707 * 130",
+              0,
+              "0.707 * 130"
+            ]
+          }
+        },
+        "tentacle4_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 280) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "1.000 * math.sin(q.anim_time * 700 + 280) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 60",
+              0,
+              "1.000 * 60"
+            ]
+          }
+        },
+        "tentacle4_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 280) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "1.000 * math.sin(q.anim_time * 790 + 280) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 95",
+              0,
+              "1.000 * 95"
+            ]
+          }
+        },
+        "tentacle4_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 280) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "1.000 * math.sin(q.anim_time * 880 + 280) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "0.000 * 130",
+              0,
+              "1.000 * 130"
+            ]
+          }
+        },
+        "tentacle5_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 350) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 700 + 350) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 60",
+              0,
+              "0.707 * 60"
+            ]
+          }
+        },
+        "tentacle5_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 350) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 790 + 350) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 95",
+              0,
+              "0.707 * 95"
+            ]
+          }
+        },
+        "tentacle5_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 350) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.707 * math.sin(q.anim_time * 880 + 350) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 130",
+              0,
+              "0.707 * 130"
+            ]
+          }
+        },
+        "tentacle6_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 420) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.000 * math.sin(q.anim_time * 700 + 420) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-1.000 * 60",
+              0,
+              "0.000 * 60"
+            ]
+          }
+        },
+        "tentacle6_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 420) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.000 * math.sin(q.anim_time * 790 + 420) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-1.000 * 95",
+              0,
+              "0.000 * 95"
+            ]
+          }
+        },
+        "tentacle6_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 420) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "0.000 * math.sin(q.anim_time * 880 + 420) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-1.000 * 130",
+              0,
+              "0.000 * 130"
+            ]
+          }
+        },
+        "tentacle7_0": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 700 + 490) * 25 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 700 + 490) * 25 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 60",
+              0,
+              "-0.707 * 60"
+            ]
+          }
+        },
+        "tentacle7_1": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 790 + 490) * 35 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 790 + 490) * 35 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 95",
+              0,
+              "-0.707 * 95"
+            ]
+          }
+        },
+        "tentacle7_2": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "4.2": [
+              "math.sin(q.anim_time * 880 + 490) * 45 * math.min(q.anim_time, 2) / 2",
+              0,
+              "-0.707 * math.sin(q.anim_time * 880 + 490) * 45 * math.min(q.anim_time, 2) / 2"
+            ],
+            "5.4": [
+              "-0.707 * 130",
+              0,
+              "-0.707 * 130"
+            ]
+          }
+        }
+      },
+      "particle_effects": {
+        "0.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "0.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "0.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "0.75": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "1.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "1.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "1.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "1.75": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "2.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "2.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "2.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "2.75": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "3.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "3.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "3.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "3.75": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "4.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "4.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "4.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "4.75": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "5.00": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "5.25": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "5.50": {
+          "effect": "burst",
+          "locator": "core"
+        },
+        "5.75": {
+          "effect": "burst",
+          "locator": "core"
+        }
+      }
+    },
+    "animation.mazacraft.prism_bolt.spin": {
+      "loop": true,
+      "bones": {
+        "bolt": {
+          "rotation": [
+            "q.life_time * 540",
+            "q.life_time * 720",
+            0
+          ]
+        }
+      },
+      "particle_effects": {
+        "0.0": {
+          "effect": "trail"
+        }
+      }
+    }
+  }
+}

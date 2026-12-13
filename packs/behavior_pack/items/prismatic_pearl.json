@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:prismatic_pearl",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.mazacraft:prismatic_pearl.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_prismatic_pearl"
+        }
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:glint": true,
+      "mazacraft:summon_biaurelia": {}
+    }
+  }
+}

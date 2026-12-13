@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V3** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V4** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V3.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V4.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -15,12 +15,23 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   portal and light it with flint and steel. The dimension is an overworld-style
   landscape of rainbow clay with its own biomes.
 - **Glimmerwing** and **Prismhorn**: rainbow mobs that live in the Rainbow Dimension.
+- **Biaurelia**: the Rainbow Dimension's boss, a giant rainbow jellyfish. Craft a
+  **Prismatic Pearl** and use it in the Rainbow Dimension to summon her (recipe and fight
+  guide in `CHANGELOG.md`).
+
+  ```
+  red dye     orange dye   yellow dye
+  amethyst    ender pearl  lime dye
+  purple dye  blue dye     light blue dye
+  ```
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
 
 ![Prismhorn](docs/prismhorn.png) ![Glimmerwing](docs/glimmerwing.png)
+
+![Biaurelia](docs/biaurelia.png) ![Biaurelia shielded](docs/biaurelia_shield.png)
 
 ## Building / updating
 ```
@@ -32,5 +43,6 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 
 ## Layout
 - `packs/behavior_pack` – blocks, worldgen features/rules, loot tables, script, structures
-- `packs/resource_pack` – textures, models and names for the custom blocks
-- `tools/build.py` – structure generator and packager
+- `packs/resource_pack` – textures, models, animations, particles and names
+- `tools/build.py` – structure and texture generator, and packager
+- `tools/biaurelia_assets.py` – Biaurelia's model, animations, textures and particles

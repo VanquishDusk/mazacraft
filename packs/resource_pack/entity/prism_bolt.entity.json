@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:prism_bolt",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/prism_bolt"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.prism_bolt"
+      },
+      "particle_effects": {
+        "trail": "mazacraft:prism_trail"
+      },
+      "animations": {
+        "spin": "animation.mazacraft.prism_bolt.spin"
+      },
+      "scripts": {
+        "animate": [
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.prism_bolt"
+      ]
+    }
+  }
+}

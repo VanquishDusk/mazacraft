@@ -27,6 +27,29 @@
           "hurt": "mob.bat.hurt",
           "death": "mob.bat.death"
         }
+      },
+      "mazacraft:biaurelia": {
+        "volume": 2.0,
+        "pitch": [
+          0.45,
+          0.6
+        ],
+        "events": {
+          "ambient": "mob.glow_squid.ambient",
+          "hurt": "mob.glow_squid.hurt"
+        }
+      },
+      "mazacraft:jellyling": {
+        "volume": 0.8,
+        "pitch": [
+          1.4,
+          1.7
+        ],
+        "events": {
+          "ambient": "mob.glow_squid.ambient",
+          "hurt": "mob.glow_squid.hurt",
+          "death": "bubble.pop"
+        }
       }
     }
   }

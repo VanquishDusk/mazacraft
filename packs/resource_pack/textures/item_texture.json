@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "mazacraft",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mazacraft_prismatic_pearl": {
+      "textures": "textures/items/prismatic_pearl"
+    },
+    "mazacraft_prismatic_jelly": {
+      "textures": "textures/items/prismatic_jelly"
+    }
+  }
+}
