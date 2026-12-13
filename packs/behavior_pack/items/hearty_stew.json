@@ -2,23 +2,23 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:fish_chowder",
+      "identifier": "mazacraft:hearty_stew",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:fish_chowder.name"
+        "value": "item.mazacraft:hearty_stew.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_fish_chowder"
+          "default": "mazacraft_hearty_stew"
         }
       },
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
-        "nutrition": 9,
+        "nutrition": 10,
         "saturation_modifier": 1.0
       },
       "minecraft:use_animation": "eat",
@@ -34,17 +34,16 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "water_breathing",
-            "seconds": 240,
+            "id": "health_boost",
+            "seconds": 180,
             "level": 1
           },
           {
-            "id": "conduit_power",
-            "seconds": 120,
+            "id": "regeneration",
+            "seconds": 6,
             "level": 1
           }
-        ],
-        "bowl": true
+        ]
       }
     }
   }

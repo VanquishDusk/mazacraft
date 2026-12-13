@@ -2,18 +2,18 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:pumpkin_soup",
+      "identifier": "mazacraft:forest_stew",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:pumpkin_soup.name"
+        "value": "item.mazacraft:forest_stew.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_pumpkin_soup"
+          "default": "mazacraft_forest_stew"
         }
       },
       "minecraft:max_stack_size": 16,
@@ -34,12 +34,16 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "absorption",
+            "id": "night_vision",
+            "seconds": 180,
+            "level": 1
+          },
+          {
+            "id": "speed",
             "seconds": 120,
-            "level": 2
+            "level": 1
           }
-        ],
-        "bowl": true
+        ]
       }
     }
   }

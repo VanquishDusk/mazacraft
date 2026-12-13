@@ -2,24 +2,24 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:miners_goulash",
+      "identifier": "mazacraft:pumpkin_soup",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:miners_goulash.name"
+        "value": "item.mazacraft:pumpkin_soup.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_miners_goulash"
+          "default": "mazacraft_pumpkin_soup"
         }
       },
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
-        "nutrition": 10,
-        "saturation_modifier": 1.0
+        "nutrition": 8,
+        "saturation_modifier": 0.9
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -34,12 +34,11 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "haste",
-            "seconds": 180,
+            "id": "absorption",
+            "seconds": 120,
             "level": 2
           }
-        ],
-        "bowl": true
+        ]
       }
     }
   }

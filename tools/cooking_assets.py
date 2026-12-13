@@ -83,11 +83,10 @@ def food_item(ident, nutrition, saturation, effects, cures, stack, bowl, sparkle
     food = {"nutrition": nutrition, "saturation_modifier": saturation}
     if cures or sparkle:
         food["can_always_eat"] = True
-    # The empty bowl is handed back by scripts/cooking/meals.js rather than
-    # by "using_converts_to", so these items match the Prismatic Jelly, a
-    # custom food that is known to show up in game.
-    if bowl:
-        meal["bowl"] = True
+    # The empty bowl is handed back by scripts/cooking/meals.js (it knows the
+    # bowl foods from BOWL_FOODS in recipes.js), not by "using_converts_to" or
+    # a component setting, so these items match the Prismatic Jelly, a custom
+    # food that is known to show up in game.
     components = {
         "minecraft:display_name": {"value": f"item.mazacraft:{ident}.name"},
         "minecraft:icon": {"textures": {"default": f"mazacraft_{ident}"}},
@@ -98,7 +97,7 @@ def food_item(ident, nutrition, saturation, effects, cures, stack, bowl, sparkle
         "minecraft:tags": {"tags": ["minecraft:is_food"]},
     }
     if effects or cures or sparkle or bowl:
-        components["mazacraft:meal"] = meal
+        components["mazacraft:meal"] = meal if (effects or cures or sparkle) else {}
     return {
         "format_version": "1.21.90",
         "minecraft:item": {
@@ -290,6 +289,9 @@ def recipes_js():
         "export const RECIPES = {", recipes, "};",
         "",
         f'export const MUSH = "{MUSH[0]}";',
+        "",
+        "// Foods served in a bowl: eating one gives the bowl back.",
+        "export const BOWL_FOODS = new Set([" + ", ".join(f'"mazacraft:{s[0]}"' for s in STEWS + [MUSH]) + "]);",
         "",
         "// Everything the pot accepts (the wrong mix makes Mystery Mush).",
         "export const INGREDIENTS = new Set([", ",\n".join(f'  "{i}"' for i in accepted), "]);",
@@ -619,9 +621,11 @@ def write_all(bp, rp, png):
     names = {}
     item_tex = json.loads((rp / "textures/item_texture.json").read_text())
     for ident, name, item, icon in all_foods():
-        dump(bp / f"items/food/{ident}.json", item)
-        image(rp / f"textures/items/mazacraft/{ident}.png", icon)
-        item_tex["texture_data"][f"mazacraft_{ident}"] = {"textures": f"textures/items/mazacraft/{ident}"}
+        # Same layout as the Prismatic Jelly: item file at the top of items/,
+        # icon at the top of textures/items/ (prefixed, so no vanilla clash).
+        dump(bp / f"items/{ident}.json", item)
+        image(rp / f"textures/items/mazacraft_{ident}.png", icon)
+        item_tex["texture_data"][f"mazacraft_{ident}"] = {"textures": f"textures/items/mazacraft_{ident}"}
         names[f"item.mazacraft:{ident}.name"] = name
     dump(rp / "textures/item_texture.json", item_tex)
 

@@ -14,6 +14,9 @@ export const RECIPES = {
 
 export const MUSH = "mystery_mush";
 
+// Foods served in a bowl: eating one gives the bowl back.
+export const BOWL_FOODS = new Set(["mazacraft:hearty_stew", "mazacraft:chicken_soup", "mazacraft:fish_chowder", "mazacraft:pumpkin_soup", "mazacraft:forest_stew", "mazacraft:miners_goulash", "mazacraft:nether_chili", "mazacraft:rainbow_stew", "mazacraft:mystery_mush"]);
+
 // Everything the pot accepts (the wrong mix makes Mystery Mush).
 export const INGREDIENTS = new Set([
   "mazacraft:prismatic_jelly",

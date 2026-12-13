@@ -1,9 +1,10 @@
 // Effects of the new foods. Each food item lists its effects in its own JSON
 // under the "mazacraft:meal" component, for example
 //   "mazacraft:meal": { "effects": [{ "id": "haste", "seconds": 180, "level": 2 }], "cures": ["poison"] }
-// Stews also have "bowl": true, and give the empty bowl back.
+// Stews (BOWL_FOODS) give the empty bowl back.
 
 import { ItemStack, MolangVariableMap, system } from "@minecraft/server";
+import { BOWL_FOODS } from "./recipes.js";
 
 /** Give back the empty bowl a stew was served in (or drop it if full). */
 function returnBowl(player) {
@@ -19,9 +20,10 @@ function returnBowl(player) {
   });
 }
 
-function eat(player, params) {
-  if (!player || !params) return;
-  if (params.bowl && player.typeId === "minecraft:player") returnBowl(player);
+function eat(player, params, typeId) {
+  if (!player) return;
+  if (BOWL_FOODS.has(typeId) && player.typeId === "minecraft:player") returnBowl(player);
+  params ??= {};
   for (const name of params.cures ?? []) {
     try {
       player.removeEffect(name);
@@ -53,8 +55,14 @@ function eat(player, params) {
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
   itemComponentRegistry.registerCustomComponent("mazacraft:meal", {
-    onConsume({ source }, { params }) {
-      eat(source, /** @type {any} */ (params));
+    onConsume({ source, itemStack }, { params }) {
+      let typeId;
+      try {
+        typeId = itemStack?.typeId;
+      } catch (e) {
+        // Fine.
+      }
+      eat(source, /** @type {any} */ (params), typeId);
     },
   });
 });

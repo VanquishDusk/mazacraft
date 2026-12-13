@@ -2,24 +2,25 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:hearty_stew",
+      "identifier": "mazacraft:chicken_soup",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:hearty_stew.name"
+        "value": "item.mazacraft:chicken_soup.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_hearty_stew"
+          "default": "mazacraft_chicken_soup"
         }
       },
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
-        "nutrition": 10,
-        "saturation_modifier": 1.0
+        "nutrition": 8,
+        "saturation_modifier": 1.0,
+        "can_always_eat": true
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -34,17 +35,19 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "health_boost",
-            "seconds": 180,
-            "level": 1
-          },
-          {
             "id": "regeneration",
-            "seconds": 6,
+            "seconds": 12,
             "level": 1
           }
         ],
-        "bowl": true
+        "cures": [
+          "poison",
+          "wither",
+          "hunger",
+          "nausea",
+          "weakness",
+          "slowness"
+        ]
       }
     }
   }

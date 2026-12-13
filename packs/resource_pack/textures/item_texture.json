@@ -9,43 +9,43 @@
       "textures": "textures/items/prismatic_jelly"
     },
     "mazacraft_hearty_stew": {
-      "textures": "textures/items/mazacraft/hearty_stew"
+      "textures": "textures/items/mazacraft_hearty_stew"
     },
     "mazacraft_chicken_soup": {
-      "textures": "textures/items/mazacraft/chicken_soup"
+      "textures": "textures/items/mazacraft_chicken_soup"
     },
     "mazacraft_fish_chowder": {
-      "textures": "textures/items/mazacraft/fish_chowder"
+      "textures": "textures/items/mazacraft_fish_chowder"
     },
     "mazacraft_pumpkin_soup": {
-      "textures": "textures/items/mazacraft/pumpkin_soup"
+      "textures": "textures/items/mazacraft_pumpkin_soup"
     },
     "mazacraft_forest_stew": {
-      "textures": "textures/items/mazacraft/forest_stew"
+      "textures": "textures/items/mazacraft_forest_stew"
     },
     "mazacraft_miners_goulash": {
-      "textures": "textures/items/mazacraft/miners_goulash"
+      "textures": "textures/items/mazacraft_miners_goulash"
     },
     "mazacraft_nether_chili": {
-      "textures": "textures/items/mazacraft/nether_chili"
+      "textures": "textures/items/mazacraft_nether_chili"
     },
     "mazacraft_rainbow_stew": {
-      "textures": "textures/items/mazacraft/rainbow_stew"
+      "textures": "textures/items/mazacraft_rainbow_stew"
     },
     "mazacraft_mystery_mush": {
-      "textures": "textures/items/mazacraft/mystery_mush"
+      "textures": "textures/items/mazacraft_mystery_mush"
     },
     "mazacraft_fried_egg": {
-      "textures": "textures/items/mazacraft/fried_egg"
+      "textures": "textures/items/mazacraft_fried_egg"
     },
     "mazacraft_breakfast_sandwich": {
-      "textures": "textures/items/mazacraft/breakfast_sandwich"
+      "textures": "textures/items/mazacraft_breakfast_sandwich"
     },
     "mazacraft_apple_pie": {
-      "textures": "textures/items/mazacraft/apple_pie"
+      "textures": "textures/items/mazacraft_apple_pie"
     },
     "mazacraft_berry_pie": {
-      "textures": "textures/items/mazacraft/berry_pie"
+      "textures": "textures/items/mazacraft_berry_pie"
     },
     "mazacraft_savior_katana": {
       "textures": "textures/items/mazacraft/savior_katana"

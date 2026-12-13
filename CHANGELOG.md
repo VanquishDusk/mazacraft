@@ -1,5 +1,21 @@
 # Changelog
 
+## V12
+Fix attempt for the invisible stews and soups.
+
+- **Stews, soups and the other new foods** (pies, fried egg, breakfast sandwich, Mystery
+  Mush) were still showing up invisible, both in the inventory and in your hand.
+  Their item files and textures were already correct, so this release removes every
+  remaining difference between them and the Prismatic Jelly, a custom food that does
+  show up in game:
+  - Their item files now sit at the top of the items folder, like the jelly's,
+    instead of in a `food` subfolder.
+  - Their icons now sit at the top of the item textures folder, like the jelly's
+    (named `mazacraft_<food>.png`), instead of in a `mazacraft` subfolder.
+  - Stews no longer carry an extra "bowl" setting. The add-on's script now knows
+    which foods come in a bowl, and still gives the empty bowl back when you eat one.
+- Nothing else changed: same recipes, effects and pot.
+
 ## V11
 The Great Pyramid, and the boss who sleeps under it: the Mummy Pharaoh.
 

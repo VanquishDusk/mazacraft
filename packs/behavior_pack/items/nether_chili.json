@@ -2,25 +2,24 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:chicken_soup",
+      "identifier": "mazacraft:nether_chili",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:chicken_soup.name"
+        "value": "item.mazacraft:nether_chili.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_chicken_soup"
+          "default": "mazacraft_nether_chili"
         }
       },
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
-        "nutrition": 8,
-        "saturation_modifier": 1.0,
-        "can_always_eat": true
+        "nutrition": 9,
+        "saturation_modifier": 0.9
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -35,20 +34,16 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "regeneration",
-            "seconds": 12,
+            "id": "fire_resistance",
+            "seconds": 240,
+            "level": 1
+          },
+          {
+            "id": "strength",
+            "seconds": 90,
             "level": 1
           }
-        ],
-        "cures": [
-          "poison",
-          "wither",
-          "hunger",
-          "nausea",
-          "weakness",
-          "slowness"
-        ],
-        "bowl": true
+        ]
       }
     }
   }

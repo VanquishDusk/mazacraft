@@ -2,25 +2,24 @@
   "format_version": "1.21.90",
   "minecraft:item": {
     "description": {
-      "identifier": "mazacraft:rainbow_stew",
+      "identifier": "mazacraft:mystery_mush",
       "menu_category": {
         "category": "items"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.mazacraft:rainbow_stew.name"
+        "value": "item.mazacraft:mystery_mush.name"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "mazacraft_rainbow_stew"
+          "default": "mazacraft_mystery_mush"
         }
       },
       "minecraft:max_stack_size": 16,
       "minecraft:food": {
-        "nutrition": 12,
-        "saturation_modifier": 1.2,
-        "can_always_eat": true
+        "nutrition": 3,
+        "saturation_modifier": 0.3
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
@@ -35,28 +34,11 @@
       "mazacraft:meal": {
         "effects": [
           {
-            "id": "regeneration",
-            "seconds": 15,
-            "level": 2
-          },
-          {
-            "id": "speed",
-            "seconds": 300,
-            "level": 1
-          },
-          {
-            "id": "jump_boost",
-            "seconds": 300,
-            "level": 1
-          },
-          {
-            "id": "night_vision",
-            "seconds": 300,
+            "id": "nausea",
+            "seconds": 10,
             "level": 1
           }
-        ],
-        "sparkle": true,
-        "bowl": true
+        ]
       }
     }
   }
