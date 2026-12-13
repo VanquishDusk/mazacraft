@@ -1,0 +1,350 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mazacraft.hay_golem.hay_side": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.hay_side"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "leg_left": true
+        },
+        {
+          "leg_right": true
+        },
+        {
+          "arm_left": true
+        },
+        {
+          "arm_right": true
+        },
+        {
+          "hat_crown": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.hay_golem.hay_top": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.hay_top"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body_ends": true
+        },
+        {
+          "hat_brim": true
+        },
+        {
+          "hat_top": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.hay_golem.pumpkin": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.pumpkin_side"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "head": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.hay_golem.pumpkin_top": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.pumpkin_top"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "head_top": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.hay_golem.face": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.face_off"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "face": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.hay_golem.face_lit": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.face_on"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "face": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.mazacraft.hay_golem.wheat": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.wheat"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "hand_left": true
+        },
+        {
+          "hand_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.dirt": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.dirt"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body_under": true
+        },
+        {
+          "head_under": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.grass_side": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.grass_side"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "head": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.grass_top": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.grass_top"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body_top": true
+        },
+        {
+          "hump": true
+        },
+        {
+          "head_top": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.roots": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.rooted_dirt"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "leg_front_left": true
+        },
+        {
+          "leg_front_right": true
+        },
+        {
+          "leg_back_left": true
+        },
+        {
+          "leg_back_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.beard": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.hanging_roots"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "beard": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.eyes": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.eyes"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "eyes": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.mushroom": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.mushroom"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "mushroom": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.dirt_golem.sprout": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.saplings[q.property('mazacraft:sprout')]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "sprout": true
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.saplings": [
+            "Texture.sapling_0",
+            "Texture.sapling_1",
+            "Texture.sapling_2",
+            "Texture.sapling_3",
+            "Texture.sapling_4",
+            "Texture.sapling_5",
+            "Texture.sapling_6",
+            "Texture.sapling_7"
+          ]
+        }
+      }
+    }
+  }
+}

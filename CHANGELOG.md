@@ -1,5 +1,48 @@
 # Changelog
 
+## V5
+- Two new farm golems. Both have their own original bodies (not the iron golem's) and
+  are textured with the game's own block textures, so they look like the blocks they
+  are built from and follow any texture pack.
+- **Hay Golem**: a scarecrow-like farmhand with a hay-bale body, straw legs, long straw
+  arms ending in wheat tufts, a carved pumpkin head and a straw hat.
+  - **Build it:** place a **hay bale**, then put a **carved pumpkin** (or a jack
+    o'lantern, which gives it a glowing face) on top.
+  - It looks after the farm within about 14 blocks of where it was built:
+    - harvests ripe wheat, carrots, potatoes, beetroot, nether wart, sweet berries,
+      cocoa, and pumpkins/melons grown on a stem, and **replants** them;
+    - **plants seeds** on empty farmland, matching the crop growing next to it;
+    - puts spare seeds in a **composter**, takes out the **bone meal** when it's ready,
+      and uses it on young crops;
+    - picks up crops and seeds lying around;
+    - carries the harvest to the nearest **chest or barrel** (with no chest, it leaves
+      the harvest in a pile at its home spot).
+  - Waves at you now and then. Right-click it with **wheat** or a **hay bale** to heal
+    it, or with seeds, carrots, potatoes, nether wart or bone meal to hand them over.
+  - Takes double damage from fire.
+- **Dirt Golem**: a stout four-legged mound of earth with a grassy back, rooted-dirt
+  legs, coal eyes, a beard of hanging roots, a little red mushroom, and the sapling it
+  was built with growing on its back.
+  - **Build it:** stack **two dirt blocks** on their own (nothing next to them) and plant
+    any **sapling** on top. Coarse dirt and rooted dirt work too.
+  - It is the farm's groundskeeper:
+    - **tills** dirt and grass next to the farm into farmland, as far as the water
+      reaches (4 blocks, like real hydration), and **re-tills trampled farmland**;
+    - collects **saplings** lying around and plants them on open ground away from the
+      farm, spaced out so they can grow into trees;
+    - every few minutes **burrows** into the ground and pops back up with something it
+      dug up: bone meal, seeds, potatoes, carrots, clay, flint, bones, sticks,
+      mushrooms, berries, nuggets, saplings, and rarely raw iron, an emerald, torchflower
+      seeds, a pitcher pod or even a **sniffer egg**;
+    - hands seeds, crops and bone meal to the nearest Hay Golem, and brings its other
+      finds to a chest or barrel.
+  - Right-click it with **bone meal** or **dirt** to heal it, or with a **sapling** to
+    give it saplings to plant.
+- Both golems walk around obstacles (they find a path, including steps up and down),
+  stay near their home spot, can be put on a **lead** (unleashing them somewhere makes
+  that their new home), and drop whatever they were carrying if they die.
+- Both have spawn eggs in Creative.
+
 ## V4
 - New boss: **Biaurelia**, a giant pulsating rainbow jellyfish that rules the Rainbow
   Dimension. Her bell glows and cycles through rainbow colours, beating like a heart.

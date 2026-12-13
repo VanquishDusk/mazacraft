@@ -17,6 +17,7 @@ import zipfile
 from pathlib import Path
 
 import biaurelia_assets
+import golem_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "packs" / "behavior_pack"
@@ -474,6 +475,7 @@ def main():
     (mobs / "glimmerwing.png").write_bytes(glimmerwing_png())
     (mobs / "prismhorn.png").write_bytes(prismhorn_png())
     biaurelia_assets.write_all(RP, png)
+    golem_assets.write_all(RP)
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"

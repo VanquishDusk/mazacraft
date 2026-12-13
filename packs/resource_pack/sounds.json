@@ -50,6 +50,36 @@
           "hurt": "mob.glow_squid.hurt",
           "death": "bubble.pop"
         }
+      },
+      "mazacraft:hay_golem": {
+        "volume": 1.0,
+        "pitch": [
+          0.8,
+          1.0
+        ],
+        "events": {
+          "hurt": "hit.grass",
+          "death": "dig.grass",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.4
+          }
+        }
+      },
+      "mazacraft:dirt_golem": {
+        "volume": 1.0,
+        "pitch": [
+          0.7,
+          0.9
+        ],
+        "events": {
+          "hurt": "dig.gravel",
+          "death": "break.dirt_with_roots",
+          "step": {
+            "sound": "step.gravel",
+            "volume": 0.4
+          }
+        }
       }
     }
   }

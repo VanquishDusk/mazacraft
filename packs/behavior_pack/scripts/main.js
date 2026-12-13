@@ -5,3 +5,5 @@ import "./rainbow/terrain.js";
 import "./rainbow/portal.js";
 import "./rainbow/mobs.js";
 import "./rainbow/boss.js";
+import "./golems/hay_golem.js";
+import "./golems/dirt_golem.js";

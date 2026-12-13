@@ -1,0 +1,57 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:hay_golem",
+      "materials": {
+        "default": "entity_alphatest",
+        "cutout": "entity_alphatest"
+      },
+      "textures": {
+        "hay_side": "textures/blocks/hay_block_side",
+        "hay_top": "textures/blocks/hay_block_top",
+        "pumpkin_side": "textures/blocks/pumpkin_side",
+        "pumpkin_top": "textures/blocks/pumpkin_top",
+        "face_off": "textures/blocks/pumpkin_face_off",
+        "face_on": "textures/blocks/pumpkin_face_on",
+        "wheat": "textures/items/wheat"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.hay_golem"
+      },
+      "animations": {
+        "move": "animation.mazacraft.hay_golem.move",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.walk = q.property('mazacraft:action') == 'walk' ? 1 : math.clamp(q.modified_move_speed * 4, 0, 1);",
+          "v.wt = (v.wt ?? 0) + q.delta_time * 420 * (v.walk > 0.05 ? 1 : 0);",
+          "v.work = q.property('mazacraft:action') == 'work' ? 1 : 0;",
+          "v.wave = q.property('mazacraft:action') == 'wave' ? 1 : 0;"
+        ],
+        "animate": [
+          "move",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.hay_golem.hay_side",
+        "controller.render.mazacraft.hay_golem.hay_top",
+        "controller.render.mazacraft.hay_golem.pumpkin",
+        "controller.render.mazacraft.hay_golem.pumpkin_top",
+        {
+          "controller.render.mazacraft.hay_golem.face": "!q.property('mazacraft:lit')"
+        },
+        {
+          "controller.render.mazacraft.hay_golem.face_lit": "q.property('mazacraft:lit')"
+        },
+        "controller.render.mazacraft.hay_golem.wheat"
+      ],
+      "spawn_egg": {
+        "base_color": "#D6B23A",
+        "overlay_color": "#E3861B"
+      }
+    }
+  }
+}

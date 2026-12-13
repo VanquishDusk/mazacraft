@@ -1,0 +1,153 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.hay_golem.move": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "v.walk * math.abs(math.sin(v.wt)) * 0.6",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.work * 14 + v.walk * 3",
+            "v.walk * 4 * math.sin(v.wt)",
+            "(1 - v.walk) * 1.5 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            "math.sin(v.wt) * 32 * v.walk",
+            0,
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            "-math.sin(v.wt) * 32 * v.walk",
+            0,
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "-math.sin(v.wt) * 22 * v.walk + v.work * (-55 - 30 * math.sin(q.life_time * 600)) + v.wave * (-150 + 18 * math.sin(q.life_time * 900))",
+            0,
+            "-5 - 3 * math.sin(q.life_time * 90) - v.wave * 10"
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "math.sin(v.wt) * 22 * v.walk + v.work * (-55 - 30 * math.sin(q.life_time * 600 + 40))",
+            0,
+            "5 + 3 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "hand_left": {
+          "rotation": [
+            0,
+            "8 * math.sin(q.life_time * 90)",
+            0
+          ]
+        },
+        "hand_right": {
+          "rotation": [
+            0,
+            "-8 * math.sin(q.life_time * 90)",
+            0
+          ]
+        },
+        "hat_brim": {
+          "rotation": [
+            "v.walk * 3 * math.sin(v.wt * 2)",
+            0,
+            "v.walk * 3 * math.cos(v.wt)"
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.dirt_golem.move": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            "v.bur * 0.4 * math.sin(q.life_time * 2000)",
+            "v.walk * math.abs(math.sin(v.wt)) * 0.5 - v.bur * 17",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.work * 8",
+            "v.walk * 3 * math.sin(v.wt)",
+            "v.walk * 3 * math.sin(v.wt) + (1 - v.walk) * math.sin(q.life_time * 90)"
+          ],
+          "scale": [
+            1,
+            "1 + 0.025 * math.sin(q.life_time * 120)",
+            1
+          ]
+        },
+        "head": {
+          "rotation": [
+            "v.work * (18 + 14 * math.sin(q.life_time * 720))",
+            0,
+            0
+          ]
+        },
+        "leg_front_left": {
+          "rotation": [
+            "math.sin(v.wt) * 30 * v.walk - v.work * 35 * math.max(0, math.sin(q.life_time * 720))",
+            0,
+            0
+          ]
+        },
+        "leg_front_right": {
+          "rotation": [
+            "-math.sin(v.wt) * 30 * v.walk - v.work * 35 * math.max(0, -math.sin(q.life_time * 720))",
+            0,
+            0
+          ]
+        },
+        "leg_back_left": {
+          "rotation": [
+            "-math.sin(v.wt) * 30 * v.walk",
+            0,
+            0
+          ]
+        },
+        "leg_back_right": {
+          "rotation": [
+            "math.sin(v.wt) * 30 * v.walk",
+            0,
+            0
+          ]
+        },
+        "beard": {
+          "rotation": [
+            "4 * math.sin(q.life_time * 90) + v.walk * 8 * math.sin(v.wt * 2)",
+            0,
+            0
+          ]
+        },
+        "sprout": {
+          "rotation": [
+            "v.walk * 5 * math.sin(v.wt)",
+            0,
+            "4 * math.sin(q.life_time * 70) + v.bur * 10 * math.sin(q.life_time * 900)"
+          ]
+        },
+        "mushroom": {
+          "rotation": [
+            0,
+            0,
+            "-3 * math.sin(q.life_time * 90)"
+          ]
+        }
+      }
+    }
+  }
+}

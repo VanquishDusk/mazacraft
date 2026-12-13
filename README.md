@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V4** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V5** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V4.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V5.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -24,6 +24,10 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   amethyst    ender pearl  lime dye
   purple dye  blue dye     light blue dye
   ```
+- **Hay Golem** (hay bale + carved pumpkin on top): harvests, replants, plants, composts
+  and fills your chest.
+- **Dirt Golem** (two free-standing dirt blocks + a sapling on top): tills the land by
+  the water, plants trees and digs up treasure.
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
@@ -32,6 +36,10 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 ![Prismhorn](docs/prismhorn.png) ![Glimmerwing](docs/glimmerwing.png)
 
 ![Biaurelia](docs/biaurelia.png) ![Biaurelia shielded](docs/biaurelia_shield.png)
+
+![Hay Golem](docs/hay_golem.png)
+
+![Dirt Golem](docs/dirt_golem.png)
 
 ## Building / updating
 ```
@@ -46,3 +54,4 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 - `packs/resource_pack` – textures, models, animations, particles and names
 - `tools/build.py` – structure and texture generator, and packager
 - `tools/biaurelia_assets.py` – Biaurelia's model, animations, textures and particles
+- `tools/golem_assets.py` – the golems' models, animations, render passes and particles

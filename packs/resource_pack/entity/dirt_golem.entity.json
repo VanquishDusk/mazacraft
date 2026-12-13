@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:dirt_golem",
+      "materials": {
+        "default": "entity_alphatest",
+        "cutout": "entity_alphatest"
+      },
+      "textures": {
+        "dirt": "textures/blocks/dirt",
+        "grass_side": "textures/blocks/grass_side_carried",
+        "grass_top": "textures/blocks/grass_carried",
+        "rooted_dirt": "textures/blocks/dirt_with_roots",
+        "hanging_roots": "textures/blocks/hanging_roots",
+        "eyes": "textures/blocks/coal_block",
+        "mushroom": "textures/blocks/mushroom_red",
+        "sapling_0": "textures/blocks/sapling_oak",
+        "sapling_1": "textures/blocks/sapling_spruce",
+        "sapling_2": "textures/blocks/sapling_birch",
+        "sapling_3": "textures/blocks/sapling_jungle",
+        "sapling_4": "textures/blocks/sapling_acacia",
+        "sapling_5": "textures/blocks/sapling_roofed_oak",
+        "sapling_6": "textures/blocks/cherry_sapling",
+        "sapling_7": "textures/blocks/pale_oak_sapling"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.dirt_golem"
+      },
+      "animations": {
+        "move": "animation.mazacraft.dirt_golem.move",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.walk = q.property('mazacraft:action') == 'walk' ? 1 : math.clamp(q.modified_move_speed * 4, 0, 1);",
+          "v.wt = (v.wt ?? 0) + q.delta_time * 380 * (v.walk > 0.05 ? 1 : 0);",
+          "v.work = q.property('mazacraft:action') == 'work' ? 1 : 0;",
+          "v.bur = math.lerp(v.bur ?? 0, q.property('mazacraft:action') == 'burrow' ? 1 : 0, math.min(1, q.delta_time * 2.5));"
+        ],
+        "animate": [
+          "move",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.dirt_golem.dirt",
+        "controller.render.mazacraft.dirt_golem.grass_side",
+        "controller.render.mazacraft.dirt_golem.grass_top",
+        "controller.render.mazacraft.dirt_golem.roots",
+        "controller.render.mazacraft.dirt_golem.beard",
+        "controller.render.mazacraft.dirt_golem.eyes",
+        "controller.render.mazacraft.dirt_golem.mushroom",
+        "controller.render.mazacraft.dirt_golem.sprout"
+      ],
+      "spawn_egg": {
+        "base_color": "#866043",
+        "overlay_color": "#5DAA3A"
+      }
+    }
+  }
+}

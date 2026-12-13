@@ -19,3 +19,7 @@ item.mazacraft:prismatic_pearl.name=Prismatic Pearl
 item.mazacraft:prismatic_jelly=Prismatic Jelly
 item.mazacraft:prismatic_jelly.name=Prismatic Jelly
 tile.mazacraft:prismatic_core.name=Prismatic Core
+entity.mazacraft:hay_golem.name=Hay Golem
+item.spawn_egg.entity.mazacraft:hay_golem.name=Hay Golem Spawn Egg
+entity.mazacraft:dirt_golem.name=Dirt Golem
+item.spawn_egg.entity.mazacraft:dirt_golem.name=Dirt Golem Spawn Egg
