@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V12** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V13** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V12.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V13.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -77,6 +77,18 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
     - Beat it for the **Khopesh**, a hooked bronze sword, and the treasure vault behind
       the false door.
 
+- **Ancient seas** (V13): three animals from the Ordovician, Carboniferous and Cambrian.
+  - **Endoceras:** a giant straight-shelled nautiloid. It drifts level above the ocean
+    floor and ambushes fish and squid, grabbing them with its tentacles and holding
+    them to its beak. Attack it and it can grab you too; hit it to break free. When
+    hurt it jet-propels away backwards, shell first, in a trail of bubbles.
+  - **Tully Monster:** a shy, mottled swimmer of rivers, swamps and warm seas, with
+    eyes on a bar and a clawed trunk that it uses to probe the mud. Scoop it up in a
+    water bucket.
+  - **Dinomischus:** a stalked filter feeder on the sea floor. Its cup of bracts snaps
+    shut when anything swims close, and opens again once all is still (sneak up to
+    watch it feed). It can be bucketed and planted in an aquarium.
+
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
@@ -119,6 +131,8 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   desert sites' worldgen markers
 - `tools/pyramid_assets.py` – the Mummy Pharaoh, canopic jars, scarab and Khopesh (models,
   textures, animations, particles) and the pyramid's worldgen marker
+- `tools/ocean_assets.py` – the Endoceras, Tully Monster and Dinomischus (models,
+  textures, animations, particles, spawn rules) and their buckets
 
 ![Scorpion: walking, winding up, stinging, buried, glowing at night](docs/scorpion.png)
 
@@ -135,3 +149,9 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 ![The Pharaoh's Hall from the balcony](docs/pyramid_hall.png)
 
 ![Mummy Pharaoh: rising, walking, winding up the lash, calling scarabs, enraged with its bandages torn; the four canopic jars and a scarab](docs/mummy_pharaoh.png)
+
+![Endoceras: drifting, striking, grabbing, jetting away](docs/endoceras.png)
+
+![Tully Monster](docs/tully_monster.png)
+
+![Dinomischus: open and feeding, and snapped shut](docs/dinomischus.png)

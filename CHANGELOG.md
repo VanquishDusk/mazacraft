@@ -1,5 +1,45 @@
 # Changelog
 
+## V13
+Three animals from the ancient seas: the Endoceras, the Tully Monster and Dinomischus.
+Each one behaves the way the fossils suggest it lived.
+
+- **Endoceras** (deep and normal oceans, not frozen ones; rare, one at a time):
+  - A giant nautiloid with a long, straight, banded shell and a ring of ten tentacles.
+  - **Slow and level:** it hangs level just above the sea floor and drifts slowly, the
+    way its ballasted shell kept it. Its tentacles sway as it goes.
+  - **Ambush hunter:** it hunts fish, squid, glow squid and Tully Monsters. When its
+    bite lands, its tentacles flare, lunge and wrap round the prey. It holds the prey
+    at its beak and bites it every half second.
+  - **Players:** it leaves you alone unless you attack it. Then it can grab you too:
+    you are pulled to its beak, slowed and bitten. Hit it to break free, or get
+    knocked far enough away.
+  - **Jet escape:** like a nautilus it swims by jet. When you break free, when it is
+    badly hurt, or sometimes when it is hit, it pulls in its head and shoots
+    backwards, shell first, in three pulses, trailing bubbles from its siphon.
+  - Drops a nautilus shell sometimes (more with Looting).
+- **Tully Monster** (rivers, swamps, mangrove swamps, warm and lukewarm oceans; small
+  groups):
+  - A yellow, mottled swimmer with its eyes on the ends of a long bar, a long trunk
+    with a toothed claw on the end, and a tail fin. Its body undulates as it swims.
+  - **Feeding:** now and then it stops over sand, mud, gravel, clay or plants and probes the
+    bottom with its trunk. The claw snaps shut in a puff of silt.
+  - **Shy:** it schools with others and flees from players (unless you sneak), the
+    Endoceras, axolotls and dolphins.
+  - **Bucket:** use a water bucket on it to scoop it up. Empty the bucket to let it go;
+    a Tully Monster let out of a bucket never despawns.
+- **Dinomischus** (warm, lukewarm and normal ocean floors; in patches):
+  - A filter feeder on a tall stalk, with a cup of reddish bracts. It is rooted to the
+    sea floor and never moves.
+  - **Feeding:** with its cup open, specks of marine snow drift into it.
+  - **Snaps shut:** anything moving close by (a fish, a mob, a swimming player) makes
+    it snap its bracts shut. A few seconds after everything is still, it slowly opens
+    again. **Sneak** up to it and it stays open. A hit shuts it at once.
+  - **Bucket:** scoop it up with a water bucket and plant it elsewhere (for example in
+    an aquarium). A planted one never despawns.
+- No text on screen: everything is shown with animations, particles and sounds.
+- Spawn eggs for all three.
+
 ## V12
 Fix attempt for the invisible stews and soups.
 

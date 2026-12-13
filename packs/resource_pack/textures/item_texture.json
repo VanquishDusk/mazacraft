@@ -64,6 +64,12 @@
     },
     "mazacraft_khopesh": {
       "textures": "textures/items/mazacraft/khopesh"
+    },
+    "mazacraft_tully_monster_bucket": {
+      "textures": "textures/items/mazacraft_tully_monster_bucket"
+    },
+    "mazacraft_dinomischus_bucket": {
+      "textures": "textures/items/mazacraft_dinomischus_bucket"
     }
   }
 }

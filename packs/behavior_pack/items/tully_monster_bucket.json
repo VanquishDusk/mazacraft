@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:tully_monster_bucket",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.mazacraft:tully_monster_bucket.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_tully_monster_bucket"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "mazacraft:creature_bucket": {
+        "entity": "mazacraft:tully_monster"
+      }
+    }
+  }
+}

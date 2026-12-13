@@ -1,0 +1,228 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.dinomischus.sway": {
+      "loop": true,
+      "bones": {
+        "stalk": {
+          "rotation": [
+            "math.sin(q.life_time * 40 + (q.position(0) * 23 + q.position(2) * 37)) * 2.5",
+            0,
+            "math.cos(q.life_time * 33 + (q.position(0) * 23 + q.position(2) * 37)) * 2.5"
+          ]
+        },
+        "stalk2": {
+          "rotation": [
+            "math.sin(q.life_time * 40 + (q.position(0) * 23 + q.position(2) * 37) - 30) * 4",
+            0,
+            "math.cos(q.life_time * 33 + (q.position(0) * 23 + q.position(2) * 37) - 30) * 4"
+          ]
+        },
+        "bract0": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 0 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract1": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 51 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract2": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 102 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract3": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 153 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract4": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 204 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract5": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 255 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract6": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 306 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract7": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 357 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract8": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 408 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract9": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 459 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract10": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 510 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract11": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 561 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract12": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 612 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        },
+        "bract13": {
+          "rotation": [
+            "math.sin(q.life_time * 90 + 663 + (q.position(0) * 23 + q.position(2) * 37)) * 4",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.dinomischus.shut": {
+      "loop": true,
+      "bones": {
+        "bract0": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract1": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract2": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract3": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract4": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract5": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract6": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract7": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract8": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract9": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract10": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract11": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract12": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "bract13": {
+          "rotation": [
+            -70,
+            0,
+            0
+          ]
+        },
+        "cup": {
+          "scale": 0.94
+        }
+      }
+    }
+  }
+}

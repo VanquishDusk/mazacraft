@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.tully_monster.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "swim"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "probe": "q.property('mazacraft:pose') == 'probe'"
+            }
+          ]
+        },
+        "probe": {
+          "animations": [
+            "swim",
+            "probe"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

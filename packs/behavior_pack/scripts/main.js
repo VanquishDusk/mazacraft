@@ -16,3 +16,7 @@ import "./desert/scorpion.js";
 import "./desert/fennec.js";
 import "./desert/sites.js";
 import "./desert/mummy.js";
+import "./ocean/endoceras.js";
+import "./ocean/tully.js";
+import "./ocean/dinomischus.js";
+import "./ocean/buckets.js";

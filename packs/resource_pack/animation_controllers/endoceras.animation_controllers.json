@@ -1,0 +1,81 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.endoceras.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "drift"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "strike": "q.property('mazacraft:pose') == 'strike'"
+            },
+            {
+              "grab": "q.property('mazacraft:pose') == 'grab'"
+            },
+            {
+              "jet": "q.property('mazacraft:pose') == 'jet'"
+            }
+          ]
+        },
+        "strike": {
+          "animations": [
+            "drift",
+            "strike"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "grab": "q.property('mazacraft:pose') == 'grab'"
+            },
+            {
+              "jet": "q.property('mazacraft:pose') == 'jet'"
+            }
+          ]
+        },
+        "grab": {
+          "animations": [
+            "drift",
+            "grab"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "strike": "q.property('mazacraft:pose') == 'strike'"
+            },
+            {
+              "jet": "q.property('mazacraft:pose') == 'jet'"
+            }
+          ]
+        },
+        "jet": {
+          "animations": [
+            "drift",
+            "jet"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "strike": "q.property('mazacraft:pose') == 'strike'"
+            },
+            {
+              "grab": "q.property('mazacraft:pose') == 'grab'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

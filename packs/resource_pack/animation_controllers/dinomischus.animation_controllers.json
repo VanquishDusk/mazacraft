@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.dinomischus.bracts": {
+      "initial_state": "open",
+      "states": {
+        "open": {
+          "animations": [
+            "sway"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "shut": "q.property('mazacraft:shut')"
+            }
+          ]
+        },
+        "shut": {
+          "animations": [
+            "sway",
+            "shut"
+          ],
+          "blend_transition": 1.6,
+          "transitions": [
+            {
+              "open": "!q.property('mazacraft:shut')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

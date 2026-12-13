@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:endoceras",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/endoceras"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.endoceras"
+      },
+      "animations": {
+        "drift": "animation.mazacraft.endoceras.drift",
+        "strike": "animation.mazacraft.endoceras.strike",
+        "grab": "animation.mazacraft.endoceras.grab",
+        "jet": "animation.mazacraft.endoceras.jet",
+        "pose": "controller.animation.mazacraft.endoceras.pose"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#B0543A",
+        "overlay_color": "#E8A880"
+      }
+    }
+  }
+}

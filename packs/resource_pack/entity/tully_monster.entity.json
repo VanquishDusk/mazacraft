@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:tully_monster",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/tully_monster"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.tully_monster"
+      },
+      "animations": {
+        "swim": "animation.mazacraft.tully_monster.swim",
+        "probe": "animation.mazacraft.tully_monster.probe",
+        "pose": "controller.animation.mazacraft.tully_monster.pose"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#DEC034",
+        "overlay_color": "#7C7456"
+      }
+    }
+  }
+}

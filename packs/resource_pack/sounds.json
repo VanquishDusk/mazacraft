@@ -191,6 +191,42 @@
             "pitch": 1.8
           }
         }
+      },
+      "mazacraft:endoceras": {
+        "volume": 1.0,
+        "pitch": [
+          0.45,
+          0.6
+        ],
+        "events": {
+          "ambient": "mob.nautilus.ambient.in.water",
+          "hurt": "mob.nautilus.hurt.in.water",
+          "death": "mob.nautilus.death.in.water",
+          "attack": "mob.nautilus.eat"
+        }
+      },
+      "mazacraft:tully_monster": {
+        "volume": 0.8,
+        "pitch": [
+          1.1,
+          1.3
+        ],
+        "events": {
+          "hurt": "mob.tropical_fish.hurt",
+          "death": "mob.tropical_fish.death",
+          "flop": "mob.tropical_fish.flop"
+        }
+      },
+      "mazacraft:dinomischus": {
+        "volume": 0.6,
+        "pitch": [
+          1.4,
+          1.6
+        ],
+        "events": {
+          "hurt": "mob.fish.hurt",
+          "death": "mob.fish.death"
+        }
       }
     }
   }

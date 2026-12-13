@@ -1,0 +1,138 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mazacraft:dinomischus",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "water_ambient",
+      "properties": {
+        "mazacraft:shut": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "mazacraft:wild": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 64,
+            "max_distance": 96
+          }
+        }
+      },
+      "mazacraft:kept": {
+        "minecraft:persistent": {}
+      },
+      "mazacraft:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "dinomischus",
+          "aquatic",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 4,
+        "max": 4
+      },
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 1.4
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:body_rotation_blocked": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_air": false,
+        "breathes_water": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "domain": "hand",
+                    "subject": "other",
+                    "value": "water_bucket"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "mazacraft:scooped",
+              "target": "self"
+            },
+            "use_item": true,
+            "swing": true,
+            "transform_to_item": "mazacraft:dinomischus_bucket"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "mazacraft:wild"
+          ]
+        }
+      },
+      "mazacraft:from_bucket": {
+        "remove": {
+          "component_groups": [
+            "mazacraft:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "mazacraft:kept"
+          ]
+        }
+      },
+      "mazacraft:scooped": {
+        "add": {
+          "component_groups": [
+            "mazacraft:gone"
+          ]
+        }
+      }
+    }
+  }
+}
