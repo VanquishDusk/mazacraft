@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:glimmerwing",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/glimmerwing"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.glimmerwing"
+      },
+      "animations": {
+        "flap": "animation.mazacraft.glimmerwing.flap"
+      },
+      "scripts": {
+        "animate": [
+          "flap"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#6A2BC8",
+        "overlay_color": "#FFD23F"
+      }
+    }
+  }
+}

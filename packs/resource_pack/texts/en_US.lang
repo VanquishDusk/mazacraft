@@ -5,3 +5,7 @@ dimension.mazacraft:rainbow.name=Rainbow Dimension
 dimension.rainbow=Rainbow Dimension
 pack.name=Mazacraft
 pack.description=Mazacraft add-on resources
+entity.mazacraft:glimmerwing.name=Glimmerwing
+entity.mazacraft:prismhorn.name=Prismhorn
+item.spawn_egg.entity.mazacraft:glimmerwing.name=Glimmerwing Spawn Egg
+item.spawn_egg.entity.mazacraft:prismhorn.name=Prismhorn Spawn Egg

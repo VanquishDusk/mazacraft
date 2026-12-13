@@ -3,3 +3,4 @@ import "./pillager_camp.js";
 import "./rainbow/dimension.js";
 import "./rainbow/terrain.js";
 import "./rainbow/portal.js";
+import "./rainbow/mobs.js";

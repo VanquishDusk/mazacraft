@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V2** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V3** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V2.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V3.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -12,9 +12,15 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 ## What's in it
 - **Pillager tents**: rare camps in forests and open land with pillagers and loot.
 - **Prism Portal and Rainbow Dimension**: build a crying obsidian frame like a Nether
-  portal and light it with flint and steel.
+  portal and light it with flint and steel. The dimension is an overworld-style
+  landscape of rainbow clay with its own biomes.
+- **Glimmerwing** and **Prismhorn**: rainbow mobs that live in the Rainbow Dimension.
+
+![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
+
+![Prismhorn](docs/prismhorn.png) ![Glimmerwing](docs/glimmerwing.png)
 
 ## Building / updating
 ```

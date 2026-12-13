@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.glimmerwing.flap": {
+      "loop": true,
+      "bones": {
+        "wing_left": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 1400) * 55 - 10"
+          ]
+        },
+        "wing_right": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(query.anim_time * 1400) * 55 + 10"
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 360) * 0.6",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

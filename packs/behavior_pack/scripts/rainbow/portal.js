@@ -11,7 +11,7 @@
 
 import { BlockPermutation, GameMode, system, world } from "@minecraft/server";
 import { RAINBOW_ID, OVERWORLD_ID, getRainbow } from "./dimension.js";
-import { generateAround, surfaceY } from "./terrain.js";
+import { generateAround, landY } from "./terrain.js";
 
 const FRAME = "minecraft:crying_obsidian";
 const PORTAL = "mazacraft:rainbow_portal";
@@ -281,7 +281,7 @@ async function travel(player, portalBlock) {
   player.addEffect("resistance", 300, { amplifier: 4, showParticles: false });
 
   if (!base && toRainbow) {
-    base = { x: from.base.x, y: surfaceY(from.base.x, from.base.z) + 1, z: from.base.z };
+    base = { x: from.base.x, y: landY(from.base.x, from.base.z) + 1, z: from.base.z };
   }
   const waitAt = base ?? { x: from.base.x, y: destDim.heightRange.max - 40, z: from.base.z };
   player.teleport(base ? arrivalSpot(base, axis) : { x: waitAt.x + 0.5, y: waitAt.y, z: waitAt.z + 0.5 }, {

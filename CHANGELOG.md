@@ -1,5 +1,25 @@
 # Changelog
 
+## V3
+- The **Rainbow Dimension** is now a full overworld-style landscape instead of a thin
+  floating crust:
+  - Continents and oceans, rolling plains, hills, big mountain ranges and winding
+    rivers, with water at sea level (62).
+  - The land is **rainbow clay**: stained terracotta in wavy rainbow layers, so hills,
+    cliffs and mountains all show rainbow stripes. Stone and deepslate with ores
+    (coal, copper, iron, gold, redstone, lapis, emerald, diamond) lie underneath,
+    with a bedrock floor.
+  - Biomes: **Prism Plains**, **Flower Meadows** (grass and every colour of flower),
+    **Candy Forest** (round candy trees and rainbow pines), **Crystal Fields**
+    (stained glass crystals and candles), **Rainbow Peaks** (snow-capped mountains),
+    plus sandy beaches, rivers and oceans. Giant rainbow arches stand in open land.
+- New mob: **Glimmerwing**, a passive rainbow butterfly that flutters over the land.
+  Drops dye and sometimes glowstone dust.
+- New mob: **Prismhorn**, a pearl-white pony with a rainbow mane, tail and horn. It
+  fights back if hit. Breed and grow babies with apples. Drops leather and dye, and
+  sometimes an amethyst shard.
+- Both mobs spawn only in the Rainbow Dimension and have spawn eggs in Creative.
+
 ## V2
 - Added the **Prism Portal** to the new **Rainbow Dimension** (meant for after the Nether).
   - Build a **crying obsidian** frame the same way as a Nether portal (opening from 2x3 up

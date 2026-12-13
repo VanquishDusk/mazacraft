@@ -1,0 +1,33 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "mazacraft:prismhorn": {
+        "volume": 0.8,
+        "pitch": [
+          1.1,
+          1.3
+        ],
+        "events": {
+          "ambient": "mob.horse.idle",
+          "hurt": "mob.horse.hit",
+          "death": "mob.horse.death",
+          "step": {
+            "sound": "mob.horse.soft",
+            "volume": 0.3
+          }
+        }
+      },
+      "mazacraft:glimmerwing": {
+        "volume": 0.5,
+        "pitch": [
+          1.6,
+          1.9
+        ],
+        "events": {
+          "hurt": "mob.bat.hurt",
+          "death": "mob.bat.death"
+        }
+      }
+    }
+  }
+}

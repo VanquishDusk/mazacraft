@@ -3,7 +3,7 @@
 
 * Stamps the version from ../VERSION into both pack manifests (V1, V2, ...).
 * Generates the pillager tent .mcstructure files (little-endian NBT).
-* Generates textures: the hidden camp marker and the animated Prism Portal.
+* Generates textures: camp marker, animated Prism Portal and the mobs.
 * Zips everything into dist/Mazacraft_V<n>.mcaddon.
 
 Run:  python3 tools/build.py
@@ -328,6 +328,119 @@ def rainbow_portal_png(size=16, frames=32):
     return png(size, size * frames, rows)
 
 
+class Canvas:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+        self.px = [[(0, 0, 0, 0)] * w for _ in range(h)]
+
+    def set(self, x, y, c):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.px[y][x] = c if len(c) == 4 else (*c, 255)
+
+    def rect(self, x, y, w, h, fn):
+        """fn(i, j) -> colour for local pixel (i, j)."""
+        for j in range(h):
+            for i in range(w):
+                self.set(x + i, y + j, fn(i, j))
+
+    def box(self, u, v, w, h, d, side, top=None, front=None):
+        """Paints a cube's box UV layout. Each painter is fn(i, j, fw, fh)."""
+        top = top or side
+        front = front or side
+        faces = [  # (x, y, width, height, painter)
+            (u + d, v, w, d, top), (u + d + w, v, w, d, top),
+            (u, v + d, d, h, side), (u + d, v + d, w, h, front),
+            (u + d + w, v + d, d, h, side), (u + 2 * d + w, v + d, w, h, side),
+        ]
+        for x, y, fw, fh, fn in faces:
+            self.rect(x, y, fw, fh, lambda i, j: fn(i, j, fw, fh))
+
+    def png(self):
+        return png(self.w, self.h, self.px)
+
+
+RAINBOW_RGB = [(220, 40, 40), (245, 140, 30), (250, 215, 40), (90, 200, 60),
+               (60, 170, 235), (60, 80, 220), (150, 70, 210)]
+
+
+def shade(c, f):
+    return tuple(max(0, min(255, int(v * f))) for v in c[:3])
+
+
+def noise_px(i, j, salt):
+    return ((i * 73856093) ^ (j * 19349663) ^ (salt * 83492791)) % 1000 / 1000
+
+
+def glimmerwing_png():
+    c = Canvas(32, 32)
+    dark = (45, 25, 70)
+    c.box(0, 0, 2, 2, 6, lambda i, j, w, h: shade(dark, 0.9 + 0.3 * noise_px(i, j, 1)))
+    c.box(16, 0, 2, 2, 2, lambda i, j, w, h: shade(dark, 1.1),
+          front=lambda i, j, w, h: (255, 240, 120) if j == 0 else shade(dark, 1.1))
+    c.rect(24, 0, 3, 2, lambda i, j: (40, 20, 60) if i != 1 else (0, 0, 0, 0))
+
+    # 7 columns out from the body (i) by 8 rows front to back (j):
+    # forewing on top, smaller hindwing below.
+    mask = [".#####.", "#######", "#######", "######.", "#####..", "######.", ".#####.", "..###.."]
+    spots = {(5, 1), (4, 6)}
+
+    def filled(i, j):
+        return 0 <= j < 8 and 0 <= i < 7 and mask[j][i] == "#"
+
+    def wing(i, j):
+        if not filled(i, j):
+            return (0, 0, 0, 0)
+        if (i, j) in spots:
+            return (255, 255, 255)
+        outline = any(not filled(i + di, j + dj) for di, dj in ((1, 0), (0, 1), (0, -1))) or \
+            (i > 0 and not filled(i - 1, j))
+        if outline and i > 0:
+            return (35, 20, 55)
+        return RAINBOW_RGB[i]
+    c.rect(0, 10, 7, 8, wing)
+    return c.png()
+
+
+def prismhorn_png():
+    c = Canvas(64, 64)
+    pearl = (244, 238, 250)
+
+    def coat(i, j, w, h):
+        n = noise_px(i, j, 3)
+        if n > 0.975:
+            return RAINBOW_RGB[int(n * 1000) % 7][:3]
+        return shade(pearl, 0.92 + 0.1 * n)
+    c.box(0, 0, 10, 8, 16, coat)                      # body
+    c.box(0, 24, 4, 8, 4, coat)                       # neck
+
+    def face(i, j, w, h):                             # front of the snout
+        return (240, 170, 200) if j >= 2 else coat(i, j, w, h)
+
+    def head_side(i, j, w, h):                        # sides: eye near the back
+        if j == 1 and w - 4 <= i <= w - 3:
+            return (40, 20, 70) if i == w - 4 else (120, 200, 255)
+        if j >= 3 and i <= 2:
+            return (235, 175, 205)
+        return coat(i, j, w, h)
+    c.box(16, 24, 5, 5, 9, head_side, front=face)
+
+    def horn(i, j, w, h):
+        return RAINBOW_RGB[(j + i) % 7] if (j + i) % 2 == 0 else (255, 235, 140)
+    c.box(44, 24, 1, 5, 1, horn)
+    c.box(48, 24, 1, 2, 1, coat)
+    c.box(52, 24, 1, 2, 1, coat)
+
+    def stripes(i, j, w, h):
+        return shade(RAINBOW_RGB[j % 7], 0.9 + 0.2 * noise_px(i, j, 5))
+    c.box(0, 38, 1, 12, 3, stripes)                   # mane
+    c.box(8, 38, 2, 9, 2, stripes)                    # tail
+
+    def legs(i, j, w, h):
+        return (150, 90, 210) if h == 10 and j >= 8 else coat(i, j, w, h)
+    c.box(16, 38, 3, 10, 3, legs)
+    return c.png()
+
+
 # --------------------------------------------------------------------- main
 def stamp_version(manifest_path, v, label):
     m = json.loads(manifest_path.read_text())
@@ -354,6 +467,10 @@ def main():
     (out / "pillager_tent_small.mcstructure").write_bytes(nbt_file(small_tent().to_nbt()))
     (RP / "textures" / "blocks" / "camp_marker.png").write_bytes(transparent_png())
     (RP / "textures" / "blocks" / "rainbow_portal.png").write_bytes(rainbow_portal_png())
+    mobs = RP / "textures" / "entity" / "mazacraft"
+    mobs.mkdir(parents=True, exist_ok=True)
+    (mobs / "glimmerwing.png").write_bytes(glimmerwing_png())
+    (mobs / "prismhorn.png").write_bytes(prismhorn_png())
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"
