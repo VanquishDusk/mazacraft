@@ -1,0 +1,1 @@
+scriptevent mazacraft:pillager_city

@@ -1,5 +1,45 @@
 # Changelog
 
+## V8
+- New structure: **Pillager Cities**. Very rare walled cities that generate on open land
+  (plains, savanna and meadow), never two within 640 blocks of each other. They are
+  meant to be hard to find, so expect to explore a lot. Only in newly generated chunks.
+- **Level ground, no bare dirt:** when a city spot is first reached, the land is
+  surveyed (trees and plants are ignored) and the city is built at the median ground
+  height. Everything inside is cut or filled to that level, with dirt under a grass top
+  and stone deeper down. Around the walls a ring of up to 14 blocks is shaped into
+  grass slopes that climb or drop at most one block per block, so there are no cliffs,
+  floating ledges or bare dirt walls. Where the slope ring meets steep land the step is
+  faced with stone like a natural cliff. Spots that are too steep, too rough or too wet
+  are skipped.
+- **The city** is 87×87 blocks including the walls, on a 93×93 levelled square, with
+  the land shaped out to 121×121 around it:
+  - Cobblestone and dark oak **walls** with merlons and ominous banners, four
+    **corner towers** and four **gatehouses** closed with fence gates (open them to get
+    in; the mobs can't).
+  - Stone-brick **main roads** with lamp posts crossing at a paved **plaza** with
+    campfires, and gravel and path **alleys** between the plots.
+  - The **keep** in the middle: three floors (a guard room, a witch's study and a
+    treasury) and a roof pavilion.
+  - 32 plots: **villager cages**, **fields worked by captives**, **ravager pens**, **barracks**,
+    **smithies**, **storehouses**, **training yards** with targets and straw dummies,
+    **watchtowers**, **tents**, a **witch's den**, **campfire squares** and houses.
+- **The garrison** (none of them despawn, and nothing respawns once killed): 36
+  pillagers (on the corner towers, rooftops and watchtowers and in the buildings,
+  including a pillager captain in the keep's treasury), 16 vindicators, 2 witches and an
+  **evoker** on the keep's roof. Five **ravagers**: two in pens and three **patrolling
+  the roads with pillager riders**.
+- **Captive villagers**: 17 villagers made to work for the pillagers, each locked in a
+  cage with their workstation (armorer, weaponsmith, fletcher, librarian, mason,
+  butcher, leatherworker, toolsmith, cleric) or penned in the fenced fields. The illagers
+  leave them alone. **Use a captive** to set it free: it becomes a normal villager with
+  the same job (clear out the pillagers first, or they will go after it).
+- **Loot:** new keep treasury chests (emeralds, gold, diamonds, enchanted crossbows,
+  books and gear, with a small chance of a totem of undying) and smithy chests (iron,
+  tools, coal), plus the tent loot in houses, barracks and storehouses.
+- For testing or creative worlds, `/function mazacraft/pillager_city` builds a city
+  70 blocks in front of you (needs cheats).
+
 ## V7
 - New Overworld boss: **Savior**, a wandering swordsman of ordinary build in a leaf hat
   (a conical nón lá with a red chin ribbon) and a blue robe with a dark sash, wielding a

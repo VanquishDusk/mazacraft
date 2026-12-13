@@ -94,6 +94,18 @@
             "volume": 0.3
           }
         }
+      },
+      "mazacraft:captive_villager": {
+        "volume": 1.0,
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "events": {
+          "ambient": "mob.villager.no",
+          "hurt": "mob.villager.hit",
+          "death": "mob.villager.death"
+        }
       }
     }
   }

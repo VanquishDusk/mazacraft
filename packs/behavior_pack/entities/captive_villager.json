@@ -1,0 +1,319 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mazacraft:captive_villager",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "skin_0": {
+        "minecraft:skin_id": {
+          "value": 0
+        }
+      },
+      "skin_1": {
+        "minecraft:skin_id": {
+          "value": 1
+        }
+      },
+      "skin_2": {
+        "minecraft:skin_id": {
+          "value": 2
+        }
+      },
+      "skin_3": {
+        "minecraft:skin_id": {
+          "value": 3
+        }
+      },
+      "skin_4": {
+        "minecraft:skin_id": {
+          "value": 4
+        }
+      },
+      "skin_5": {
+        "minecraft:skin_id": {
+          "value": 5
+        }
+      },
+      "job_1": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "job_4": {
+        "minecraft:variant": {
+          "value": 4
+        }
+      },
+      "job_5": {
+        "minecraft:variant": {
+          "value": 5
+        }
+      },
+      "job_7": {
+        "minecraft:variant": {
+          "value": 7
+        }
+      },
+      "job_8": {
+        "minecraft:variant": {
+          "value": 8
+        }
+      },
+      "job_9": {
+        "minecraft:variant": {
+          "value": 9
+        }
+      },
+      "job_10": {
+        "minecraft:variant": {
+          "value": 10
+        }
+      },
+      "job_11": {
+        "minecraft:variant": {
+          "value": 11
+        }
+      },
+      "job_12": {
+        "minecraft:variant": {
+          "value": 12
+        }
+      },
+      "job_13": {
+        "minecraft:variant": {
+          "value": 13
+        }
+      },
+      "freed": {
+        "minecraft:is_tamed": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mazacraft_captive",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:movement": {
+        "value": 0.5
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:variant": {
+        "value": 0
+      },
+      "minecraft:mark_variant": {
+        "value": 0
+      },
+      "minecraft:skin_id": {
+        "value": 0
+      },
+      "minecraft:ambient_sound_interval": {
+        "value": 8.0,
+        "range": 12.0,
+        "event_name": "ambient"
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "mazacraft:free",
+              "target": "self"
+            },
+            "swing": true,
+            "cooldown": 1.0
+          }
+        ]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 8,
+        "probability": 0.03
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 8,
+        "speed_multiplier": 0.4,
+        "xz_dist": 2,
+        "y_dist": 1,
+        "interval": 80
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_0"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_1"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_2"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_3"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_4"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "skin_5"
+              ]
+            }
+          }
+        ]
+      },
+      "mazacraft:free": {
+        "add": {
+          "component_groups": [
+            "freed"
+          ]
+        }
+      },
+      "mazacraft:job_1": {
+        "add": {
+          "component_groups": [
+            "job_1"
+          ]
+        }
+      },
+      "mazacraft:job_4": {
+        "add": {
+          "component_groups": [
+            "job_4"
+          ]
+        }
+      },
+      "mazacraft:job_5": {
+        "add": {
+          "component_groups": [
+            "job_5"
+          ]
+        }
+      },
+      "mazacraft:job_7": {
+        "add": {
+          "component_groups": [
+            "job_7"
+          ]
+        }
+      },
+      "mazacraft:job_8": {
+        "add": {
+          "component_groups": [
+            "job_8"
+          ]
+        }
+      },
+      "mazacraft:job_9": {
+        "add": {
+          "component_groups": [
+            "job_9"
+          ]
+        }
+      },
+      "mazacraft:job_10": {
+        "add": {
+          "component_groups": [
+            "job_10"
+          ]
+        }
+      },
+      "mazacraft:job_11": {
+        "add": {
+          "component_groups": [
+            "job_11"
+          ]
+        }
+      },
+      "mazacraft:job_12": {
+        "add": {
+          "component_groups": [
+            "job_12"
+          ]
+        }
+      },
+      "mazacraft:job_13": {
+        "add": {
+          "component_groups": [
+            "job_13"
+          ]
+        }
+      }
+    }
+  }
+}

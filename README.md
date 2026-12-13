@@ -1,16 +1,20 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V7** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V8** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V7.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V8.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
-Tents only appear in **newly generated chunks**, so use a new world or explore new land.
+Tents and pillager cities only appear in **newly generated chunks**, so use a new world or explore new land.
 
 Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 
 ## What's in it
 - **Pillager tents**: rare camps in forests and open land with pillagers and loot.
+- **Pillager cities**: very rare walled cities on open land (plains, savanna, meadow),
+  full of pillagers, vindicators, witches and patrolling ravagers, ruled by an evoker in
+  the central keep. Captive villagers work in iron-bar cages and fields; use one to set
+  it free. The ground is levelled and blended into the land around it.
 - **Prism Portal and Rainbow Dimension**: build a crying obsidian frame like a Nether
   portal and light it with flint and steel. The dimension is an overworld-style
   landscape of rainbow clay with its own biomes.
@@ -57,11 +61,13 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 
 ![Savior, his katana, leaf hat and the Lotus Lantern](docs/savior.png)
 
+![A pillager city (preview rendered from the build simulation)](docs/pillager_city.png)
+
 ## Building / updating
 ```
 python3 tools/build.py
 ```
-This regenerates the tent structures, stamps the version from `VERSION` into both
+This regenerates the tent and city structures, stamps the version from `VERSION` into both
 manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the number in
 `VERSION`, add a `## V<n>` entry to `CHANGELOG.md`, and rebuild.
 
@@ -75,3 +81,5 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   particles (also writes `scripts/cooking/recipes.js`)
 - `tools/savior_assets.py` – Savior's model, texture, animations, the storm particles and
   fog, and the icons and hat model for his rewards
+- `tools/city_assets.py` – the pillager city's building pieces (also writes
+  `scripts/city/pieces.js`)

@@ -10,6 +10,7 @@ Run:  python3 tools/build.py
 """
 import colorsys
 import json
+import sys
 import math
 import struct
 import zlib
@@ -20,6 +21,7 @@ import biaurelia_assets
 import cooking_assets
 import golem_assets
 import savior_assets
+import city_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "packs" / "behavior_pack"
@@ -125,6 +127,7 @@ class Structure:
         self.size = (sx, sy, sz)
         self.blocks = {}  # (x,y,z) -> block; anything unset is structure void
         self.block_entities = {}
+        self.version = BLOCK_VERSION
 
     def set(self, x, y, z, b, entity=None):
         sx, sy, sz = self.size
@@ -164,7 +167,7 @@ class Structure:
                         data.update({"x": Int(x), "y": Int(y), "z": Int(z), "isMovable": Byte(1)})
                         position_data[str(flat)] = {"block_entity_data": data}
         block_palette = [
-            {"name": name, "states": {k: v for k, v in states}, "version": Int(BLOCK_VERSION)}
+            {"name": name, "states": {k: v for k, v in states}, "version": Int(self.version)}
             for name, states in palette
         ]
         return {
@@ -480,6 +483,7 @@ def main():
     golem_assets.write_all(RP)
     cooking_assets.write_all(BP, RP, png)
     savior_assets.write_all(RP, png)
+    city_assets.write_all(BP, sys.modules[__name__])
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"

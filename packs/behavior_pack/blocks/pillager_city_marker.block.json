@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mazacraft:pillager_city_marker",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": false
+      }
+    },
+    "components": {
+      "mazacraft:pillager_city": {},
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          80
+        ],
+        "looping": true
+      },
+      "minecraft:geometry": "geometry.mazacraft.camp_marker",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mazacraft_camp_marker",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/empty.json"
+    }
+  }
+}
