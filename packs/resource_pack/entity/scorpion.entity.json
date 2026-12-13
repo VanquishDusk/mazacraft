@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:scorpion",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/scorpion",
+        "night": "textures/entity/mazacraft/scorpion_night"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.scorpion"
+      },
+      "animations": {
+        "move": "animation.mazacraft.scorpion.move",
+        "windup": "animation.mazacraft.scorpion.windup",
+        "sting": "animation.mazacraft.scorpion.sting",
+        "clamp": "animation.mazacraft.scorpion.clamp",
+        "burrow": "animation.mazacraft.scorpion.burrow",
+        "buried": "animation.mazacraft.scorpion.buried",
+        "emerge": "animation.mazacraft.scorpion.emerge",
+        "pose": "controller.animation.mazacraft.scorpion.pose"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "move": "q.property('mazacraft:pose') != 'buried'"
+          },
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.scorpion"
+      ],
+      "spawn_egg": {
+        "base_color": "#C8924A",
+        "overlay_color": "#3A2414"
+      }
+    }
+  }
+}

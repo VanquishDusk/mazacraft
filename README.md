@@ -1,11 +1,11 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V9** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V10** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V9.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V10.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
-Tents and pillager cities only appear in **newly generated chunks**, so use a new world or explore new land.
+Tents, pillager cities, oases and desert shrines only appear in **newly generated chunks**, so use a new world or explore new land.
 
 Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 
@@ -45,6 +45,20 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   pink dye  lantern  pink dye
   ```
 
+- **Desert** (V10):
+  - **Scorpion:** a hostile mob that hides buried in the sand by day with only its
+    stinger showing, ambushes you (sneak past it!), and attacks with a telegraphed tail
+    sting that poisons. It can also clamp you with its pincers. It glows teal at night.
+  - **Antivenom** (glass bottle + stinger + cactus): cures poison and keeps it off for
+    5 minutes.
+  - **Fennec Fox:** a shy desert fox that curls up to nap. Tame it with raw rabbit. A
+    tame fennec warns you of hostile mobs, sniffs buried scorpions out of the sand, is
+    immune to venom, and digs up treasure for you.
+  - **Oasis:** a pond with a beach, grass, palms, sugar cane and lily pads, and fennecs,
+    a camel and rabbits living there.
+  - **Desert Shrine:** a half-buried sandstone ruin with a crypt and a loot chest,
+    guarded by buried scorpions.
+
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
@@ -83,3 +97,11 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   fog, and the icons and hat model for his rewards
 - `tools/city_assets.py` – the pillager city's building pieces (also writes
   `scripts/city/pieces.js`)
+
+![Scorpion: walking, winding up, stinging, buried, glowing at night](docs/scorpion.png)
+
+![Fennec fox: curled up, walking, alert, digging](docs/fennec_fox.png)
+
+![Oasis](docs/oasis.png)
+
+![Desert Shrine](docs/desert_shrine.png) ![Desert Shrine crypt (cut away)](docs/desert_shrine_crypt.png)

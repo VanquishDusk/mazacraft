@@ -55,6 +55,12 @@
     },
     "mazacraft_lotus_lantern": {
       "textures": "textures/items/mazacraft/lotus_lantern"
+    },
+    "mazacraft_scorpion_stinger": {
+      "textures": "textures/items/mazacraft/scorpion_stinger"
+    },
+    "mazacraft_antivenom": {
+      "textures": "textures/items/mazacraft/antivenom"
     }
   }
 }

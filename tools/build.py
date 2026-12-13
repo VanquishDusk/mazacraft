@@ -22,6 +22,7 @@ import cooking_assets
 import golem_assets
 import savior_assets
 import city_assets
+import desert_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "packs" / "behavior_pack"
@@ -496,6 +497,7 @@ def main():
     cooking_assets.write_all(BP, RP, png)
     savior_assets.write_all(RP, png)
     city_assets.write_all(BP, sys.modules[__name__])
+    desert_assets.write_all(BP, RP, png)
     check_block_states()
 
     DIST.mkdir(exist_ok=True)

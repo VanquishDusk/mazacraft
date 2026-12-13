@@ -1,5 +1,82 @@
 # Changelog
 
+## V10
+New desert content: two creatures, two structures, two items.
+
+- **Scorpion** (new hostile mob, deserts). It is built and acts nothing like a spider:
+  - **Body:** a low, flat, plated body on eight thin jointed legs, two big pincers on
+    jointed arms, and a five-segment tail curled over its back. The tail ends in an
+    amber venom bulb and a black stinger.
+  - **Daytime ambush:** by day it digs into the sand until only the tip of its stinger
+    pokes out. Walk close (about 4 blocks) and it bursts out of the sand at you.
+    **Sneak** and you can creep right past. Hitting a buried scorpion also brings it out.
+  - **Tail sting:** it stops, rears its tail back with the venom bulb trembling (about
+    half a second), then stabs forward over its head. The sting deals damage and
+    **Poison II**, and more on Hard. The wind-up is your warning: step aside or out of
+    reach and the stab misses.
+  - **Pincer clamp:** its melee bites can clamp on and slow you right down, and it
+    follows up with the sting.
+  - **Night:** it roams at night and **glows teal under the moon**, like real scorpions
+    under UV light.
+  - **Drops:** Scorpion Stinger (and sometimes string).
+- **Antivenom** (new item):
+  - Crafting: glass bottle + Scorpion Stinger + cactus (shapeless).
+  - Drinking it cures poison and makes you **immune to poison for 5 minutes**. You get
+    the bottle back.
+- **Fennec Fox** (new animal, deserts and oases):
+  - **Look:** a small golden fox with huge white-lined ears, a white muzzle and a bushy
+    black-tipped tail.
+  - **Rest pose:** when it sits or naps it curls up with its head on its paws and its
+    tail wrapped round to its nose.
+  - **Wild fennecs** are shy: they run from players who aren't sneaking. They nap
+    through the hot day and hunt scorpions at night.
+  - **Taming and care:**
+    - Tame one with **raw rabbit**.
+    - Breed tame ones with **eggs**.
+    - Heal them with rabbit or chicken.
+    - Use one to make it sit or stand.
+  - **What a tame fennec does:**
+    - **Keen ears:** when a hostile mob comes within about 14 blocks, its ears go up,
+      it turns to the danger and yips. Buried scorpions count.
+    - **Scorpion sniffer:** buried scorpions within about 5 blocks of it are flushed out
+      of the sand, dazed (slowed and weakened). The fox then goes for them, and it
+      **can't be poisoned**.
+    - **Treasure digging:** every few minutes, when it stands on sand near you, it
+      scrabbles at the sand and tosses you what it finds:
+      - Common: bones, gold nuggets, string, rabbit hide, dead bushes.
+      - Sometimes: a stinger or desert pottery sherds.
+      - Rarely: emeralds, a gold ingot or a rabbit's foot.
+- **Oasis** (new structure, rare in deserts):
+  - **Pond:** a spring-fed pond with a sand and clay bottom.
+  - **Shore:** a sandy beach with sugar cane, then a ring of grass with ferns, and 3 to 5
+    leaning palm trees (jungle logs with jungle-leaf fronds).
+  - **Water:** lily pads float on the deeper water.
+  - **Animals:** two fennec foxes, a camel and rabbits live there.
+- **Desert Shrine** (new structure, rare in deserts):
+  - **Courtyard:** a half-buried sandstone ruin. A courtyard of smooth, cut and plain
+    sandstone with terracotta inlays and drifted sand, inside broken walls. It has
+    toppled and standing pillars and a candle-lit altar.
+  - **Crypt:** stairs lead down into a crypt with a terracotta band and a cross in the
+    floor. It holds decorated pots, candles, cobwebs, old bones and a **chest**:
+    - Common loot: gold, emeralds, antivenom and stingers.
+    - Sometimes: sherds, a diamond, a golden apple, a saddle or a name tag.
+  - **Guards:** scorpions lie buried in the sand around it.
+- **Fitting the land:**
+  - Both structures are built into the ground where they generate, like the pillager
+    cities. The spot is surveyed with plants ignored, and the site is built at the
+    median ground height.
+  - The ground is cut or filled with sand over sandstone, and sloped back to the dunes
+    at no more than one block per block.
+  - Nothing is lifted up on blocks underneath it, nothing hangs in the air, no dirt is
+    left showing, and the oasis water can't leak.
+  - Spots that aren't sandy desert, or are too bumpy or steep, are skipped.
+  - Oases are at least 384 blocks apart, shrines 256, and any two desert sites at least
+    64.
+  - These are only in **newly generated chunks**.
+- **Commands for testing:** `/function mazacraft/oasis` and
+  `/function mazacraft/desert_shrine` build one 30 blocks in front of you.
+- **Spawn eggs:** Scorpion and Fennec Fox.
+
 ## V9
 Bug fixes.
 - **Cooking Pot can be crafted again.** One of the pot's block states (cooking progress)

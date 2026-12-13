@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.fennec_fox.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "move",
+            "look_at_target"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "rest": "q.is_sitting || q.is_sleeping"
+            },
+            {
+              "alert": "q.property('mazacraft:pose') == 'alert'"
+            },
+            {
+              "dig": "q.property('mazacraft:pose') == 'dig'"
+            }
+          ]
+        },
+        "rest": {
+          "animations": [
+            "rest",
+            {
+              "sleep_ears": "q.is_sleeping"
+            }
+          ],
+          "blend_transition": 0.4,
+          "transitions": [
+            {
+              "default": "!(q.is_sitting || q.is_sleeping)"
+            }
+          ]
+        },
+        "alert": {
+          "animations": [
+            "move",
+            "alert"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "rest": "q.is_sitting || q.is_sleeping"
+            },
+            {
+              "default": "q.property('mazacraft:pose') != 'alert'"
+            }
+          ]
+        },
+        "dig": {
+          "animations": [
+            "dig"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "rest": "q.is_sitting || q.is_sleeping"
+            },
+            {
+              "default": "q.property('mazacraft:pose') != 'dig'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

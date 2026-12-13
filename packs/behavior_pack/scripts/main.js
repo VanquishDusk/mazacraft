@@ -12,3 +12,6 @@ import "./cooking/meals.js";
 import "./savior/boss.js";
 import "./savior/katana.js";
 import "./city/city.js";
+import "./desert/scorpion.js";
+import "./desert/fennec.js";
+import "./desert/sites.js";

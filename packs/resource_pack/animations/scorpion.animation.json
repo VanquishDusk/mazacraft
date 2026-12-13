@@ -1,0 +1,1260 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.scorpion.move": {
+      "loop": true,
+      "bones": {
+        "leg_r0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 180) * 16 * math.min(q.modified_move_speed * 3.5, 1) * 1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 180)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * -1"
+          ]
+        },
+        "leg_r1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 25) * 16 * math.min(q.modified_move_speed * 3.5, 1) * 1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 25)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * -1"
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 230) * 16 * math.min(q.modified_move_speed * 3.5, 1) * 1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 230)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * -1"
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 75) * 16 * math.min(q.modified_move_speed * 3.5, 1) * 1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 75)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * -1"
+          ]
+        },
+        "leg_l0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 0) * 16 * math.min(q.modified_move_speed * 3.5, 1) * -1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 0)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * 1"
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 205) * 16 * math.min(q.modified_move_speed * 3.5, 1) * -1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 205)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * 1"
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 50) * 16 * math.min(q.modified_move_speed * 3.5, 1) * -1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 50)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * 1"
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 + 255) * 16 * math.min(q.modified_move_speed * 3.5, 1) * -1",
+            "math.max(0, math.cos(q.modified_distance_moved * 62 + 255)) * 12 * math.min(q.modified_move_speed * 3.5, 1) * 1"
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            "math.sin(q.life_time * 70) * 3",
+            "math.sin(q.life_time * 45) * 4",
+            0
+          ]
+        },
+        "telson": {
+          "rotation": [
+            "math.sin(q.life_time * 70 + 60) * 5",
+            0,
+            0
+          ]
+        },
+        "finger_r": {
+          "rotation": [
+            0,
+            "math.max(0, math.sin(q.life_time * 110 + 0)) * 12 * -1",
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 50 + -30) * 4",
+            0
+          ]
+        },
+        "finger_l": {
+          "rotation": [
+            0,
+            "math.max(0, math.sin(q.life_time * 110 + 40)) * 12 * 1",
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 50 + 30) * 4",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 62 * 2) * 2 * math.min(q.modified_move_speed * 3.5, 1)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.windup": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.6,
+      "bones": {
+        "tail1": {
+          "rotation": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            4,
+            0,
+            0
+          ]
+        },
+        "tail4": {
+          "rotation": [
+            6,
+            0,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            -5,
+            0,
+            0
+          ]
+        },
+        "telson": {
+          "rotation": [
+            "10 + math.sin(q.anim_time * 2400) * 5",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            0,
+            -18,
+            0
+          ]
+        },
+        "finger_r": {
+          "rotation": [
+            0,
+            10,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            18,
+            0
+          ]
+        },
+        "finger_l": {
+          "rotation": [
+            0,
+            -10,
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.sting": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.5,
+      "bones": {
+        "tail1": {
+          "rotation": {
+            "0.00": [
+              -16,
+              0,
+              0
+            ],
+            "0.10": [
+              60,
+              0,
+              0
+            ],
+            "0.22": [
+              60,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail2": {
+          "rotation": {
+            "0.00": [
+              -6,
+              0,
+              0
+            ],
+            "0.10": [
+              10,
+              0,
+              0
+            ],
+            "0.22": [
+              10,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail3": {
+          "rotation": {
+            "0.00": [
+              4,
+              0,
+              0
+            ],
+            "0.10": [
+              -8,
+              0,
+              0
+            ],
+            "0.22": [
+              -8,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail4": {
+          "rotation": {
+            "0.00": [
+              6,
+              0,
+              0
+            ],
+            "0.10": [
+              -24,
+              0,
+              0
+            ],
+            "0.22": [
+              -24,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail5": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.10": [
+              -24,
+              0,
+              0
+            ],
+            "0.22": [
+              -24,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "telson": {
+          "rotation": {
+            "0.00": [
+              10,
+              0,
+              0
+            ],
+            "0.10": [
+              -10,
+              0,
+              0
+            ],
+            "0.22": [
+              -10,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.00": [
+              -5,
+              0,
+              0
+            ],
+            "0.10": [
+              8,
+              0,
+              0
+            ],
+            "0.22": [
+              8,
+              0,
+              0
+            ],
+            "0.50": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.clamp": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.8,
+      "bones": {
+        "arm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              -14,
+              0
+            ],
+            "0.10": [
+              0,
+              14,
+              0
+            ],
+            "0.60": [
+              0,
+              14,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "forearm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.10": [
+              0,
+              -16,
+              0
+            ],
+            "0.60": [
+              0,
+              -16,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "finger_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              12,
+              0
+            ],
+            "0.10": [
+              0,
+              -16,
+              0
+            ],
+            "0.60": [
+              0,
+              -16,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              14,
+              0
+            ],
+            "0.10": [
+              0,
+              -14,
+              0
+            ],
+            "0.60": [
+              0,
+              -14,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "forearm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.10": [
+              0,
+              16,
+              0
+            ],
+            "0.60": [
+              0,
+              16,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "finger_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              -12,
+              0
+            ],
+            "0.10": [
+              0,
+              16,
+              0
+            ],
+            "0.60": [
+              0,
+              16,
+              0
+            ],
+            "0.80": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.burrow": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.0,
+      "bones": {
+        "tail1": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -30,
+              0,
+              0
+            ],
+            "1.00": [
+              -30,
+              0,
+              0
+            ]
+          }
+        },
+        "tail2": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -32,
+              0,
+              0
+            ],
+            "1.00": [
+              -32,
+              0,
+              0
+            ]
+          }
+        },
+        "tail3": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -38,
+              0,
+              0
+            ],
+            "1.00": [
+              -38,
+              0,
+              0
+            ]
+          }
+        },
+        "tail4": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -42,
+              0,
+              0
+            ],
+            "1.00": [
+              -42,
+              0,
+              0
+            ]
+          }
+        },
+        "tail5": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -40,
+              0,
+              0
+            ],
+            "1.00": [
+              -40,
+              0,
+              0
+            ]
+          }
+        },
+        "telson": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -30,
+              0,
+              0
+            ],
+            "1.00": [
+              -30,
+              0,
+              0
+            ]
+          }
+        },
+        "sting": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              40,
+              0,
+              0
+            ],
+            "1.00": [
+              40,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              10,
+              0
+            ],
+            "1.00": [
+              0,
+              10,
+              0
+            ]
+          }
+        },
+        "forearm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              -10,
+              0
+            ],
+            "1.00": [
+              0,
+              -10,
+              0
+            ]
+          }
+        },
+        "arm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              -10,
+              0
+            ],
+            "1.00": [
+              0,
+              -10,
+              0
+            ]
+          }
+        },
+        "forearm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              10,
+              0
+            ],
+            "1.00": [
+              0,
+              10,
+              0
+            ]
+          }
+        },
+        "root": {
+          "position": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              -1.5,
+              0
+            ],
+            "1.00": [
+              0,
+              -6.8,
+              0
+            ]
+          }
+        },
+        "shin_r0": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 0) * 14 * -1"
+          ]
+        },
+        "shin_r1": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 90) * 14 * -1"
+          ]
+        },
+        "shin_r2": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 180) * 14 * -1"
+          ]
+        },
+        "shin_r3": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 270) * 14 * -1"
+          ]
+        },
+        "shin_l0": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 0) * 14 * 1"
+          ]
+        },
+        "shin_l1": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 90) * 14 * 1"
+          ]
+        },
+        "shin_l2": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 180) * 14 * 1"
+          ]
+        },
+        "shin_l3": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 1300 + 270) * 14 * 1"
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.buried": {
+      "loop": true,
+      "bones": {
+        "tail1": {
+          "rotation": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            -32,
+            0,
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            -38,
+            0,
+            0
+          ]
+        },
+        "tail4": {
+          "rotation": [
+            -42,
+            0,
+            0
+          ]
+        },
+        "tail5": {
+          "rotation": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "telson": {
+          "rotation": [
+            -30,
+            0,
+            0
+          ]
+        },
+        "sting": {
+          "rotation": [
+            "40 + math.sin(q.life_time * 40) * 6",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            0,
+            10,
+            0
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            0,
+            -10,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            -10,
+            0
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            0,
+            10,
+            0
+          ]
+        },
+        "root": {
+          "position": [
+            0,
+            -6.8,
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.scorpion.emerge": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.7,
+      "bones": {
+        "arm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              -10,
+              0
+            ],
+            "0.25": [
+              0,
+              20,
+              0
+            ],
+            "0.45": [
+              0,
+              20,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "telson": {
+          "rotation": {
+            "0.00": [
+              -30,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "finger_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              12,
+              0
+            ],
+            "0.45": [
+              0,
+              12,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "forearm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              -10,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail3": {
+          "rotation": {
+            "0.00": [
+              -38,
+              0,
+              0
+            ],
+            "0.25": [
+              4,
+              0,
+              0
+            ],
+            "0.45": [
+              4,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              -5,
+              0,
+              0
+            ],
+            "0.45": [
+              -5,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sting": {
+          "rotation": {
+            "0.00": [
+              40,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail5": {
+          "rotation": {
+            "0.00": [
+              -40,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail2": {
+          "rotation": {
+            "0.00": [
+              -32,
+              0,
+              0
+            ],
+            "0.25": [
+              -6,
+              0,
+              0
+            ],
+            "0.45": [
+              -6,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0.00": [
+              0,
+              10,
+              0
+            ],
+            "0.25": [
+              0,
+              -20,
+              0
+            ],
+            "0.45": [
+              0,
+              -20,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail4": {
+          "rotation": {
+            "0.00": [
+              -42,
+              0,
+              0
+            ],
+            "0.25": [
+              6,
+              0,
+              0
+            ],
+            "0.45": [
+              6,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail1": {
+          "rotation": {
+            "0.00": [
+              -30,
+              0,
+              0
+            ],
+            "0.25": [
+              -16,
+              0,
+              0
+            ],
+            "0.45": [
+              -16,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "forearm_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              10,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "finger_l": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              -12,
+              0
+            ],
+            "0.45": [
+              0,
+              -12,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "root": {
+          "position": {
+            "0.00": [
+              0,
+              -6.8,
+              0
+            ],
+            "0.25": [
+              0,
+              2,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ],
+            "0.70": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

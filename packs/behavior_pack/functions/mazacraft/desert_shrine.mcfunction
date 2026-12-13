@@ -1,0 +1,1 @@
+scriptevent mazacraft:desert_shrine

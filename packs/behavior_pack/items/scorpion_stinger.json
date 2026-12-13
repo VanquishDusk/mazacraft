@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:scorpion_stinger",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.mazacraft:scorpion_stinger.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_scorpion_stinger"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

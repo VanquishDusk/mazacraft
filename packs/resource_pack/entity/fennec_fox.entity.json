@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:fennec_fox",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/fennec_fox"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.fennec_fox"
+      },
+      "animations": {
+        "move": "animation.mazacraft.fennec_fox.move",
+        "look_at_target": "animation.mazacraft.fennec_fox.look_at_target",
+        "rest": "animation.mazacraft.fennec_fox.rest",
+        "eyelids": "animation.mazacraft.fennec_fox.eyelids",
+        "sleep_ears": "animation.mazacraft.fennec_fox.sleep_ears",
+        "alert": "animation.mazacraft.fennec_fox.alert",
+        "dig": "animation.mazacraft.fennec_fox.dig",
+        "pose": "controller.animation.mazacraft.fennec_fox.pose"
+      },
+      "scripts": {
+        "animate": [
+          "pose",
+          "eyelids"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#DEB06C",
+        "overlay_color": "#F4EAD6"
+      }
+    }
+  }
+}

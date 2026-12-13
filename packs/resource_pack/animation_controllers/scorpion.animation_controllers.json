@@ -1,0 +1,189 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.scorpion.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "windup": {
+          "animations": [
+            "windup"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ]
+        },
+        "sting": {
+          "animations": [
+            "sting"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ]
+        },
+        "clamp": {
+          "animations": [
+            "clamp"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ]
+        },
+        "burrow": {
+          "animations": [
+            "burrow"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ]
+        },
+        "buried": {
+          "animations": [
+            "buried"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "emerge": "q.property('mazacraft:pose') == 'emerge'"
+            }
+          ]
+        },
+        "emerge": {
+          "animations": [
+            "emerge"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "windup": "q.property('mazacraft:pose') == 'windup'"
+            },
+            {
+              "sting": "q.property('mazacraft:pose') == 'sting'"
+            },
+            {
+              "clamp": "q.property('mazacraft:pose') == 'clamp'"
+            },
+            {
+              "burrow": "q.property('mazacraft:pose') == 'burrow'"
+            },
+            {
+              "buried": "q.property('mazacraft:pose') == 'buried'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

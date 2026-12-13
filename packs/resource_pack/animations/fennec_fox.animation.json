@@ -1,0 +1,289 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.fennec_fox.move": {
+      "loop": true,
+      "bones": {
+        "leg_fr": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 40 + 0) * 38 * math.min(q.modified_move_speed * 4, 1)",
+            0,
+            0
+          ]
+        },
+        "leg_fl": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 40 + 180) * 38 * math.min(q.modified_move_speed * 4, 1)",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 40 + 180) * 38 * math.min(q.modified_move_speed * 4, 1)",
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 40 + 0) * 38 * math.min(q.modified_move_speed * 4, 1)",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 40 * 2) * 6 * math.min(q.modified_move_speed * 4, 1)",
+            "math.sin(q.life_time * 90) * 10",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 90 - 40) * 12",
+            0
+          ]
+        },
+        "ear_r": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.sin(q.life_time * 37) - 0.9) * -120"
+          ]
+        },
+        "ear_l": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.sin(q.life_time * 41 + 80) - 0.9) * 120"
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.abs(math.sin(q.modified_distance_moved * 40)) * 0.5 * math.min(q.modified_move_speed * 4, 1)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "q.target_x_rotation",
+            "q.target_y_rotation",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.rest": {
+      "loop": true,
+      "bones": {
+        "leg_fr": {
+          "rotation": [
+            -90,
+            8,
+            0
+          ]
+        },
+        "leg_fl": {
+          "rotation": [
+            -90,
+            -8,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            -90,
+            30,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            -90,
+            -30,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            22,
+            -34,
+            8
+          ],
+          "position": [
+            0,
+            -0.6,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            24,
+            100,
+            0
+          ],
+          "position": [
+            0,
+            -1.7,
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            0,
+            75,
+            0
+          ]
+        },
+        "ear_r": {
+          "rotation": [
+            -58,
+            0,
+            8
+          ]
+        },
+        "ear_l": {
+          "rotation": [
+            -58,
+            0,
+            -8
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "-3.8 + math.sin(q.life_time * 80) * 0.15",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.eyelids": {
+      "loop": true,
+      "bones": {
+        "eyelids": {
+          "scale": "q.is_sleeping ? 1 : 0"
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.sleep_ears": {
+      "loop": true,
+      "bones": {
+        "ear_r": {
+          "rotation": [
+            -20,
+            0,
+            30
+          ]
+        },
+        "ear_l": {
+          "rotation": [
+            -20,
+            0,
+            -30
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.alert": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "-14 + math.sin(q.life_time * 300) * 2",
+            0,
+            0
+          ]
+        },
+        "ear_r": {
+          "rotation": [
+            -12,
+            0,
+            "-14 + math.sin(q.life_time * 500) * 3"
+          ]
+        },
+        "ear_l": {
+          "rotation": [
+            -12,
+            0,
+            "14 + math.sin(q.life_time * 500 + 90) * 3"
+          ]
+        },
+        "tail": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.fennec_fox.dig": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            16,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            -0.6,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            10,
+            "math.sin(q.life_time * 200) * 8",
+            0
+          ]
+        },
+        "leg_fr": {
+          "rotation": [
+            "-50 + math.sin(q.life_time * 1100) * 40",
+            0,
+            0
+          ]
+        },
+        "leg_fl": {
+          "rotation": [
+            "-50 + math.sin(q.life_time * 1100 + 180) * 40",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "40 + math.sin(q.life_time * 400) * 10",
+            "math.sin(q.life_time * 300) * 12",
+            0
+          ]
+        }
+      }
+    }
+  }
+}
