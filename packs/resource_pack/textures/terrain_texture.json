@@ -6,6 +6,9 @@
   "texture_data": {
     "mazacraft_camp_marker": {
       "textures": "textures/blocks/camp_marker"
+    },
+    "mazacraft_rainbow_portal": {
+      "textures": "textures/blocks/rainbow_portal"
     }
   }
 }

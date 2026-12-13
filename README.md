@@ -1,16 +1,20 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V1** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V2** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V1.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V2.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
-Needs Minecraft Bedrock 1.21.90 or newer. No experimental toggles are required.
+Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 
 ## What's in it
-- **Pillager tents** – see `CHANGELOG.md`.
+- **Pillager tents**: rare camps in forests and open land with pillagers and loot.
+- **Prism Portal and Rainbow Dimension**: build a crying obsidian frame like a Nether
+  portal and light it with flint and steel.
+
+![Rainbow Dimension from above](docs/rainbow_topdown.png)
 
 ## Building / updating
 ```
@@ -22,5 +26,5 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 
 ## Layout
 - `packs/behavior_pack` – blocks, worldgen features/rules, loot tables, script, structures
-- `packs/resource_pack` – textures, model and names for the hidden camp marker block
+- `packs/resource_pack` – textures, models and names for the custom blocks
 - `tools/build.py` – structure generator and packager

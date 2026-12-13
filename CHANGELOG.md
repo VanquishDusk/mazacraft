@@ -1,5 +1,20 @@
 # Changelog
 
+## V2
+- Added the **Prism Portal** to the new **Rainbow Dimension** (meant for after the Nether).
+  - Build a **crying obsidian** frame the same way as a Nether portal (opening from 2x3 up
+    to 21x21) and light it with **flint and steel** or a **fire charge**.
+  - The frame fills with animated rainbow **Prism Portal** blocks that glow. They break
+    when the frame is broken, like Nether portal blocks.
+  - Stand in the portal for 3 seconds (half a second in Creative) to travel. A matching
+    portal is built on the other side and the two are linked for the trip back.
+  - Travel uses a soft rainbow screen fade and portal sounds. No text is shown on screen.
+- The **Rainbow Dimension** is a real custom dimension: rolling floating land striped in
+  rainbow concrete bands (matching terracotta underneath, calcite below that) over the
+  void, with candy-coloured wool trees, glowing shroomlights, stained glass crystals
+  topped with amethyst, lit coloured candles and giant rainbow arches.
+- Now needs Minecraft Bedrock **1.26.30** or newer (custom dimensions).
+
 ## V1
 - Added **Pillager Tents**: rare camps that generate in plains, savannas, meadows and
   forests (oak, birch, flower forest, taiga). Two variants: a large tent with a camp yard

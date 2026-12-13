@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/rainbow_portal",
+    "atlas_tile": "mazacraft_rainbow_portal",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  }
+]

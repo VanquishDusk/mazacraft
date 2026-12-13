@@ -3,12 +3,14 @@
 
 * Stamps the version from ../VERSION into both pack manifests (V1, V2, ...).
 * Generates the pillager tent .mcstructure files (little-endian NBT).
-* Generates the transparent texture for the hidden camp marker block.
+* Generates textures: the hidden camp marker and the animated Prism Portal.
 * Zips everything into dist/Mazacraft_V<n>.mcaddon.
 
 Run:  python3 tools/build.py
 """
+import colorsys
 import json
+import math
 import struct
 import zlib
 import zipfile
@@ -285,17 +287,45 @@ def small_tent():
 
 
 # ----------------------------------------------------------------- textures
-def transparent_png(size=16):
-    raw = b"".join(b"\x00" + b"\x00\x00\x00\x00" * size for _ in range(size))
+def png(width, height, pixels):
+    """pixels: list of rows, each a list of (r, g, b, a) tuples."""
+    raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
 
     def chunk(tag, data):
         c = struct.pack(">I", len(data)) + tag + data
         return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
     return (b"\x89PNG\r\n\x1a\n"
-            + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(raw))
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 9))
             + chunk(b"IEND", b""))
+
+
+def transparent_png(size=16):
+    return png(size, size, [[(0, 0, 0, 0)] * size for _ in range(size)])
+
+
+def rainbow_portal_png(size=16, frames=32):
+    """Animated swirl of rainbow colours, stacked vertically for a flipbook."""
+    rows = []
+    for f in range(frames):
+        t = f / frames
+        for y in range(size):
+            row = []
+            for x in range(size):
+                cx, cy = x - 7.5, y - 7.5
+                r = math.hypot(cx, cy)
+                ang = math.atan2(cy, cx) / (2 * math.pi)
+                wave = 0.08 * math.sin(2 * math.pi * (x / 8 + t))
+                hue = (ang + r * 0.045 - t + wave) % 1.0
+                sparkle = 0.5 + 0.5 * math.sin(2 * math.pi * (2 * t + (x * 7 + y * 13) / 23))
+                sat = 0.55 + 0.25 * math.sin(2 * math.pi * (r / 6 - t))
+                val = 0.85 + 0.15 * sparkle
+                rr, gg, bb = colorsys.hsv_to_rgb(hue, sat, val)
+                alpha = int(175 + 45 * sparkle)
+                row.append((int(rr * 255), int(gg * 255), int(bb * 255), alpha))
+            rows.append(row)
+    return png(size, size * frames, rows)
 
 
 # --------------------------------------------------------------------- main
@@ -323,6 +353,7 @@ def main():
     (out / "pillager_tent_large.mcstructure").write_bytes(nbt_file(large_tent().to_nbt()))
     (out / "pillager_tent_small.mcstructure").write_bytes(nbt_file(small_tent().to_nbt()))
     (RP / "textures" / "blocks" / "camp_marker.png").write_bytes(transparent_png())
+    (RP / "textures" / "blocks" / "rainbow_portal.png").write_bytes(rainbow_portal_png())
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"

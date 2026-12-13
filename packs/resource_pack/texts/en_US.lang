@@ -1,3 +1,7 @@
 tile.mazacraft:pillager_camp_marker.name=Pillager Camp Marker
+tile.mazacraft:rainbow_portal.name=Prism Portal
+dimension.mazacraft:rainbow=Rainbow Dimension
+dimension.mazacraft:rainbow.name=Rainbow Dimension
+dimension.rainbow=Rainbow Dimension
 pack.name=Mazacraft
 pack.description=Mazacraft add-on resources
