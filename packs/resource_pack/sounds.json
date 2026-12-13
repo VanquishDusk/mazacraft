@@ -227,6 +227,36 @@
           "hurt": "mob.fish.hurt",
           "death": "mob.fish.death"
         }
+      },
+      "mazacraft:lantern_golem": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "hurt": "block.lantern.hit",
+          "death": "block.lantern.break",
+          "step": {
+            "sound": "step.deepslate",
+            "volume": 0.4
+          }
+        }
+      },
+      "mazacraft:amethyst_golem": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.8
+        ],
+        "events": {
+          "hurt": "hit.amethyst_block",
+          "death": "break.amethyst_block",
+          "step": {
+            "sound": "step.amethyst_block",
+            "volume": 0.5
+          }
+        }
       }
     }
   }

@@ -1,0 +1,312 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.lantern_golem.move": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "v.walk * math.abs(math.sin(v.wt)) * 0.5 - v.sit * 5",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "v.place * 28 - v.sit * 4",
+            "v.walk * 4 * math.sin(v.wt)",
+            "(1 - v.walk) * 1.2 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            "math.sin(v.wt) * 34 * v.walk * (1 - v.sit) - v.sit * 85",
+            "-v.sit * 12",
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            "-math.sin(v.wt) * 34 * v.walk * (1 - v.sit) - v.sit * 85",
+            "v.sit * 12",
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "-math.sin(v.wt) * 26 * v.walk - v.sit * 40",
+            0,
+            "-4 - 2 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "math.sin(v.wt) * 26 * v.walk * (1 - v.point) - v.sit * 40 - v.point * (88 + 4 * math.sin(q.life_time * 400)) - v.place * 45",
+            "v.point * 6",
+            "4 + 2 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "lantern": {
+          "rotation": [
+            "v.walk * 5 * math.sin(v.wt * 2)",
+            0,
+            "3 * math.sin(q.life_time * 90) + v.walk * 4 * math.cos(v.wt)"
+          ],
+          "scale": "1 + v.point * (0.06 + 0.04 * math.sin(q.life_time * 1100))"
+        },
+        "heart": {
+          "scale": [
+            1,
+            "1 + 0.06 * math.sin(q.life_time * 160)",
+            1
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.amethyst_golem.move": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "v.walk * math.abs(math.sin(v.wt)) * 0.7",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            "v.walk * 3 * math.sin(v.wt)",
+            "(1 - v.walk) * 1.0 * math.sin(q.life_time * 90)"
+          ],
+          "scale": [
+            1,
+            "1 + 0.015 * math.sin(q.life_time * 100)",
+            1
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            "math.sin(v.wt) * 26 * v.walk",
+            0,
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            "-math.sin(v.wt) * 26 * v.walk",
+            0,
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "-math.sin(v.wt) * 20 * v.walk",
+            0,
+            "-3 - 2 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "math.sin(v.wt) * 20 * v.walk",
+            0,
+            "3 + 2 * math.sin(q.life_time * 90)"
+          ]
+        },
+        "core": {
+          "scale": [
+            "1 + v.alert * 0.05 * math.sin(q.life_time * 500)",
+            "1 + v.alert * 0.05 * math.sin(q.life_time * 500)",
+            1
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.amethyst_golem.shoot": {
+      "animation_length": 0.6,
+      "bones": {
+        "arm_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              -150,
+              0,
+              10
+            ],
+            "0.32": [
+              -55,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              -4,
+              -14,
+              0
+            ],
+            "0.32": [
+              6,
+              12,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.mazacraft.amethyst_golem.slam": {
+      "animation_length": 0.9,
+      "bones": {
+        "arm_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -165,
+              0,
+              -10
+            ],
+            "0.5": [
+              -25,
+              0,
+              -5
+            ],
+            "0.75": [
+              -25,
+              0,
+              -5
+            ],
+            "0.9": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -165,
+              0,
+              10
+            ],
+            "0.5": [
+              -25,
+              0,
+              5
+            ],
+            "0.75": [
+              -25,
+              0,
+              5
+            ],
+            "0.9": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -10,
+              0,
+              0
+            ],
+            "0.5": [
+              22,
+              0,
+              0
+            ],
+            "0.75": [
+              22,
+              0,
+              0
+            ],
+            "0.9": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "root": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              1,
+              0
+            ],
+            "0.5": [
+              0,
+              -2.5,
+              0
+            ],
+            "0.75": [
+              0,
+              -2.5,
+              0
+            ],
+            "0.9": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.mazacraft.amethyst_shard.spin": {
+      "loop": true,
+      "bones": {
+        "shard": {
+          "rotation": [
+            "q.life_time * 900",
+            "q.life_time * 500",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

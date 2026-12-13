@@ -1,0 +1,239 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mazacraft:lantern_golem",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "creature",
+      "properties": {
+        "mazacraft:action": {
+          "type": "enum",
+          "values": [
+            "idle",
+            "walk",
+            "point",
+            "place"
+          ],
+          "default": "idle",
+          "client_sync": true
+        },
+        "mazacraft:sitting": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "mazacraft:soul": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "mazacraft:wild": {
+        "minecraft:tameable": {
+          "probability": 1.0,
+          "tame_items": [
+            "coal",
+            "charcoal"
+          ],
+          "tame_event": {
+            "event": "mazacraft:on_tame",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.7,
+          "xz_dist": 4,
+          "y_dist": 2,
+          "interval": 160
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8,
+          "probability": 0.03
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      },
+      "mazacraft:tame": {
+        "minecraft:is_tamed": {},
+        "minecraft:sittable": {},
+        "minecraft:behavior.stay_while_sitting": {
+          "priority": 2
+        },
+        "minecraft:behavior.teleport_to_owner": {
+          "priority": 1,
+          "filters": {
+            "test": "owner_distance",
+            "operator": ">",
+            "value": 20
+          }
+        },
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.0,
+          "start_distance": 6,
+          "stop_distance": 3
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_sitting",
+                    "subject": "self",
+                    "value": true
+                  },
+                  {
+                    "test": "bool_property",
+                    "subject": "self",
+                    "domain": "mazacraft:sitting",
+                    "value": false
+                  }
+                ]
+              },
+              "event": "mazacraft:sat"
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_sitting",
+                    "subject": "self",
+                    "value": false
+                  },
+                  {
+                    "test": "bool_property",
+                    "subject": "self",
+                    "domain": "mazacraft:sitting",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "mazacraft:stood"
+            }
+          ]
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.7,
+          "xz_dist": 4,
+          "y_dist": 2,
+          "interval": 160
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8,
+          "probability": 0.03
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "lantern_golem",
+          "golem",
+          "mazacraft_golem",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 2.0
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "can_pass_doors": true,
+        "can_open_doors": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:nameable": {},
+      "minecraft:leashable": {
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10
+      },
+      "minecraft:persistent": {},
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 0.4
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/mazacraft/lantern_golem.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          },
+          {
+            "cause": "suffocation",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "mazacraft:wild"
+          ]
+        }
+      },
+      "mazacraft:on_tame": {
+        "remove": {
+          "component_groups": [
+            "mazacraft:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "mazacraft:tame"
+          ]
+        }
+      },
+      "mazacraft:sat": {
+        "set_property": {
+          "mazacraft:sitting": true
+        }
+      },
+      "mazacraft:stood": {
+        "set_property": {
+          "mazacraft:sitting": false
+        }
+      }
+    }
+  }
+}

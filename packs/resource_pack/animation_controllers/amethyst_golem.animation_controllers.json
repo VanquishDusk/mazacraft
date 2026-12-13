@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.amethyst_golem.strike": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "shoot": "q.property('mazacraft:action') == 'shoot'"
+            },
+            {
+              "slam": "q.property('mazacraft:action') == 'slam'"
+            }
+          ]
+        },
+        "shoot": {
+          "animations": [
+            "shoot"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || q.property('mazacraft:action') != 'shoot'"
+            }
+          ]
+        },
+        "slam": {
+          "animations": [
+            "slam"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || q.property('mazacraft:action') != 'slam'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

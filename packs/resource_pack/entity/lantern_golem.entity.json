@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:lantern_golem",
+      "materials": {
+        "default": "entity_alphatest",
+        "cutout": "entity_alphatest"
+      },
+      "textures": {
+        "stone": "textures/blocks/deepslate/cobbled_deepslate",
+        "polished": "textures/blocks/deepslate/polished_deepslate",
+        "heart": "textures/blocks/magma",
+        "lantern": "textures/blocks/lantern",
+        "soul_lantern": "textures/blocks/soul_lantern"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.lantern_golem"
+      },
+      "animations": {
+        "move": "animation.mazacraft.lantern_golem.move",
+        "look_at_target": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.walk = q.property('mazacraft:action') == 'walk' ? 1 : math.clamp(q.modified_move_speed * 4, 0, 1);",
+          "v.wt = (v.wt ?? 0) + q.delta_time * 460 * (v.walk > 0.05 ? 1 : 0);",
+          "v.work = q.property('mazacraft:action') == 'work' ? 1 : 0;",
+          "v.sit = math.lerp(v.sit ?? 0, q.property('mazacraft:sitting') ? 1 : 0, math.min(1, q.delta_time * 6));",
+          "v.point = math.lerp(v.point ?? 0, q.property('mazacraft:action') == 'point' ? 1 : 0, math.min(1, q.delta_time * 8));",
+          "v.place = math.lerp(v.place ?? 0, q.property('mazacraft:action') == 'place' ? 1 : 0, math.min(1, q.delta_time * 8));"
+        ],
+        "animate": [
+          "move",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.lantern_golem.stone",
+        "controller.render.mazacraft.lantern_golem.polished",
+        "controller.render.mazacraft.lantern_golem.heart",
+        {
+          "controller.render.mazacraft.lantern_golem.lantern": "!q.property('mazacraft:soul')"
+        },
+        {
+          "controller.render.mazacraft.lantern_golem.soul_lantern": "q.property('mazacraft:soul')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#3A3A40",
+        "overlay_color": "#F2B33D"
+      }
+    }
+  }
+}

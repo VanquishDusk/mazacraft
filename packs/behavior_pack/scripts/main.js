@@ -20,3 +20,5 @@ import "./ocean/endoceras.js";
 import "./ocean/tully.js";
 import "./ocean/dinomischus.js";
 import "./ocean/buckets.js";
+import "./golems/lantern_golem.js";
+import "./golems/amethyst_golem.js";

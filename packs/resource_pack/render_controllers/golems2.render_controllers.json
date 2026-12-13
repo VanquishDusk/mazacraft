@@ -1,0 +1,263 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mazacraft.lantern_golem.stone": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.stone"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "leg_left": true
+        },
+        {
+          "leg_right": true
+        },
+        {
+          "arm_left": true
+        },
+        {
+          "arm_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.lantern_golem.polished": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.polished"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "collar": true
+        },
+        {
+          "hand_left": true
+        },
+        {
+          "hand_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.lantern_golem.heart": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.heart"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "heart": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.mazacraft.lantern_golem.lantern": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.lantern"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "lantern": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.mazacraft.lantern_golem.soul_lantern": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.soul_lantern"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "lantern": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.mazacraft.amethyst_golem.basalt": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.basalt"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "body": true
+        },
+        {
+          "head": true
+        },
+        {
+          "leg_left": true
+        },
+        {
+          "leg_right": true
+        },
+        {
+          "arm_left": true
+        },
+        {
+          "arm_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.amethyst_golem.calcite": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.calcite"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "chest": true
+        },
+        {
+          "face": true
+        },
+        {
+          "fist_left": true
+        },
+        {
+          "fist_right": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.amethyst_golem.core": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.amethyst"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "core": true
+        },
+        {
+          "eyes": true
+        }
+      ]
+    },
+    "controller.render.mazacraft.amethyst_golem.core_lit": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.amethyst"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "core": true
+        },
+        {
+          "eyes": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.mazacraft.amethyst_golem.crystals": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Texture.cluster"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "crystal1": "q.property('mazacraft:crystals') >= 1"
+        },
+        {
+          "crystal2": "q.property('mazacraft:crystals') >= 2"
+        },
+        {
+          "crystal3": "q.property('mazacraft:crystals') >= 3"
+        },
+        {
+          "crystal4": "q.property('mazacraft:crystals') >= 4"
+        },
+        {
+          "crystal5": "q.property('mazacraft:crystals') >= 5"
+        },
+        {
+          "crystal6": "q.property('mazacraft:crystals') >= 6"
+        }
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

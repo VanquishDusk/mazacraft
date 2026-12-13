@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:amethyst_shard",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/amethyst_shard"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.amethyst_shard"
+      },
+      "animations": {
+        "spin": "animation.mazacraft.amethyst_shard.spin"
+      },
+      "scripts": {
+        "animate": [
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

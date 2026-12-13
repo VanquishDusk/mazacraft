@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:amethyst_golem",
+      "materials": {
+        "default": "entity_alphatest",
+        "cutout": "entity_alphatest"
+      },
+      "textures": {
+        "basalt": "textures/blocks/smooth_basalt",
+        "calcite": "textures/blocks/calcite",
+        "amethyst": "textures/blocks/amethyst_block",
+        "cluster": "textures/blocks/amethyst_cluster"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.amethyst_golem"
+      },
+      "animations": {
+        "move": "animation.mazacraft.amethyst_golem.move",
+        "look_at_target": "animation.common.look_at_target",
+        "shoot": "animation.mazacraft.amethyst_golem.shoot",
+        "slam": "animation.mazacraft.amethyst_golem.slam",
+        "strike": "controller.animation.mazacraft.amethyst_golem.strike"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.walk = q.property('mazacraft:action') == 'walk' ? 1 : math.clamp(q.modified_move_speed * 4, 0, 1);",
+          "v.wt = (v.wt ?? 0) + q.delta_time * 330 * (v.walk > 0.05 ? 1 : 0);",
+          "v.work = q.property('mazacraft:action') == 'work' ? 1 : 0;",
+          "v.alert = math.lerp(v.alert ?? 0, q.property('mazacraft:alert') ? 1 : 0, math.min(1, q.delta_time * 4));"
+        ],
+        "animate": [
+          "move",
+          "look_at_target",
+          "strike"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.amethyst_golem.basalt",
+        "controller.render.mazacraft.amethyst_golem.calcite",
+        {
+          "controller.render.mazacraft.amethyst_golem.core": "!q.property('mazacraft:alert')"
+        },
+        {
+          "controller.render.mazacraft.amethyst_golem.core_lit": "q.property('mazacraft:alert')"
+        },
+        "controller.render.mazacraft.amethyst_golem.crystals"
+      ],
+      "spawn_egg": {
+        "base_color": "#3F3A45",
+        "overlay_color": "#A77BD8"
+      }
+    }
+  }
+}

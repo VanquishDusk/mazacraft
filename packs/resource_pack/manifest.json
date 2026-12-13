@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Mazacraft RP V13",
-    "description": "Mazacraft V13 - Resources for the Mazacraft add-on.",
+    "name": "Mazacraft RP V14",
+    "description": "Mazacraft V14 - Resources for the Mazacraft add-on.",
     "uuid": "3e1fd8ce-3161-4653-a8df-c8a5c60a53cc",
     "version": [
-      13,
+      14,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "86f4857a-e094-4218-82f7-45026e95307c",
       "version": [
-        13,
+        14,
         0,
         0
       ]
@@ -30,7 +30,7 @@
     {
       "uuid": "1e0ede1f-a7fd-4220-8f93-e46a2b629406",
       "version": [
-        13,
+        14,
         0,
         0
       ]

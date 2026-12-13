@@ -1,5 +1,56 @@
 # Changelog
 
+## V14
+Two new golems that help you: the Lantern Golem and the Amethyst Golem. Like the
+Hay and Dirt Golems, each has its own body (not the iron golem's) and is textured
+with the game's own block textures.
+
+- **Lantern Golem**: a stocky cave companion of cobbled deepslate, with a lantern for a
+  head and a glowing magma "furnace heart" in its chest.
+  - **Build it:** stack **two cobbled deepslate** blocks on their own (nothing next to
+    them) and put a **lantern** on top. Use a **soul lantern** instead for a blue
+    soul-fire golem.
+  - It is **tame to whoever built it** and follows you like a pet. Right-click it with
+    an empty hand to make it sit and wait; do it again to make it follow. If it falls
+    far behind, it teleports to you.
+  - **It carries its light with it:** everything round it is lit as it walks (light
+    level 15, or 10 for a soul lantern), so mobs can't spawn next to you in a cave.
+    The light goes with it and leaves nothing behind.
+  - **Torch trail:** give it torches (right-click with torches, soul torches or copper
+    torches). Wherever it's dark underground, with no light nearby, it plants one on
+    the floor, against a wall where it can. You get a trail of torches leading back
+    out. It never places them out in the open air.
+  - **Ore sense:** now and then it stops, points at the best ore within about 6 blocks,
+    even through rock, and sends sparks from its lantern to it. Diamonds come first,
+    then emeralds, gold, lapis, redstone, iron, copper and coal. It won't keep pointing
+    at a vein it has already shown you.
+  - Right-click it with **coal** or **charcoal** to heal it. A wild one (from a spawn
+    egg) is tamed with coal.
+  - It doesn't burn and isn't hurt by lava. When it dies it drops its lantern and any
+    torches it was carrying.
+- **Amethyst Golem**: a geode giant that guards your base. It has a crust of smooth
+  basalt, a calcite layer, and an amethyst heart showing through its cracked-open
+  chest. Amethyst clusters grow from its shoulders, back and head.
+  - **Build it:** stack **two amethyst blocks** on their own and place an **amethyst
+    cluster** on top.
+  - It stands guard round the spot where it was built. A lead moves its post: wherever
+    you let it go becomes its new post. If it strays, it walks back.
+  - **Alarm:** when a hostile mob comes within 16 blocks, its heart and eyes light up and
+    it rings like a struck geode. It keeps chiming while trouble is about, so you can
+    hear mobs coming.
+  - **Shard throw:** it hurls amethyst shards at hostile mobs it can see, up to 14
+    blocks away. It won't fire through walls, and its shards never hurt players, pets,
+    villagers or other golems.
+  - **Resonance slam:** when mobs crowd round it, a creeper gets close, or something
+    hits it, it slams the ground. The shockwave hurts and throws back every hostile mob
+    nearby, and creepers get blasted away before they can blow up. Each slam shatters
+    one of the clusters on its back. They grow back one every 30 seconds, and with none
+    left it can't slam, so you can see how many slams it has left.
+  - Right-click it with an **amethyst shard** to heal it and grow a crystal at once.
+  - It leaves endermen, piglins, zombified piglins and the warden alone.
+- No text on screen: everything is shown with animations, light, particles and sounds.
+- Both have spawn eggs in Creative.
+
 ## V13
 Three animals from the ancient seas: the Endoceras, the Tully Monster and Dinomischus.
 Each one behaves the way the fossils suggest it lived.

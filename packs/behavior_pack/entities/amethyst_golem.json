@@ -1,0 +1,159 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mazacraft:amethyst_golem",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "creature",
+      "properties": {
+        "mazacraft:action": {
+          "type": "enum",
+          "values": [
+            "idle",
+            "walk",
+            "work",
+            "shoot",
+            "slam"
+          ],
+          "default": "idle",
+          "client_sync": true
+        },
+        "mazacraft:alert": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "mazacraft:crystals": {
+          "type": "int",
+          "range": [
+            0,
+            6
+          ],
+          "default": 6,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "mazacraft:roam": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.7,
+          "xz_dist": 4,
+          "y_dist": 2,
+          "interval": 160
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8,
+          "probability": 0.03
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "amethyst_golem",
+          "golem",
+          "mazacraft_golem",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 80,
+        "max": 80
+      },
+      "minecraft:collision_box": {
+        "width": 1.2,
+        "height": 2.2
+      },
+      "minecraft:movement": {
+        "value": 0.2
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:nameable": {},
+      "minecraft:leashable": {
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10
+      },
+      "minecraft:persistent": {},
+      "minecraft:knockback_resistance": {
+        "value": 0.9
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/mazacraft/amethyst_golem.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          },
+          {
+            "cause": "suffocation",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "mazacraft:roam"
+          ]
+        }
+      },
+      "mazacraft:work": {
+        "remove": {
+          "component_groups": [
+            "mazacraft:roam"
+          ]
+        }
+      },
+      "mazacraft:rest": {
+        "add": {
+          "component_groups": [
+            "mazacraft:roam"
+          ]
+        }
+      }
+    }
+  }
+}

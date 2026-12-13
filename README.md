@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V13** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V14** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V13.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V14.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -32,6 +32,12 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   and fills your chest.
 - **Dirt Golem** (two free-standing dirt blocks + a sapling on top): tills the land by
   the water, plants trees and digs up treasure.
+- **Lantern Golem** (two cobbled deepslate blocks + a lantern on top, V14): a cave
+  companion that follows you, lights up everything round it as it walks, plants a trail
+  of torches in the dark (give it torches) and points out ores hidden in the rock.
+- **Amethyst Golem** (two amethyst blocks + an amethyst cluster on top, V14): guards your
+  base. It chimes an alarm when monsters come near, throws amethyst shards at them, and
+  slams the ground to blast back crowds and creepers, using up the crystals on its back.
 - **Copper Cooking Pot**: fill it with water, add three ingredients and put it over a
   campfire to cook three bowls of stew. Eight recipes with strong effects (full list in
   `CHANGELOG.md`), plus fried eggs, a breakfast sandwich and pies.
@@ -100,6 +106,10 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 ![Hay Golem](docs/hay_golem.png)
 
 ![Dirt Golem](docs/dirt_golem.png)
+
+![Lantern Golem: standing, pointing at an ore, sitting, and with a soul lantern](docs/lantern_golem.png)
+
+![Amethyst Golem: on guard, slamming the ground, and its crystals from behind](docs/amethyst_golem.png)
 
 ![Cooking pots and the new foods](docs/cooking.png)
 
