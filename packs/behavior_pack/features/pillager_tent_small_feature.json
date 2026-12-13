@@ -1,0 +1,53 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "mazacraft:pillager_tent_small_feature"
+    },
+    "structure_name": "mazacraft:pillager_tent_small",
+    "adjustment_radius": 4,
+    "facing_direction": "random",
+    "constraints": {
+      "unburied": {},
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:stone",
+          "minecraft:gravel",
+          "minecraft:sand",
+          "minecraft:clay",
+          "minecraft:snow_layer",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:fern",
+          "minecraft:large_fern",
+          "minecraft:deadbush",
+          "minecraft:dandelion",
+          "minecraft:poppy",
+          "minecraft:blue_orchid",
+          "minecraft:allium",
+          "minecraft:azure_bluet",
+          "minecraft:red_tulip",
+          "minecraft:orange_tulip",
+          "minecraft:white_tulip",
+          "minecraft:pink_tulip",
+          "minecraft:oxeye_daisy",
+          "minecraft:cornflower",
+          "minecraft:lily_of_the_valley",
+          "minecraft:sunflower",
+          "minecraft:lilac",
+          "minecraft:rose_bush",
+          "minecraft:peony",
+          "minecraft:sweet_berry_bush",
+          "minecraft:brown_mushroom",
+          "minecraft:red_mushroom",
+          "minecraft:pink_petals"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mazacraft.camp_marker",
+        "texture_width": 16,
+        "texture_height": 16
+      },
+      "bones": [
+        {
+          "name": "marker",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "origin": [-0.5, 0, -0.5], "size": [1, 1, 1], "uv": [0, 0] }
+          ]
+        }
+      ]
+    }
+  ]
+}

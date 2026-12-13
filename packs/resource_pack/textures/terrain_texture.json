@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "mazacraft",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "mazacraft_camp_marker": {
+      "textures": "textures/blocks/camp_marker"
+    }
+  }
+}

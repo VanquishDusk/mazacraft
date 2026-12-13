@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Build the Mazacraft add-on.
+
+* Stamps the version from ../VERSION into both pack manifests (V1, V2, ...).
+* Generates the pillager tent .mcstructure files (little-endian NBT).
+* Generates the transparent texture for the hidden camp marker block.
+* Zips everything into dist/Mazacraft_V<n>.mcaddon.
+
+Run:  python3 tools/build.py
+"""
+import json
+import struct
+import zlib
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BP = ROOT / "packs" / "behavior_pack"
+RP = ROOT / "packs" / "resource_pack"
+DIST = ROOT / "dist"
+
+# Block palette version written into structures: 1.21.90.0. All block states
+# below match the vanilla block data for this version and later.
+BLOCK_VERSION = (1 << 24) | (21 << 16) | (90 << 8) | 0
+
+# ---------------------------------------------------------------- NBT writer
+TAG_BYTE, TAG_INT, TAG_STRING, TAG_LIST, TAG_COMPOUND = 1, 3, 8, 9, 10
+
+
+class Byte(int):
+    pass
+
+
+class Int(int):
+    pass
+
+
+def _tag_type(v):
+    if isinstance(v, Byte) or isinstance(v, bool):
+        return TAG_BYTE
+    if isinstance(v, int):
+        return TAG_INT
+    if isinstance(v, str):
+        return TAG_STRING
+    if isinstance(v, list):
+        return TAG_LIST
+    if isinstance(v, dict):
+        return TAG_COMPOUND
+    raise TypeError(type(v))
+
+
+def _str(s):
+    b = s.encode("utf-8")
+    return struct.pack("<H", len(b)) + b
+
+
+def _payload(v):
+    t = _tag_type(v)
+    if t == TAG_BYTE:
+        return struct.pack("<b", int(v))
+    if t == TAG_INT:
+        return struct.pack("<i", int(v))
+    if t == TAG_STRING:
+        return _str(v)
+    if t == TAG_LIST:
+        inner = _tag_type(v[0]) if v else TAG_COMPOUND
+        return struct.pack("<bi", inner, len(v)) + b"".join(_payload(x) for x in v)
+    out = b""
+    for k, x in v.items():
+        out += struct.pack("<b", _tag_type(x)) + _str(k) + _payload(x)
+    return out + b"\x00"
+
+
+def nbt_file(root):
+    return struct.pack("<b", TAG_COMPOUND) + _str("") + _payload(root)
+
+
+# ------------------------------------------------------------ structure kit
+def blk(name, **states):
+    return ("minecraft:" + name if ":" not in name else name, tuple(sorted(states.items())))
+
+
+AIR = blk("air")
+DIRT = blk("dirt")
+COARSE = blk("coarse_dirt")
+PLANKS = blk("dark_oak_planks")
+LOG_Y = blk("dark_oak_log", pillar_axis="y")
+LOG_X = blk("dark_oak_log", pillar_axis="x")
+LOG_Z = blk("dark_oak_log", pillar_axis="z")
+STRIPPED_X = blk("stripped_dark_oak_log", pillar_axis="x")
+WHITE = blk("white_wool")
+GRAY = blk("gray_wool")
+GRAY_CARPET = blk("gray_carpet")
+CHEST_N = blk("chest", **{"minecraft:cardinal_direction": "north"})
+BARREL_UP = blk("barrel", facing_direction=Int(1), open_bit=Byte(0))
+CAMPFIRE = blk("campfire", extinguished=Byte(0), **{"minecraft:cardinal_direction": "south"})
+FLETCHING = blk("fletching_table")
+CRAFTING = blk("crafting_table")
+HAY = blk("hay_block", deprecated=Int(0), pillar_axis="y")
+LANTERN = blk("lantern", hanging=Byte(0))
+TARGET = blk("target")
+BANNER = blk("standing_banner", ground_sign_direction=Int(8))
+COBBLE = blk("cobblestone")
+MOSSY = blk("mossy_cobblestone")
+
+
+def marker(group):
+    return blk("mazacraft:pillager_camp_marker",
+               **{"mazacraft:group_size": Int(group), "mazacraft:spawned": Byte(0)})
+
+
+LOOT_TENT = "loot_tables/chests/mazacraft/pillager_tent.json"
+LOOT_SUPPLIES = "loot_tables/chests/mazacraft/pillager_tent_supplies.json"
+
+
+class Structure:
+    def __init__(self, sx, sy, sz):
+        self.size = (sx, sy, sz)
+        self.blocks = {}  # (x,y,z) -> block; anything unset is structure void
+        self.block_entities = {}
+
+    def set(self, x, y, z, b, entity=None):
+        sx, sy, sz = self.size
+        assert 0 <= x < sx and 0 <= y < sy and 0 <= z < sz, (x, y, z)
+        self.blocks[(x, y, z)] = b
+        if entity is not None:
+            self.block_entities[(x, y, z)] = entity
+        else:
+            self.block_entities.pop((x, y, z), None)
+
+    def fill(self, x0, y0, z0, x1, y1, z1, b):
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                for z in range(z0, z1 + 1):
+                    self.set(x, y, z, b)
+
+    def to_nbt(self):
+        sx, sy, sz = self.size
+        palette, index_of = [], {}
+        layer0 = []
+        position_data = {}
+        for x in range(sx):
+            for y in range(sy):
+                for z in range(sz):
+                    b = self.blocks.get((x, y, z))
+                    if b is None:
+                        layer0.append(Int(-1))
+                        continue
+                    if b not in index_of:
+                        index_of[b] = len(palette)
+                        palette.append(b)
+                    flat = len(layer0)
+                    layer0.append(Int(index_of[b]))
+                    ent = self.block_entities.get((x, y, z))
+                    if ent is not None:
+                        data = dict(ent)
+                        data.update({"x": Int(x), "y": Int(y), "z": Int(z), "isMovable": Byte(1)})
+                        position_data[str(flat)] = {"block_entity_data": data}
+        block_palette = [
+            {"name": name, "states": {k: v for k, v in states}, "version": Int(BLOCK_VERSION)}
+            for name, states in palette
+        ]
+        return {
+            "format_version": Int(1),
+            "size": [Int(sx), Int(sy), Int(sz)],
+            "structure_world_origin": [Int(0), Int(0), Int(0)],
+            "structure": {
+                "block_indices": [layer0, [Int(-1)] * len(layer0)],
+                "entities": [],
+                "palette": {
+                    "default": {
+                        "block_palette": block_palette,
+                        "block_position_data": position_data,
+                    }
+                },
+            },
+        }
+
+
+def chest(loot):
+    return {"id": "Chest", "LootTable": loot, "LootTableSeed": Int(0), "Findable": Byte(0)}
+
+
+def barrel(loot):
+    return {"id": "Barrel", "LootTable": loot, "LootTableSeed": Int(0), "Findable": Byte(0)}
+
+
+def ominous_banner():
+    # Type 1 = illager (ominous) banner.
+    return {"id": "Banner", "Base": Int(15), "Type": Int(1)}
+
+
+def a_frame_tent(s, x0, z0, width, length, floor_y):
+    """A-frame tent. width must be odd. The entrance is on the low-z end (north).
+
+    Layer floor_y-1 is a dirt footing, floor_y is the floor (it replaces the
+    surface block), and the canvas starts at floor_y+1.
+    Returns the list of interior air cells at floor level (y = floor_y+1).
+    """
+    x1, z1 = x0 + width - 1, z0 + length - 1
+    half = width // 2
+    mid = x0 + half
+    # Footing and floor.
+    s.fill(x0, floor_y - 1, z0, x1, floor_y - 1, z1, DIRT)
+    s.fill(x0, floor_y, z0, x1, floor_y, z1, COARSE)
+    s.fill(x0 + 1, floor_y, z0 + 1, x1 - 1, floor_y, z1 - 1, PLANKS)
+    # Canvas: each row up steps in by one on both sides.
+    for step in range(half):
+        y = floor_y + 1 + step
+        lx, rx = x0 + step, x1 - step
+        for z in range(z0, z1 + 1):
+            s.set(lx, y, z, GRAY)
+            s.set(rx, y, z, GRAY)
+            for x in range(lx + 1, rx):
+                end = z in (z0, z1)
+                s.set(x, y, z, WHITE if end else AIR)
+    # Ridge pole.
+    ridge_y = floor_y + 1 + half
+    for z in range(z0, z1 + 1):
+        s.set(mid, ridge_y, z, LOG_Z)
+    # Corner posts.
+    for x in (x0, x1):
+        for z in (z0, z1):
+            s.set(x, floor_y + 1, z, LOG_Y)
+    # Doorway in the front (north) gable.
+    s.set(mid, floor_y + 1, z0, AIR)
+    s.set(mid, floor_y + 2, z0, AIR)
+    if width >= 7:
+        s.set(mid - 1, floor_y + 1, z0, AIR)
+        s.set(mid + 1, floor_y + 1, z0, AIR)
+
+
+def large_tent():
+    # 11 x 6 x 13. Tent: x2..8, z4..12, floor at y1. Camp yard: z0..3.
+    s = Structure(11, 6, 13)
+    a_frame_tent(s, 2, 4, 7, 9, floor_y=1)
+    y = 2
+    # Inside the tent.
+    s.set(6, y, 11, CHEST_N, chest(LOOT_TENT))
+    s.set(4, y, 11, BARREL_UP, barrel(LOOT_SUPPLIES))
+    s.set(3, y, 11, HAY)
+    s.set(7, y, 11, FLETCHING)
+    s.set(7, y, 6, LANTERN)
+    s.set(3, y, 6, CRAFTING)
+    for x in (4, 5, 6):
+        for z in (9, 10):
+            s.set(x, y, z, GRAY_CARPET)
+    s.set(5, y, 7, marker(4))
+    # Camp yard in front of the entrance.
+    s.set(5, y, 1, CAMPFIRE)
+    s.set(3, y, 1, STRIPPED_X)
+    s.set(7, y, 1, STRIPPED_X)
+    s.set(1, y, 3, BANNER, ominous_banner())
+    # Crossbow practice: target on a hay bale.
+    s.set(9, y, 0, HAY)
+    s.set(9, y + 1, 0, TARGET)
+    # Supplies along the right side.
+    s.set(9, y, 6, HAY)
+    s.set(9, y, 7, HAY)
+    s.set(9, y + 1, 6, HAY)
+    s.set(9, y, 9, BARREL_UP, barrel(LOOT_SUPPLIES))
+    # Woodpile along the left side.
+    s.set(1, y, 8, LOG_Z)
+    s.set(1, y, 9, LOG_Z)
+    s.set(1, y + 1, 8, LOG_Z)
+    s.set(1, y, 11, MOSSY)
+    s.set(1, y, 12, COBBLE)
+    return s
+
+
+def small_tent():
+    # 7 x 5 x 9. Tent: x1..5, z2..8, floor at y1. Campfire in front.
+    s = Structure(7, 5, 9)
+    a_frame_tent(s, 1, 2, 5, 7, floor_y=1)
+    y = 2
+    s.set(4, y, 7, CHEST_N, chest(LOOT_TENT))
+    s.set(2, y, 7, BARREL_UP, barrel(LOOT_SUPPLIES))
+    s.set(2, y, 3, LANTERN)
+    s.set(3, y, 5, marker(2))
+    s.set(3, y, 0, CAMPFIRE)
+    s.set(0, y, 1, BANNER, ominous_banner())
+    s.set(6, y, 4, HAY)
+    s.set(6, y, 5, HAY)
+    return s
+
+
+# ----------------------------------------------------------------- textures
+def transparent_png(size=16):
+    raw = b"".join(b"\x00" + b"\x00\x00\x00\x00" * size for _ in range(size))
+
+    def chunk(tag, data):
+        c = struct.pack(">I", len(data)) + tag + data
+        return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw))
+            + chunk(b"IEND", b""))
+
+
+# --------------------------------------------------------------------- main
+def stamp_version(manifest_path, v, label):
+    m = json.loads(manifest_path.read_text())
+    m["header"]["name"] = f"Mazacraft {label} V{v}"
+    m["header"]["version"] = [v, 0, 0]
+    for mod in m["modules"]:
+        mod["version"] = [v, 0, 0]
+    for dep in m.get("dependencies", []):
+        if "uuid" in dep:
+            dep["version"] = [v, 0, 0]
+    desc = m["header"]["description"]
+    m["header"]["description"] = f"Mazacraft V{v}" + desc[desc.index(" - "):]
+    manifest_path.write_text(json.dumps(m, indent=2) + "\n")
+
+
+def main():
+    v = int((ROOT / "VERSION").read_text().strip())
+    stamp_version(BP / "manifest.json", v, "BP")
+    stamp_version(RP / "manifest.json", v, "RP")
+
+    out = BP / "structures" / "mazacraft"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "pillager_tent_large.mcstructure").write_bytes(nbt_file(large_tent().to_nbt()))
+    (out / "pillager_tent_small.mcstructure").write_bytes(nbt_file(small_tent().to_nbt()))
+    (RP / "textures" / "blocks" / "camp_marker.png").write_bytes(transparent_png())
+
+    DIST.mkdir(exist_ok=True)
+    target = DIST / f"Mazacraft_V{v}.mcaddon"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+        for pack, name in ((BP, f"Mazacraft_BP_V{v}"), (RP, f"Mazacraft_RP_V{v}")):
+            for f in sorted(pack.rglob("*")):
+                if f.is_file():
+                    z.write(f, f"{name}/{f.relative_to(pack).as_posix()}")
+    print(f"Built {target.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

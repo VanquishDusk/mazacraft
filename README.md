@@ -1,0 +1,26 @@
+# Mazacraft
+
+A Minecraft **Bedrock** add-on. Current version: **V1** (see `CHANGELOG.md`).
+
+## Install
+Download `dist/Mazacraft_V1.mcaddon` and open it; Minecraft imports both packs.
+Then turn on the behavior pack for a world (the resource pack is added with it).
+Tents only appear in **newly generated chunks**, so use a new world or explore new land.
+
+Needs Minecraft Bedrock 1.21.90 or newer. No experimental toggles are required.
+
+## What's in it
+- **Pillager tents** – see `CHANGELOG.md`.
+
+## Building / updating
+```
+python3 tools/build.py
+```
+This regenerates the tent structures, stamps the version from `VERSION` into both
+manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the number in
+`VERSION`, add a `## V<n>` entry to `CHANGELOG.md`, and rebuild.
+
+## Layout
+- `packs/behavior_pack` – blocks, worldgen features/rules, loot tables, script, structures
+- `packs/resource_pack` – textures, model and names for the hidden camp marker block
+- `tools/build.py` – structure generator and packager

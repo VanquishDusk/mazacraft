@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mazacraft RP V1",
+    "description": "Mazacraft V1 - Resources for the Mazacraft add-on.",
+    "uuid": "3e1fd8ce-3161-4653-a8df-c8a5c60a53cc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "86f4857a-e094-4218-82f7-45026e95307c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1e0ede1f-a7fd-4220-8f93-e46a2b629406",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
