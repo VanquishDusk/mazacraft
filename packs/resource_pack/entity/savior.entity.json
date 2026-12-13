@@ -1,0 +1,51 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:savior",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/savior",
+        "storm": "textures/entity/mazacraft/savior_storm"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.savior"
+      },
+      "animations": {
+        "idle": "animation.mazacraft.savior.idle",
+        "walk": "animation.mazacraft.savior.walk",
+        "ready": "animation.mazacraft.savior.ready",
+        "slash1": "animation.mazacraft.savior.slash1",
+        "slash2": "animation.mazacraft.savior.slash2",
+        "slash3": "animation.mazacraft.savior.slash3",
+        "stance": "animation.mazacraft.savior.stance",
+        "dash": "animation.mazacraft.savior.dash",
+        "sweep": "animation.mazacraft.savior.sweep",
+        "guard": "animation.mazacraft.savior.guard",
+        "stagger": "animation.mazacraft.savior.stagger",
+        "raise": "animation.mazacraft.savior.raise",
+        "leap": "animation.mazacraft.savior.leap",
+        "land": "animation.mazacraft.savior.land",
+        "kneel": "animation.mazacraft.savior.kneel",
+        "intro": "animation.mazacraft.savior.intro",
+        "wind": "animation.mazacraft.savior.wind",
+        "pose": "controller.animation.mazacraft.savior.pose"
+      },
+      "scripts": {
+        "animate": [
+          "wind",
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.mazacraft.savior"
+      ],
+      "spawn_egg": {
+        "base_color": "#2E5CA6",
+        "overlay_color": "#D8C078"
+      }
+    }
+  }
+}

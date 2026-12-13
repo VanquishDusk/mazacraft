@@ -46,6 +46,15 @@
     },
     "mazacraft_berry_pie": {
       "textures": "textures/items/mazacraft/berry_pie"
+    },
+    "mazacraft_savior_katana": {
+      "textures": "textures/items/mazacraft/savior_katana"
+    },
+    "mazacraft_leaf_hat": {
+      "textures": "textures/items/mazacraft/leaf_hat"
+    },
+    "mazacraft_lotus_lantern": {
+      "textures": "textures/items/mazacraft/lotus_lantern"
     }
   }
 }

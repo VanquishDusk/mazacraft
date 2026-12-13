@@ -9,3 +9,5 @@ import "./golems/hay_golem.js";
 import "./golems/dirt_golem.js";
 import "./cooking/pot.js";
 import "./cooking/meals.js";
+import "./savior/boss.js";
+import "./savior/katana.js";

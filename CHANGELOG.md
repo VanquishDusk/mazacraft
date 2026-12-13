@@ -1,5 +1,57 @@
 # Changelog
 
+## V7
+- New Overworld boss: **Savior**, a wandering swordsman of ordinary build in a leaf hat
+  (a conical nón lá with a red chin ribbon) and a blue robe with a dark sash, wielding a
+  huge curved katana. He has 650 health and a boss bar. No text is shown on screen.
+- **Summoning:** craft a **Lotus Lantern** and use it **outdoors in the Overworld**
+  (under open sky). It fizzles anywhere else, indoors, or if he is already nearby.
+  ```
+  .         bamboo   .
+  paper     diamond  paper
+  pink dye  lantern  pink dye
+  ```
+  The lantern floats up into the sky, a temple bell tolls three times, leaves whirl in
+  a vortex in front of you, and lightning strikes. Savior kneels where it struck, rises,
+  raises his blade to the storm and the fight begins.
+- **The storm:** while he fights, the sky turns to a **thunderstorm** with extra-heavy
+  driving rain, wind streaks and flying leaves, a dark fog rolls in, and thunder flashes
+  overhead. The wind howls and then **gusts hard enough to shove you** (and mobs) across
+  the arena every few seconds; it gets stronger each phase. His robe, sash and hat
+  ribbon whip in the wind.
+- **His moves** (he hunts you on foot and every attack is telegraphed):
+  - **Sword combo** up close: an overhead cut, a sideways cut and a rising finisher
+    (four cuts in phase 3).
+  - **Iaido Dash:** he crouches with the blade at his hip and a glint shows, then he
+    dashes straight through you. Step to the side! (2 dashes in a row in phase 2, 3 in
+    phase 3.)
+  - **Gale Crescent:** a big sweeping cut that sends a wave of wind rolling along the
+    ground. **Jump over it** or get out of its path (a fan of 3 waves in phase 2, two full
+    rings in phase 3).
+  - **Counter Stance:** he holds his blade flat in front of his face. **Don't hit him**:
+    he blocks it and instantly appears behind you with a cut (arrows just glance off).
+    Wait it out and he loses his footing, taking **extra damage** for a couple of seconds.
+  - **Leap:** if you run, fly or pillar away, he jumps onto you; the landing spot is
+    marked with a ring.
+  - From **phase 2**: **Storm Call** (he raises his katana to the sky and lightning
+    strikes rings marked under and around everyone a moment later) and **Gale Pull**
+    (the wind drags everyone toward him for a heavy rising cut).
+- **Phases:** at 2/3 and 1/3 health lightning strikes his raised blade, blasting
+  everyone back, and the storm grows. In phase 3 his blade and eyes glow.
+- **Death:** he drops to one knee and plants his katana. The wind dies, the rain
+  stops and the sky clears, a temple bell tolls, golden sun rays break through and
+  cherry petals drift around him as he glows brighter and brighter, until he scatters
+  into petals and leaves on the last breath of wind.
+- **Rewards:**
+  - **Savior's Katana:** a strong sword (more damage than a netherite sword, 2000
+    durability, enchantable like a sword, repaired with diamonds). **Use it
+    (right-click)** to dash forward on a gust of wind, cutting through mobs in your path
+    (3 second cooldown).
+  - **Leaf Hat:** his hat, wearable as a helmet (enchantable, repaired with bamboo).
+  - Diamonds, emeralds, lapis, gold, bottles o' enchanting and lots of experience.
+- If everyone leaves for 20 seconds he heals, the storm ends and he waits.
+- He has a spawn egg in Creative.
+
 ## V6
 - Cooking revamp: a **Copper Cooking Pot**, eight stews with strong effects, and a few
   simple new foods. No text is shown on screen.

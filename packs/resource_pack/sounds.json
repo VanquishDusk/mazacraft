@@ -80,6 +80,20 @@
             "volume": 0.4
           }
         }
+      },
+      "mazacraft:savior": {
+        "volume": 1.2,
+        "pitch": [
+          0.8,
+          0.9
+        ],
+        "events": {
+          "hurt": "game.player.hurt",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.3
+          }
+        }
       }
     }
   }

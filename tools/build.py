@@ -19,6 +19,7 @@ from pathlib import Path
 import biaurelia_assets
 import cooking_assets
 import golem_assets
+import savior_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "packs" / "behavior_pack"
@@ -478,6 +479,7 @@ def main():
     biaurelia_assets.write_all(RP, png)
     golem_assets.write_all(RP)
     cooking_assets.write_all(BP, RP, png)
+    savior_assets.write_all(RP, png)
 
     DIST.mkdir(exist_ok=True)
     target = DIST / f"Mazacraft_V{v}.mcaddon"

@@ -1,0 +1,910 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.savior.pose": {
+      "initial_state": "default",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "ready": {
+          "animations": [
+            "ready"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "slash1": {
+          "animations": [
+            "slash1"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "slash2": {
+          "animations": [
+            "slash2"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "slash3": {
+          "animations": [
+            "slash3"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "stance": {
+          "animations": [
+            "stance"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "dash": {
+          "animations": [
+            "dash"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "sweep": {
+          "animations": [
+            "sweep"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "guard": {
+          "animations": [
+            "guard"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "stagger": {
+          "animations": [
+            "stagger"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "raise": {
+          "animations": [
+            "raise"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "leap": {
+          "animations": [
+            "leap"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "land": {
+          "animations": [
+            "land"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "kneel": {
+          "animations": [
+            "kneel"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        },
+        "intro": {
+          "animations": [
+            "intro"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            }
+          ]
+        },
+        "default": {
+          "transitions": [
+            {
+              "idle": "q.property('mazacraft:pose') == 'idle'"
+            },
+            {
+              "walk": "q.property('mazacraft:pose') == 'walk'"
+            },
+            {
+              "ready": "q.property('mazacraft:pose') == 'ready'"
+            },
+            {
+              "slash1": "q.property('mazacraft:pose') == 'slash1'"
+            },
+            {
+              "slash2": "q.property('mazacraft:pose') == 'slash2'"
+            },
+            {
+              "slash3": "q.property('mazacraft:pose') == 'slash3'"
+            },
+            {
+              "stance": "q.property('mazacraft:pose') == 'stance'"
+            },
+            {
+              "dash": "q.property('mazacraft:pose') == 'dash'"
+            },
+            {
+              "sweep": "q.property('mazacraft:pose') == 'sweep'"
+            },
+            {
+              "guard": "q.property('mazacraft:pose') == 'guard'"
+            },
+            {
+              "stagger": "q.property('mazacraft:pose') == 'stagger'"
+            },
+            {
+              "raise": "q.property('mazacraft:pose') == 'raise'"
+            },
+            {
+              "leap": "q.property('mazacraft:pose') == 'leap'"
+            },
+            {
+              "land": "q.property('mazacraft:pose') == 'land'"
+            },
+            {
+              "kneel": "q.property('mazacraft:pose') == 'kneel'"
+            },
+            {
+              "intro": "q.property('mazacraft:pose') == 'intro'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

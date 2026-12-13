@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V6** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V7** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V6.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V7.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -31,6 +31,15 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 - **Copper Cooking Pot**: fill it with water, add three ingredients and put it over a
   campfire to cook three bowls of stew. Eight recipes with strong effects (full list in
   `CHANGELOG.md`), plus fried eggs, a breakfast sandwich and pies.
+- **Savior**: an Overworld boss, a swordsman in a leaf hat and blue robe with a huge
+  katana, who brings a raging storm. Craft a **Lotus Lantern** and use it outdoors in the
+  Overworld to summon him (recipe and fight guide in `CHANGELOG.md`).
+
+  ```
+  .         bamboo   .
+  paper     diamond  paper
+  pink dye  lantern  pink dye
+  ```
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
@@ -45,6 +54,8 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
 ![Dirt Golem](docs/dirt_golem.png)
 
 ![Cooking pots and the new foods](docs/cooking.png)
+
+![Savior, his katana, leaf hat and the Lotus Lantern](docs/savior.png)
 
 ## Building / updating
 ```
@@ -62,3 +73,5 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 - `tools/golem_assets.py` – the golems' models, animations, render passes and particles
 - `tools/cooking_assets.py` – the cooking pot, the dishes and their recipes, icons and
   particles (also writes `scripts/cooking/recipes.js`)
+- `tools/savior_assets.py` – Savior's model, texture, animations, the storm particles and
+  fog, and the icons and hat model for his rewards
