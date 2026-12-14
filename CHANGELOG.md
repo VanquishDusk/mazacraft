@@ -1,5 +1,11 @@
 # Changelog
 
+## V24
+- **Prototaxites:** fixed the foot pieces on the east and west sides, and the corners,
+  which were mirrored. They sat on the outer edge of their block facing away from the
+  trunk; now they hug the trunk. Block models mirror left and right, and the pieces
+  hadn't been flipped to match.
+
 ## V23
 - **Prehistoric music:** your track now plays quietly in the Prehistoric, in place of
   the vanilla music, with a short pause (15–45 seconds) between plays. It follows the

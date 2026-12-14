@@ -482,7 +482,9 @@ def piece_boxes(depth, toward):
 
 def side_geometry():
     return _geo("geometry.mazacraft.prototaxites_side",
-                [(f"d{d}_{t}", [_cube(*b) for b in piece_boxes(d, t)])
+                # Block models mirror x (+x in the model is west in the world),
+                # so the boxes, worked out in world terms, are flipped in x here.
+                [(f"d{d}_{t}", [_cube(-x1, y0, z0, -x0, y1, z1) for x0, y0, z0, x1, y1, z1 in piece_boxes(d, t)])
                  for d in SIDE_DEPTHS for t in TOWARD + CORNERS])
 
 
