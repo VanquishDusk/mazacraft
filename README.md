@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V14** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V15** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V14.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V15.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -95,6 +95,27 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
     shut when anything swims close, and opens again once all is still (sneak up to
     watch it feed). It can be bucketed and planted in an aquarium.
 
+- **The Prehistoric** (V15): a new dimension, the Earth of the Early Devonian (about
+  410 million years ago), when the giant fungus **Prototaxites** was the tallest thing
+  alive on land.
+  - **Fossil Portal:** build a **bone block** frame like a Nether portal (inside from 2x3
+    up to 21x21) and light it with **flint and steel**. You come out on dry land, on the
+    Prototaxites plains if there are any near; the portal is built there for the way back.
+  - The land: coastal plains and marshes with braided rivers, lagoons and pools, red
+    Old Red Sandstone uplands and bare peaks, and a shallow sea. No trees, grass or
+    flowers yet: the ground is bare soil, mud and moss carpeted with the first land
+    plants (**Cooksonia**, **Rhynia** and **Asteroxylon**), under groves of Prototaxites up
+    to 16 blocks tall. Steaming **hot springs** with white sinter rims and bands of
+    orange and green microbial mats, like the ones that made the Rhynie chert. A soft
+    mauve haze hangs over it all, with spores drifting on the air.
+  - **Pneumodesmus:** a millipede, the oldest known animal to breathe air. It rolls up
+    into a flat spiral when you walk up to it or hit it (sneak to watch it), and hits
+    glance off its armour while it's rolled. Hit it and it lets off a puff of musk that
+    makes you queasy.
+  - **Cephalaspis:** an armoured jawless fish with a horseshoe-shaped head shield. Small
+    groups keep to the bottom of lagoons and rivers, grubbing in the mud. Scoop it up in
+    a water bucket.
+
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
 ![Rainbow Dimension from above](docs/rainbow_topdown.png)
@@ -143,6 +164,10 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   textures, animations, particles) and the pyramid's worldgen marker
 - `tools/ocean_assets.py` – the Endoceras, Tully Monster and Dinomischus (models,
   textures, animations, particles, spawn rules) and their buckets
+- `tools/prehistoric_assets.py` – the Prehistoric's blocks (Prototaxites, the early
+  plants, the Fossil Portal), their textures, the haze fog and its particles
+- `tools/devonian_assets.py` – the Pneumodesmus and Cephalaspis (models, textures,
+  animations, the musk particle) and the Cephalaspis bucket
 
 ![Scorpion: walking, winding up, stinging, buried, glowing at night](docs/scorpion.png)
 
@@ -165,3 +190,15 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 ![Tully Monster](docs/tully_monster.png)
 
 ![Dinomischus: open and feeding, and snapped shut](docs/dinomischus.png)
+
+![The Prehistoric: arriving on the Prototaxites plains through the Fossil Portal (preview rendered from the build simulation)](docs/prehistoric.png)
+
+![The Prehistoric coast: Prototaxites plains, marsh, a hot spring, the shore and the sea](docs/prehistoric_coast.png)
+
+![A hot spring: sinter rim and microbial mats](docs/prehistoric_hot_spring.png)
+
+![The Fossil Portal: a bone block frame, lit](docs/fossil_portal.png)
+
+![Pneumodesmus: walking, and rolled up](docs/pneumodesmus.png)
+
+![Cephalaspis](docs/cephalaspis.png)

@@ -25,6 +25,8 @@ import city_assets
 import desert_assets
 import pyramid_assets
 import ocean_assets
+import prehistoric_assets
+import devonian_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 BP = ROOT / "packs" / "behavior_pack"
@@ -502,6 +504,8 @@ def main():
     desert_assets.write_all(BP, RP, png)
     pyramid_assets.write_all(BP, RP, png)
     ocean_assets.write_all(BP, RP, png)
+    prehistoric_assets.write_all(BP, RP, png)
+    devonian_assets.write_all(BP, RP, png)
     check_block_states()
 
     DIST.mkdir(exist_ok=True)

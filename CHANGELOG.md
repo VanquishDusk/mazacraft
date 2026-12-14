@@ -1,5 +1,67 @@
 # Changelog
 
+## V15
+A new dimension: **The Prehistoric**, the Earth of the Early Devonian, about 410
+million years ago. This was when the giant fungus *Prototaxites* stood over the very
+first land plants, and the first animals were coming out of the water.
+
+- **Fossil Portal:** build a frame of **bone blocks** just like a Nether portal (inside
+  anywhere from 2x3 up to 21x21) and light it with **flint and steel** or a fire
+  charge. It fills with a slow amber, olive and mauve swirl.
+  - Step in and you arrive on dry, level land. The Prehistoric has a lot of shallow sea,
+    so the portal looks for the nearest Prototaxites plains (up to 640 blocks away),
+    otherwise the nearest dry land. A matching portal is built where you land, with a
+    floor under it, and the two are linked for the way back.
+  - Two portals built close together in the Overworld share the one on the other side
+    rather than building a second on top of it.
+  - The Prism Portal to the Rainbow Dimension works exactly as before. A frame that mixes
+    bone blocks and crying obsidian lights neither.
+- **The land:**
+  - Low **coastal plains** with braided rivers, lagoons and shallow pools; **marshes**
+    of mud and moss; a shallow **sea** with sand, gravel and clay beaches; worn **red
+    uplands** of Old Red Sandstone (red sandstone and red, brown and orange terracotta
+    in waving beds, showing on every steep slope); and bare stony **peaks**.
+  - No trees, no grass and no flowers yet: the ground is bare soil, mud and moss.
+  - **Prototaxites** (new block): tall grey-tan trunks with rounded caps, from 2 to 16
+    blocks tall. The big ones have flared, buttressed bases. They stand alone and in
+    groves, most thickly on the plains. Break them to collect the block (it sounds like
+    a fungus stem, which it was).
+  - **The first land plants** (new blocks): **Cooksonia** (little forked green stems
+    with orange spore tips), **Rhynia** and the club-moss **Asteroxylon**, in patchy
+    carpets over the plains and marshes. They can be picked and planted on dirt, grass,
+    mud, moss, clay, sand or gravel.
+  - **Hot springs:** steaming pools with white sinter rims (calcite) and rings of
+    orange, yellow and green microbial mats round them. These are like the springs that
+    made the Rhynie chert, where these plants were found fossilised.
+  - Ores are all there, but there's little coal: the great coal forests were still a
+    hundred million years away.
+- **Air:** a soft mauve haze hangs over the land while you're there (a fog, gone
+  when you leave), with spores drifting by and steam rising off the springs. No text
+  on screen.
+- **Pneumodesmus:** a small millipede, the oldest animal known to breathe air (its
+  fossil shows the breathing holes along its sides). It ambles among the plants of the
+  plains and marshes.
+  - Walk up to it (or let a mob near it) and it **rolls up into a flat spiral**. It
+    stays rolled until all has been quiet for about 4 seconds, then unrolls. Sneak up
+    on it and it carries on walking.
+  - While rolled up, hits glance off its armour (a quarter of the damage).
+  - Hit it and it lets off a **puff of sour musk**: whoever hit it, if close by, goes
+    queasy (nausea) for a few seconds.
+- **Cephalaspis:** an armoured jawless fish. It has a flat bony shield shaped like a
+  horseshoe over its head, with horns trailing back from the corners and its eyes close
+  together on top, and a scaly body ending in an upturned tail.
+  - Small groups keep near the bottom of lagoons, rivers and pools, and every so often
+    stop to **grub in the mud**, nose down, in little clouds of silt.
+  - They dart away from you unless you sneak, and from big hunters.
+  - Scoop one up with a **water bucket** (Bucket of Cephalaspis) and let it go wherever
+    you like; a released one stays for good. Drops raw cod and sometimes bone meal.
+- Animals are kept topped up near each player in the Prehistoric: a few millipedes on
+  the plains and marshes, and groups of Cephalaspis in the water.
+
+Not yet tested in game: everything above was checked in a simulation of the game's
+scripting API (portal travel both ways, landing spots, terrain, spawning and both
+animals' behaviour), and the packs were checked against the game's schemas.
+
 ## V14
 Two new golems that help you: the Lantern Golem and the Amethyst Golem. Like the
 Hay and Dirt Golems, each has its own body (not the iron golem's) and is textured

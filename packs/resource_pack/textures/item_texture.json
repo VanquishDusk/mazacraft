@@ -70,6 +70,9 @@
     },
     "mazacraft_dinomischus_bucket": {
       "textures": "textures/items/mazacraft_dinomischus_bucket"
+    },
+    "mazacraft_cephalaspis_bucket": {
+      "textures": "textures/items/mazacraft_cephalaspis_bucket"
     }
   }
 }

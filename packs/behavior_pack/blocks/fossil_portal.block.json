@@ -1,0 +1,59 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mazacraft:fossil_portal",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "mazacraft:axis": [
+          "x",
+          "z"
+        ]
+      }
+    },
+    "components": {
+      "mazacraft:fossil_portal": {},
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          20
+        ],
+        "looping": true
+      },
+      "minecraft:geometry": "geometry.mazacraft.rainbow_portal",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mazacraft_fossil_portal",
+          "render_method": "blend",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_emission": 11,
+      "minecraft:light_dampening": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/empty.json",
+      "minecraft:map_color": "#B8893F"
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('mazacraft:axis') == 'z'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

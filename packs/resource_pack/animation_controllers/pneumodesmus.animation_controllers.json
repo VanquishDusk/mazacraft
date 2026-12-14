@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.pneumodesmus.curl": {
+      "initial_state": "walk",
+      "states": {
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "curled": "q.property('mazacraft:curled')"
+            }
+          ]
+        },
+        "curled": {
+          "animations": [
+            "curl"
+          ],
+          "blend_transition": 0.6,
+          "transitions": [
+            {
+              "walk": "!q.property('mazacraft:curled')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

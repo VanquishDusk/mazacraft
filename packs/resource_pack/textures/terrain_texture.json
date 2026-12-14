@@ -57,6 +57,24 @@
     },
     "mazacraft_pot_mystery_mush": {
       "textures": "textures/blocks/mazacraft/pot_mystery_mush"
+    },
+    "mazacraft_prototaxites_side": {
+      "textures": "textures/blocks/mazacraft/prototaxites_side"
+    },
+    "mazacraft_prototaxites_top": {
+      "textures": "textures/blocks/mazacraft/prototaxites_top"
+    },
+    "mazacraft_cooksonia": {
+      "textures": "textures/blocks/mazacraft/cooksonia"
+    },
+    "mazacraft_rhynia": {
+      "textures": "textures/blocks/mazacraft/rhynia"
+    },
+    "mazacraft_asteroxylon": {
+      "textures": "textures/blocks/mazacraft/asteroxylon"
+    },
+    "mazacraft_fossil_portal": {
+      "textures": "textures/blocks/fossil_portal"
     }
   }
 }

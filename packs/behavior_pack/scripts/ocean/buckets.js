@@ -8,6 +8,9 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { DINOMISCHUS, TULLY, creative, sound } from "./common.js";
 
+// Every animal that goes in a bucket (Cephalaspis came in V15).
+const BUCKETED = [TULLY, DINOMISCHUS, "mazacraft:cephalaspis"];
+
 const STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0],
 };
@@ -52,7 +55,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
   itemComponentRegistry.registerCustomComponent("mazacraft:creature_bucket", {
     onUseOn({ source, block, blockFace }, { params }) {
       const entity = /** @type {any} */ (params)?.entity;
-      if (!source || !block || (entity !== TULLY && entity !== DINOMISCHUS)) return;
+      if (!source || !block || !BUCKETED.includes(entity)) return;
       system.run(() => release(source, block, blockFace, entity));
     },
   });
@@ -67,5 +70,5 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(
       // Gone already.
     }
   },
-  { entityTypes: [TULLY, DINOMISCHUS], eventTypes: ["mazacraft:scooped"] },
+  { entityTypes: BUCKETED, eventTypes: ["mazacraft:scooped"] },
 );

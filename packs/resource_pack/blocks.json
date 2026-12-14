@@ -1,0 +1,25 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "mazacraft:prototaxites": {
+    "sound": "stem"
+  },
+  "mazacraft:prototaxites_cap": {
+    "sound": "stem"
+  },
+  "mazacraft:cooksonia": {
+    "sound": "grass"
+  },
+  "mazacraft:rhynia": {
+    "sound": "grass"
+  },
+  "mazacraft:asteroxylon": {
+    "sound": "grass"
+  },
+  "mazacraft:fossil_portal": {
+    "sound": "glass"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.cephalaspis.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "swim"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "grub": "q.property('mazacraft:pose') == 'grub'"
+            }
+          ]
+        },
+        "grub": {
+          "animations": [
+            "swim",
+            "grub"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

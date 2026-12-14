@@ -257,6 +257,30 @@
             "volume": 0.5
           }
         }
+      },
+      "mazacraft:pneumodesmus": {
+        "volume": 0.5,
+        "pitch": [
+          1.5,
+          1.8
+        ],
+        "events": {
+          "step": "mob.silverfish.step",
+          "hurt": "mob.armadillo.hurt_reduced",
+          "death": "mob.silverfish.kill"
+        }
+      },
+      "mazacraft:cephalaspis": {
+        "volume": 0.8,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "hurt": "mob.cod.hurt",
+          "death": "mob.cod.death",
+          "flop": "mob.cod.flop"
+        }
       }
     }
   }
