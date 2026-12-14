@@ -1,0 +1,49 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:lighting_settings": {
+    "description": {
+      "identifier": "mazacraft:prehistoric"
+    },
+    "directional_lights": {
+      "orbital": {
+        "sun": {
+          "illuminance": {
+            "0.0": 60000.0,
+            "0.2": 18000.0,
+            "0.25": 4000.0,
+            "0.32": 200.0,
+            "0.5": 1.0,
+            "0.68": 200.0,
+            "0.75": 4000.0,
+            "0.8": 18000.0,
+            "1.0": 60000.0
+          },
+          "color": {
+            "0.0": "#FFD2A8",
+            "0.2": "#FFB07A",
+            "0.25": "#FF8A58",
+            "0.5": "#FF8A58",
+            "0.75": "#FF8A58",
+            "0.8": "#FFB07A",
+            "1.0": "#FFD2A8"
+          }
+        },
+        "moon": {
+          "illuminance": 0.3,
+          "color": "#C9B8FF"
+        },
+        "orbital_offset_degrees": 12.0
+      }
+    },
+    "ambient": {
+      "color": "#F0B4B0",
+      "illuminance": 0.6
+    },
+    "sky": {
+      "intensity": 0.85
+    },
+    "emissive": {
+      "desaturation": 0.1
+    }
+  }
+}

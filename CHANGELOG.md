@@ -1,5 +1,31 @@
 # Changelog
 
+## V17
+The Prehistoric is now lit like the picture: one long Devonian sunset.
+
+- **Its own sky:** the Prehistoric now has its own biome ("Devonian") all over, instead
+  of borrowing the Overworld ocean's colours:
+  - the sky is pink-mauve overhead;
+  - the haze is a warm peach, so distant hills and Prototaxites fade into a glowing
+    horizon;
+  - the water is a murky green-teal.
+- **Vibrant Visuals** (if you play with it on):
+  - **Sun:** a low, warm sun all day, golden at noon and deep orange as it sets.
+  - **Sky:** a big soft glow round the sun, and peach-orange horizons at dusk and dawn.
+  - **Shadows:** filled with pink light from the hazy sky.
+  - **Mist:** a rose-gold mist lies thickest close to the ground.
+  - **Colour:** a slightly warm colour grade.
+- **Mist:** the drifting ground mist is warmer, catching the sunset light.
+- **Spawning:** with its own biome, the Prehistoric no longer spawns Overworld ocean mobs
+  (zombies, drowned, cod, squid and so on). Only its own Devonian animals live there now.
+- Nothing changes in the Overworld or the other dimensions.
+
+Not yet tested in game:
+- The new biome, client biome and dimension files pass the game's schemas.
+- The haze and glow scripts passed the simulation, and the V16 checks were run again.
+- The Vibrant Visuals light, sky, colour and mist files have no schema to check them
+  against. They follow the game's documentation.
+
 ## V16
 More of the Early Devonian, and the Prehistoric made to look more like the
 picture: tall, smooth Prototaxites spires standing over a thick carpet of green

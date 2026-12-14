@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "mazacraft:devonian"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#C99CB4"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "mazacraft:prehistoric_haze"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#3E7A72",
+        "surface_opacity": 0.75
+      },
+      "minecraft:atmosphere_identifier": {
+        "atmosphere_identifier": "mazacraft:prehistoric"
+      },
+      "minecraft:lighting_identifier": {
+        "lighting_identifier": "mazacraft:prehistoric"
+      },
+      "minecraft:color_grading_identifier": {
+        "color_grading_identifier": "mazacraft:prehistoric"
+      }
+    }
+  }
+}

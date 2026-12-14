@@ -1,5 +1,6 @@
 // Life and air in the Prehistoric dimension:
-//   * a soft mauve haze over the land (a fog, only while you are there);
+//   * a warm sunset haze over the land (a fog, only while you are there; in
+//     Vibrant Visuals also a rose-gold glow lying low on the ground);
 //   * spores drifting on the air, and low mist over the lowlands;
 //   * steam rising off the hot springs;
 //   * the animals of the Early Devonian, kept around each player there (the
@@ -11,6 +12,7 @@ import { PREHISTORIC_ID, getPrehistoric } from "./dimension.js";
 import { BIOMES, SEA_LEVEL, biomeAt, springsIn, terrainY } from "./terrain.js";
 
 const FOG_ID = "mazacraft:prehistoric_haze";
+const GLOW_ID = "mazacraft:prehistoric_glow"; // Vibrant Visuals ground haze (V17)
 const FOG_SLOT = "mazacraft_prehistoric";
 
 // ---------------------------------------------------------------- haze
@@ -24,6 +26,14 @@ function setHaze(player, on) {
     else hazed.delete(player.id);
   } catch (e) {
     // Try again next time.
+    return;
+  }
+  if (!on) return;
+  try {
+    // On top of the haze, under the same name, so one remove clears both.
+    player.runCommand(`fog @s push ${GLOW_ID} ${FOG_SLOT}`);
+  } catch (e) {
+    // Without it, the haze alone.
   }
 }
 

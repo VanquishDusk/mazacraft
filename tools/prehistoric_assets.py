@@ -543,16 +543,129 @@ def psilophyton_top_block():
     return b
 
 
-# ------------------------------------------------------------- fog, fx
+# ------------------------------------------------------------- light (V17)
+# The Prehistoric is lit like the picture: a long Devonian sunset. A low warm
+# sun, a pink-mauve sky glowing peach and orange at the horizon, and a warm
+# haze that softens everything into the distance. The dimension gets its own
+# biome (all of it is the one biome), and the biome's client file picks the
+# sky, fog and water colours, and (in Vibrant Visuals) the light, the sky's
+# scattering and the colour grading.
+BIOME_ID = "mazacraft:devonian"
+LIGHT_ID = "mazacraft:prehistoric"
+SKY = "#C99CB4"          # pink-mauve overhead
+HORIZON = "#E2B2A0"      # peach at the horizon: the fog melts into it
+WATER = "#3E7A72"        # murky green-teal
+
+
+def dimension_def():
+    """The Prehistoric as data, so it can name its biome. The script still
+    registers it too (whichever comes second is quietly refused)."""
+    return {"format_version": "1.26.50", "minecraft:dimension": {
+        "description": {"identifier": "mazacraft:prehistoric"},
+        "components": {
+            "minecraft:generation": {"generator_type": "void"},
+            "minecraft:default_biome": {"biome": BIOME_ID},
+        }}}
+
+
+def biome():
+    # No generation rules: it never turns up in the Overworld. No spawn tags,
+    # so no zombies, drowned or modern fish: only the script's Devonian animals.
+    return {"format_version": "1.26.0", "minecraft:biome": {
+        "description": {"identifier": BIOME_ID},
+        "components": {
+            "minecraft:climate": {"temperature": 0.9, "downfall": 0.3, "snow_accumulation": [0.0, 0.0]},
+            "minecraft:tags": {"tags": ["mazacraft_devonian"]},
+        }}}
+
+
+def client_biome():
+    return {"format_version": "1.21.70", "minecraft:client_biome": {
+        "description": {"identifier": BIOME_ID},
+        "components": {
+            "minecraft:sky_color": {"sky_color": SKY},
+            "minecraft:fog_appearance": {"fog_identifier": "mazacraft:prehistoric_haze"},
+            "minecraft:water_appearance": {"surface_color": WATER, "surface_opacity": 0.75},
+            "minecraft:atmosphere_identifier": {"atmosphere_identifier": LIGHT_ID},
+            "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
+            "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
+        }}}
+
+
+# Times of day run 0..1 from noon: 0.25 sunset, 0.5 midnight, 0.75 sunrise.
+def atmosphere():
+    return {"format_version": "1.21.40", "minecraft:atmosphere_settings": {
+        "description": {"identifier": LIGHT_ID},
+        "horizon_blend_stops": {"min": 0.2, "start": 0.55, "mie_start": 0.15, "max": 1.0},
+        "rayleigh_strength": 1.3,
+        "sun_mie_strength": 2.2,       # a big soft glow round the sun
+        "moon_mie_strength": 0.4,
+        "sun_glare_shape": 0.55,
+        "sky_zenith_color": {"0.0": [178, 140, 176], "0.2": [150, 108, 156], "0.25": [112, 76, 128],
+                             "0.3": [46, 30, 66], "0.5": [12, 8, 24], "0.7": [46, 30, 66],
+                             "0.75": [112, 76, 128], "0.8": [150, 108, 156], "1.0": [178, 140, 176]},
+        "sky_horizon_color": {"0.0": [236, 184, 160], "0.2": [244, 162, 120], "0.25": [240, 128, 92],
+                              "0.3": [96, 52, 64], "0.5": [22, 14, 30], "0.7": [96, 52, 64],
+                              "0.75": [240, 128, 92], "0.8": [244, 162, 120], "1.0": [236, 184, 160]},
+    }}
+
+
+def lighting():
+    return {"format_version": "1.26.0", "minecraft:lighting_settings": {
+        "description": {"identifier": LIGHT_ID},
+        "directional_lights": {"orbital": {
+            # A warm, low-feeling sun all day long, golden at noon and deep
+            # orange as it sets; a lilac moon.
+            "sun": {"illuminance": {"0.0": 60000.0, "0.2": 18000.0, "0.25": 4000.0, "0.32": 200.0, "0.5": 1.0,
+                                    "0.68": 200.0, "0.75": 4000.0, "0.8": 18000.0, "1.0": 60000.0},
+                    "color": {"0.0": "#FFD2A8", "0.2": "#FFB07A", "0.25": "#FF8A58", "0.5": "#FF8A58",
+                              "0.75": "#FF8A58", "0.8": "#FFB07A", "1.0": "#FFD2A8"}},
+            "moon": {"illuminance": 0.3, "color": "#C9B8FF"},
+            "orbital_offset_degrees": 12.0,
+        }},
+        # Pink light from the hazy sky fills the shadows.
+        "ambient": {"color": "#F0B4B0", "illuminance": 0.6},
+        "sky": {"intensity": 0.85},
+        "emissive": {"desaturation": 0.1},
+    }}
+
+
+def color_grading():
+    return {"format_version": "1.21.90", "minecraft:color_grading_settings": {
+        "description": {"identifier": LIGHT_ID},
+        "color_grading": {
+            "midtones": {"contrast": [1.04, 1.04, 1.04], "gain": [1.0, 1.0, 1.0], "gamma": [2.2, 2.2, 2.2],
+                         "offset": [0.0, 0.0, 0.0], "saturation": [1.08, 1.06, 1.04]},
+            "temperature": {"enabled": True, "temperature": 5200, "type": "color_temperature"},
+        }}}
+
+
 def fog():
     return {
         "format_version": "1.16.100",
         "minecraft:fog_settings": {
             "description": {"identifier": "mazacraft:prehistoric_haze"},
             "distance": {
-                "air": {"fog_start": 0.12, "fog_end": 0.85, "fog_color": "#BFA6B0", "render_distance_type": "render"},
-                "weather": {"fog_start": 0.05, "fog_end": 0.6, "fog_color": "#A99AA2", "render_distance_type": "render"},
-                "water": {"fog_start": 0, "fog_end": 30, "fog_color": "#4F5E3C", "render_distance_type": "fixed"},
+                # Warm sunset haze: hills fade into the peach horizon.
+                "air": {"fog_start": 0.08, "fog_end": 0.8, "fog_color": HORIZON, "render_distance_type": "render"},
+                "weather": {"fog_start": 0.04, "fog_end": 0.55, "fog_color": "#B59AA0", "render_distance_type": "render"},
+                "water": {"fog_start": 0, "fog_end": 30, "fog_color": "#3E6650", "render_distance_type": "fixed"},
+            },
+        },
+    }
+
+
+def glow_fog():
+    """Vibrant Visuals only: a sunlit haze that lies thickest on the ground,
+    scattering a little more red than blue, so low light turns it rose-gold.
+    A separate fog, pushed over the haze, so nothing else rests on it."""
+    return {
+        "format_version": "1.21.90",
+        "minecraft:fog_settings": {
+            "description": {"identifier": "mazacraft:prehistoric_glow"},
+            "volumetric": {
+                "density": {"air": {"max_density": 0.08, "max_density_height": 63, "zero_density_height": 80}},
+                "media_coefficients": {"air": {"scattering": [0.05, 0.038, 0.034], "absorption": [0.0, 0.004, 0.008]}},
             },
         },
     }
@@ -606,8 +719,8 @@ def mist():
                     "uv": {"texture_height": 12, "uv": [0, "math.floor(variable.particle_random_3 * 12)"],
                            "uv_size": [1, 1]}},
                 "minecraft:particle_appearance_tinting": {"color": [
-                    0.93, 0.88, 0.9,
-                    "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.32"]},
+                    0.98, 0.86, 0.82,
+                    "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.34"]},
                 "minecraft:particle_appearance_lighting": {},
             },
         },
@@ -730,6 +843,13 @@ def write_all(BP, RP, png):
     dump(RP, "blocks.json", blocks)
 
     dump(RP, "fogs/prehistoric_haze.json", fog())
+    dump(RP, "fogs/prehistoric_glow.json", glow_fog())
+    dump(BP, "dimensions/prehistoric.json", dimension_def())
+    dump(BP, "biomes/devonian.biome.json", biome())
+    dump(RP, "biomes/devonian.client_biome.json", client_biome())
+    dump(RP, "atmospherics/prehistoric.json", atmosphere())
+    dump(RP, "lighting/prehistoric.json", lighting())
+    dump(RP, "color_grading/prehistoric.json", color_grading())
     dump(RP, "particles/spore_drift.json", spores())
     dump(RP, "particles/spring_steam.json", steam())
     dump(RP, "particles/ground_mist.json", mist())

@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V16** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V17** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V16.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V17.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -128,6 +128,9 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
       and bites hard.
   - **Phacops** (V16): a trilobite on the sea floor. It rolls up into a ball when a
     hunter comes near or you swim up to it. You can scoop it up in a water bucket.
+  - **Sunset light** (V17): the Prehistoric has its own biome with a pink-mauve sky, a warm
+    peach haze and murky green water. In Vibrant Visuals it also gets a low golden sun,
+    a glowing horizon, a rose-gold mist close to the ground and a warm colour grade.
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
@@ -179,7 +182,9 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   textures, animations, particles, spawn rules) and their buckets
 - `tools/prehistoric_assets.py` – the Prehistoric's blocks (Prototaxites and its trunk,
   tip and side pieces, the early plants, the Fossil Portal), their textures and models,
-  the haze fog and its particles (spores, steam, ground mist)
+  the haze fog and its particles (spores, steam, ground mist), and its light: the
+  Devonian biome, the dimension file, and the Vibrant Visuals light, sky and colour
+  settings
 - `tools/devonian_assets.py` – the Devonian animals: Pneumodesmus, Cephalaspis,
   Trigonotarbid, Jaekelopterus and Phacops (models, textures, animations, the musk
   particle) and the Cephalaspis and Phacops buckets
