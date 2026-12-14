@@ -1,5 +1,10 @@
 # Changelog
 
+## V23
+- **Prehistoric music:** your track now plays quietly in the Prehistoric, in place of
+  the vanilla music, with a short pause (15–45 seconds) between plays. It follows the
+  game's Music volume slider, and has a short fade in and out.
+
 ## V22
 - **Prehistoric sky, darker and moodier:**
   - The sky is now a dusky plum-grey, and the horizon a misty lavender-grey haze.

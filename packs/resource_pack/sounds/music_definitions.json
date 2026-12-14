@@ -1,0 +1,7 @@
+{
+  "mazacraft_prehistoric": {
+    "event_name": "music.mazacraft.prehistoric",
+    "min_delay": 15,
+    "max_delay": 45
+  }
+}

@@ -653,7 +653,25 @@ def client_biome():
             "minecraft:atmosphere_identifier": {"atmosphere_identifier": LIGHT_ID},
             "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
             "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
+            # V23: its own quiet music in place of the vanilla tracks.
+            "minecraft:biome_music": {"music_definition": MUSIC_ID, "volume_multiplier": 0.6},
         }}}
+
+
+# Music (V23): one track, played quietly on the game's music volume, with a
+# short gap between plays.
+MUSIC_ID = "mazacraft_prehistoric"
+MUSIC_EVENT = "music.mazacraft.prehistoric"
+
+
+def music_definitions():
+    return {MUSIC_ID: {"event_name": MUSIC_EVENT, "min_delay": 15, "max_delay": 45}}
+
+
+def sound_definitions():
+    return {"format_version": "1.20.20", "sound_definitions": {
+        MUSIC_EVENT: {"category": "music", "sounds": [
+            {"name": "sounds/music/mazacraft/prehistoric", "stream": True, "volume": 0.35}]}}}
 
 
 # Times of day run 0..1 from noon: 0.25 sunset, 0.5 midnight, 0.75 sunrise.
@@ -1054,6 +1072,8 @@ def write_all(BP, RP, png):
     dump(BP, "dimensions/prehistoric.json", dimension_def())
     dump(BP, "biomes/devonian.biome.json", biome())
     dump(RP, "biomes/devonian.client_biome.json", client_biome())
+    dump(RP, "sounds/music_definitions.json", music_definitions())
+    dump(RP, "sounds/sound_definitions.json", sound_definitions())
     dump(RP, "atmospherics/prehistoric.json", atmosphere())
     dump(RP, "lighting/prehistoric.json", lighting())
     dump(RP, "color_grading/prehistoric.json", color_grading())

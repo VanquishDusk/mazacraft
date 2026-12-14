@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "music.mazacraft.prehistoric": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/music/mazacraft/prehistoric",
+          "stream": true,
+          "volume": 0.35
+        }
+      ]
+    }
+  }
+}

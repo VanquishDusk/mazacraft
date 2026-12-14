@@ -29,6 +29,10 @@
       },
       "minecraft:color_grading_identifier": {
         "color_grading_identifier": "mazacraft:prehistoric"
+      },
+      "minecraft:biome_music": {
+        "music_definition": "mazacraft_prehistoric",
+        "volume_multiplier": 0.6
       }
     }
   }
