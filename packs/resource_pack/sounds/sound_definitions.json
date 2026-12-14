@@ -1,16 +1,14 @@
 {
   "format_version": "1.20.20",
   "sound_definitions": {
-    "ambient.mazacraft.prehistoric.loop": {
+    "ambient.mazacraft.prehistoric.drone": {
       "category": "ambient",
       "sounds": [
         {
-          "name": "sounds/ambient/nether/soulsand_valley/ambience",
+          "name": "sounds/ambient/mazacraft/prehistoric_drone",
           "is3D": false,
           "stream": true,
-          "allow_concurrent_streaming": false,
-          "volume": 2.2,
-          "pitch": 0.8
+          "volume": 1.0
         }
       ]
     },
@@ -18,31 +16,52 @@
       "category": "ambient",
       "sounds": [
         {
+          "name": "sounds/ambient/nether/soulsand_valley/mood1",
+          "is3D": false,
+          "volume": 0.8,
+          "pitch": 0.75,
+          "weight": 1
+        },
+        {
+          "name": "sounds/ambient/nether/soulsand_valley/mood2",
+          "is3D": false,
+          "volume": 0.8,
+          "pitch": 0.75,
+          "weight": 1
+        },
+        {
+          "name": "sounds/ambient/nether/soulsand_valley/mood3",
+          "is3D": false,
+          "volume": 0.8,
+          "pitch": 0.75,
+          "weight": 1
+        },
+        {
+          "name": "sounds/ambient/nether/soulsand_valley/mood4",
+          "is3D": false,
+          "volume": 0.8,
+          "pitch": 0.75,
+          "weight": 1
+        },
+        {
           "name": "sounds/ambient/nether/warped_forest/mood1",
           "is3D": false,
-          "volume": 0.7,
-          "pitch": 0.75,
+          "volume": 0.8,
+          "pitch": 0.7,
           "weight": 1
         },
         {
           "name": "sounds/ambient/nether/warped_forest/mood2",
           "is3D": false,
-          "volume": 0.7,
-          "pitch": 0.75,
+          "volume": 0.8,
+          "pitch": 0.7,
           "weight": 1
         },
         {
           "name": "sounds/ambient/nether/warped_forest/mood3",
           "is3D": false,
-          "volume": 0.7,
-          "pitch": 0.75,
-          "weight": 1
-        },
-        {
-          "name": "sounds/ambient/nether/warped_forest/mood4",
-          "is3D": false,
-          "volume": 0.7,
-          "pitch": 0.75,
+          "volume": 0.8,
+          "pitch": 0.7,
           "weight": 1
         }
       ]
@@ -53,142 +72,163 @@
         {
           "name": "sounds/cave/cave1",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave2",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave3",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave4",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave5",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave6",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave7",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave8",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave9",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave10",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave11",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave12",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
           "name": "sounds/cave/cave13",
           "is3D": false,
-          "volume": 0.25,
+          "volume": 0.45,
           "pitch": 0.6,
-          "weight": 3
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/sand1",
+          "name": "sounds/cave/cave14",
           "is3D": false,
-          "volume": 0.2,
-          "pitch": 0.7,
-          "weight": 6
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/sand2",
+          "name": "sounds/cave/cave15",
           "is3D": false,
-          "volume": 0.2,
-          "pitch": 0.7,
-          "weight": 6
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/whisper1",
+          "name": "sounds/cave/cave16",
           "is3D": false,
-          "volume": 0.35,
-          "pitch": 0.65,
-          "weight": 2
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/whisper2",
+          "name": "sounds/cave/cave17",
           "is3D": false,
-          "volume": 0.35,
-          "pitch": 0.65,
-          "weight": 2
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/whisper3",
+          "name": "sounds/cave/cave18",
           "is3D": false,
-          "volume": 0.35,
-          "pitch": 0.65,
-          "weight": 2
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/whisper4",
+          "name": "sounds/cave/cave19",
           "is3D": false,
-          "volume": 0.35,
-          "pitch": 0.65,
-          "weight": 2
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         },
         {
-          "name": "sounds/ambient/nether/soulsand_valley/whisper5",
+          "name": "sounds/cave/cave20",
           "is3D": false,
-          "volume": 0.35,
-          "pitch": 0.65,
-          "weight": 2
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
+        },
+        {
+          "name": "sounds/cave/cave21",
+          "is3D": false,
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
+        },
+        {
+          "name": "sounds/cave/cave22",
+          "is3D": false,
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
+        },
+        {
+          "name": "sounds/cave/cave23",
+          "is3D": false,
+          "volume": 0.45,
+          "pitch": 0.6,
+          "weight": 1
         }
       ]
     }

@@ -1,5 +1,17 @@
 # Changelog
 
+## V27
+- **Fossil Portal:** 10 seconds after you arrive in the Prehistoric, the whole portal is
+  destroyed, bone frame and all. You have to build a new frame and light it to get home.
+- **Prehistoric ambience, fixed:** you couldn't hear it before. Now a script plays it to
+  each player while they're there:
+  - a new eerie drone made for the mod: whistling wind over low, slowly beating tones,
+    pitched so phone and tablet speakers can play it;
+  - deep tones now and then;
+  - far-off cave groans.
+
+  It all stops when you leave. It's on the Ambient/Environment volume slider.
+
 ## V26
 - **Prototaxites wood:**
   - **Planks:** 1 Prototaxites gives 4 planks. The textures are vanilla's oak textures,

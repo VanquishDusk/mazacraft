@@ -378,8 +378,8 @@ async function travel(player, portalBlock) {
   if (destDim.id === PREHISTORIC_ID) system.runTimeout(() => shatter(destDim, base, kind), SHATTER_AFTER);
 }
 
-// V26: 10 seconds after you arrive in the Prehistoric, the portal you came
-// through shatters. The bone frame is left standing: light it again to go home.
+// V26/V27: 10 seconds after you arrive in the Prehistoric, the portal you came
+// through shatters, frame and all: you have to build a new one to go home.
 const SHATTER_AFTER = 200;
 
 function shatter(dim, base, kind) {
@@ -398,6 +398,30 @@ function shatter(dim, base, kind) {
     }
   }
   if (!broken.length) return;
+  // The frame round it, in the portal's own plane (corners too).
+  let axis = "x";
+  try {
+    axis = dim.getBlock(broken[0])?.permutation.getState(AXIS_STATE) ?? "x";
+  } catch (e) {
+    // Assume x.
+  }
+  const frame = new Map();
+  for (const p of broken) {
+    for (let da = -1; da <= 1; da++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const f = along(axis, p, da, dy);
+        if (typeAt(dim, f) === kind.frame) frame.set(`${f.x},${f.y},${f.z}`, f);
+      }
+    }
+  }
+  for (const f of frame.values()) {
+    try {
+      dim.setBlockType(f, "minecraft:air");
+      dim.spawnParticle("minecraft:basic_smoke_particle", { x: f.x + 0.5, y: f.y + 0.5, z: f.z + 0.5 });
+    } catch (e) {
+      // Unloaded.
+    }
+  }
   for (const p of broken) {
     try {
       dim.setBlockType(p, "minecraft:air");
@@ -411,6 +435,7 @@ function shatter(dim, base, kind) {
   try {
     dim.playSound("random.glass", at, { volume: 1.2, pitch: 0.6 });
     dim.playSound("respawn_anchor.deplete", at, { volume: 0.8, pitch: 0.7 });
+    dim.playSound("dig.stone", at, { volume: 1.0, pitch: 0.6 });
   } catch (e) {
     // No sound.
   }

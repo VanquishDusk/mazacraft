@@ -655,17 +655,18 @@ def client_biome():
             "minecraft:atmosphere_identifier": {"atmosphere_identifier": LIGHT_ID},
             "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
             "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
-            # V25: no music (an empty definition), only the eerie ambience.
+            # No music (an empty definition); the eerie ambience is played by script.
             "minecraft:biome_music": {"music_definition": ""},
-            "minecraft:ambient_sounds": {"loop": LOOP, "mood": MOOD,
-                                         "addition": {"asset": ADDITION, "chance": 0.008}},
+
         }}}
 
 
-# Ambience (V25): no music, just an eerie hush. Vanilla's sound files,
-# slowed and lowered: a low wind droning on, deep tones now and then, and
-# rare far-off groans and hisses.
-LOOP = "ambient.mazacraft.prehistoric.loop"
+# Ambience (V27): no music, just an eerie hush, played to each player there
+# by script (life/ambience.js), so it doesn't hang on the biome: a drone of
+# our own (whistling wind over low, slowly beating tones, made with ffmpeg,
+# in the range phone speakers can play), deep tones now and then, and rare
+# far-off cave groans.
+DRONE = "ambient.mazacraft.prehistoric.drone"
 MOOD = "ambient.mazacraft.prehistoric.mood"
 ADDITION = "ambient.mazacraft.prehistoric.additions"
 
@@ -674,15 +675,13 @@ def sound_definitions():
     nether = "sounds/ambient/nether/"
     flat = lambda name, vol, pitch, weight=1: {"name": name, "is3D": False, "volume": vol, "pitch": pitch, "weight": weight}
     return {"format_version": "1.20.20", "sound_definitions": {
-        LOOP: {"category": "ambient", "sounds": [
-            {"name": nether + "soulsand_valley/ambience", "is3D": False, "stream": True,
-             "allow_concurrent_streaming": False, "volume": 2.2, "pitch": 0.8}]},
+        DRONE: {"category": "ambient", "sounds": [
+            {"name": "sounds/ambient/mazacraft/prehistoric_drone", "is3D": False, "stream": True, "volume": 1.0}]},
         MOOD: {"category": "ambient", "sounds": [
-            flat(nether + f"warped_forest/mood{i}", 0.7, 0.75) for i in range(1, 5)]},
+            *[flat(nether + f"soulsand_valley/mood{i}", 0.8, 0.75) for i in range(1, 5)],
+            *[flat(nether + f"warped_forest/mood{i}", 0.8, 0.7) for i in range(1, 4)]]},
         ADDITION: {"category": "ambient", "sounds": [
-            *[flat(f"sounds/cave/cave{i}", 0.25, 0.6, 3) for i in range(1, 14)],
-            *[flat(nether + f"soulsand_valley/sand{i}", 0.2, 0.7, 6) for i in (1, 2)],
-            *[flat(nether + f"soulsand_valley/whisper{i}", 0.35, 0.65, 2) for i in range(1, 6)]]},
+            flat(f"sounds/cave/cave{i}", 0.45, 0.6) for i in range(1, 24)]},
     }}
 
 

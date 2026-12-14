@@ -32,14 +32,6 @@
       },
       "minecraft:biome_music": {
         "music_definition": ""
-      },
-      "minecraft:ambient_sounds": {
-        "loop": "ambient.mazacraft.prehistoric.loop",
-        "mood": "ambient.mazacraft.prehistoric.mood",
-        "addition": {
-          "asset": "ambient.mazacraft.prehistoric.additions",
-          "chance": 0.008
-        }
       }
     }
   }
