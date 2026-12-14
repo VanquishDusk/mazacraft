@@ -1,5 +1,14 @@
 # Changelog
 
+## V21
+- **Devonian plants:** new, shaded textures. Stems are darker at the foot and lighter
+  at the tips, and thicker low down with a shadow side. Spore cases are rounded, with a
+  lit top and a dark underside. The club-moss leaves curl up and out, and Psilophyton
+  has little spines.
+- **No more flicker:** the plants use their own crossed-plane model, one face per
+  plane. Before, they used the vanilla cross, whose front and back faces sat on the
+  same plane and z-fought.
+
 ## V20
 - **Prototaxites:** the wide feet at the base of the big trunks are now round. Before,
   they were a plus shape with notched corners, and slices of the cut-trunk rings

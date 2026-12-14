@@ -8,7 +8,7 @@
       }
     },
     "components": {
-      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:geometry": "geometry.mazacraft.plant",
       "minecraft:material_instances": {
         "*": {
           "texture": "mazacraft_asteroxylon",

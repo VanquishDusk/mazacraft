@@ -104,26 +104,63 @@ def _line(px, x0, y0, x1, y1, col):
             px[y][x] = col + (255,)
 
 
+# V21: the plants are shaded like vanilla foliage: stems darker at the foot
+# and lighter at the tips, two pixels thick low down with a shadow side, and
+# spore cases rounded with a lit top and a dark underside.
+def _put(px, x, y, col, over=True):
+    if 0 <= x < 16 and 0 <= y < 16 and (over or px[y][x][3] == 0):
+        px[y][x] = tuple(col[:3]) + (255,)
+
+
+def _tone(col, y):
+    """A colour darker near the ground and lighter up top."""
+    return mix(shade(col, 0.72), shade(col, 1.14), (15 - y) / 15)
+
+
+def _stem(px, x0, y0, x1, y1, col, thick=-1):
+    """A stem from (x0, y0) up to (x1, y1); below row `thick` it is two pixels
+    wide, the right one in shadow."""
+    steps = max(abs(x1 - x0), abs(y1 - y0), 1)
+    for i in range(steps + 1):
+        x = round(x0 + (x1 - x0) * i / steps)
+        y = round(y0 + (y1 - y0) * i / steps)
+        c = _tone(col, y)
+        _put(px, x, y, c)
+        if y > thick >= 0:
+            _put(px, x + 1, y, shade(c, 0.74), over=False)
+
+
+def _pod(px, x, y, w, h, col):
+    """A rounded spore case, top-left corner (x, y): lit on top, dark below."""
+    for dy in range(h):
+        for dx in range(w):
+            if w > 2 and h > 2 and dx in (0, w - 1) and dy in (0, h - 1):
+                continue      # round off the corners of bigger pods
+            k = 1.0
+            if dy == 0:
+                k = 1.22 if dx < w - 1 or w == 1 else 1.08
+            elif dy == h - 1:
+                k = 0.7
+            elif dx == w - 1:
+                k = 0.86
+            _put(px, x + dx, y + dy, shade(col, k))
+
+
 def cooksonia():
     """Little leafless stems that fork in two, each branch tipped with a
     round orange-brown spore case: the ground cover of the first land."""
     px = blank()
     rng = random.Random(11)
-    for base_x, h in ((3, 9), (7, 12), (11, 10), (13, 7), (5, 6)):
+    for base_x, h in ((2, 7), (5, 11), (8, 13), (11, 9), (13, 6)):
         top = 15 - h
         fork = top + 3
         lean = rng.choice((-1, 0, 1))
-        stem = STEM if rng.random() < 0.6 else STEM_PALE
-        _line(px, base_x, 15, base_x + lean, fork, stem)
+        col = STEM if rng.random() < 0.6 else STEM_PALE
+        _stem(px, base_x, 15, base_x + lean, fork, col, thick=12)
         for d in (-1, 1):
             tx = base_x + lean + d * 2
-            _line(px, base_x + lean, fork, tx, top + 1, stem)
-            if 0 <= tx < 16:
-                px[top][tx] = SPORANGIUM + (255,)
-                if 0 <= tx + d < 16:
-                    px[top][tx + d] = SPORANGIUM_DARK + (255,)
-                if top - 1 >= 0:
-                    px[top - 1][tx] = shade(SPORANGIUM, 1.12) + (255,)
+            _stem(px, base_x + lean, fork, tx, top + 2, col)
+            _pod(px, tx - (1 if d < 0 else 0), top, 2, 2, SPORANGIUM)
     return px
 
 
@@ -133,53 +170,44 @@ def rhynia():
     px = blank()
     rng = random.Random(17)
 
-    def branch(x, y, length, angle, depth):
+    def branch(x, y, length, angle, depth, col):
         x1 = x + math.sin(angle) * length
         y1 = y - math.cos(angle) * length
-        col = STEM if depth % 2 == 0 else STEM_PALE
-        _line(px, round(x), round(y), round(x1), round(y1), col)
+        _stem(px, round(x), round(y), round(x1), round(y1), col, thick=11 if depth == 2 else -1)
         if depth == 0 or y1 < 2:
-            if rng.random() < 0.55:
-                tx, ty = round(x1), round(y1)
-                for dy in (0, -1):
-                    if 0 <= ty + dy < 16 and 0 <= tx < 16:
-                        px[ty + dy][tx] = (SPORANGIUM_DARK if dy == 0 else (90, 70, 40)) + (255,)
+            if rng.random() < 0.6:
+                _pod(px, round(x1), round(y1) - 2, 1, 3, SPORANGIUM_DARK)
             return
         spread = 0.35 + 0.15 * rng.random()
-        branch(x1, y1, length * 0.75, angle - spread, depth - 1)
-        branch(x1, y1, length * 0.75, angle + spread, depth - 1)
+        branch(x1, y1, length * 0.75, angle - spread, depth - 1, col)
+        branch(x1, y1, length * 0.75, angle + spread, depth - 1, col)
 
-    for bx in (4, 9, 12):
-        branch(bx, 15, 5 + rng.random() * 1.5, (rng.random() - 0.5) * 0.3, 2)
+    for i, bx in enumerate((3, 8, 12)):
+        branch(bx, 15, 5 + rng.random() * 1.5, (rng.random() - 0.5) * 0.3, 2, STEM if i % 2 else STEM_PALE)
     return px
 
 
 def asteroxylon():
-    """A club-moss: upright stems clothed all over in tiny leaves, the tips
-    still curled."""
+    """A club-moss: upright stems clothed all over in tiny upturned leaves,
+    the tips still curled."""
     px = blank()
     rng = random.Random(23)
     leaf = (58, 104, 44)
-    leaf_light = (92, 140, 58)
-    for bx, h in ((4, 14), (8, 15), (12, 12)):
+    for bx, h in ((3, 13), (8, 15), (12, 11)):
         lean = rng.choice((-1, 1)) * 0.12
         for i in range(h):
             y = 15 - i
             x = round(bx + lean * i)
-            if not 0 <= x < 16:
-                continue
-            px[y][x] = STEM_DARK + (255,)
+            _put(px, x, y, _tone(STEM_DARK, y))
             for d in (-1, 1):
-                if rng.random() < 0.8 and 0 <= x + d < 16:
-                    px[y][x + d] = (leaf if rng.random() < 0.6 else leaf_light) + (255,)
-                if i > 3 and rng.random() < 0.25 and 0 <= x + 2 * d < 16:
-                    px[y - 1 if y > 0 else y][x + 2 * d] = leaf + (255,)
-        # curled tip
-        tx = round(bx + lean * h)
-        ty = 15 - h
+                if rng.random() < 0.85:
+                    c = _tone(leaf, y)
+                    _put(px, x + d, y, shade(c, 1.15 if d < 0 else 0.85), over=False)
+                    if i > 2 and rng.random() < 0.45:   # leaf tip curving up and out
+                        _put(px, x + 2 * d, y - 1, shade(c, 1.3 if d < 0 else 1.0), over=False)
+        tx, ty = round(bx + lean * h), 15 - h
         for dx, dy in ((0, 0), (1, 0), (1, 1)):
-            if 0 <= tx + dx < 16 and 0 <= ty + dy < 16:
-                px[ty + dy][tx + dx] = leaf_light + (255,)
+            _put(px, tx + dx, ty + dy, (128, 172, 78))
     return px
 
 
@@ -189,17 +217,20 @@ PSILO_STEMS = (2, 6, 10, 13)  # where the stems cross from the lower block into 
 
 
 def psilophyton():
-    """The lower half of a Psilophyton: tall bare stems, a few side branches."""
+    """The lower half of a Psilophyton: tall bare stems dotted with little
+    spines, a few side branches."""
     px = blank()
     rng = random.Random(31)
     for i, x in enumerate(PSILO_STEMS):
         base = x + rng.choice((-1, 0, 1))
         col = STEM if i % 2 == 0 else STEM_PALE
-        _line(px, base, 15, x, 0, col)
+        _stem(px, base, 15, x, 0, col, thick=8)
+        for y in range(2, 14, 3):
+            _put(px, x - 1 + 2 * ((y + i) % 2), y + rng.randrange(2), shade(_tone(col, y), 0.8), over=False)
         if rng.random() < 0.7:
             y = 4 + rng.randrange(6)
             d = rng.choice((-1, 1))
-            _line(px, x, y, x + 2 * d, y - 3, STEM_DARK)
+            _stem(px, x, y, x + 2 * d, y - 3, STEM_DARK)
     return px
 
 
@@ -212,12 +243,9 @@ def psilophyton_top():
     def branch(x, y, length, angle, depth):
         x1 = x + math.sin(angle) * length
         y1 = y - math.cos(angle) * length
-        _line(px, round(x), round(y), round(x1), round(y1), STEM if depth % 2 else STEM_PALE)
+        _stem(px, round(x), round(y), round(x1), round(y1), STEM if depth % 2 else STEM_PALE)
         if depth == 0 or y1 < 3:
-            tx, ty = round(x1), round(y1)
-            for dx, dy, c in ((0, 0, RED_TIP), (0, 1, RED_TIP_DARK)):
-                if 0 <= tx + dx < 16 and 0 <= ty + dy < 16:
-                    px[ty + dy][tx + dx] = c + (255,)
+            _pod(px, round(x1), round(y1), 1, 3, RED_TIP)
             return
         spread = 0.32 + 0.2 * rng.random()
         branch(x1, y1, length * 0.7, angle - spread, depth - 1)
@@ -230,20 +258,18 @@ def psilophyton_top():
 
 def zosterophyllum():
     """A dense tuft of upright leafless stems, the upper part of each lined
-    with little round yellow-orange spore cases on short stalks."""
+    with little kidney-shaped yellow-orange spore cases on short stalks."""
     px = blank()
     rng = random.Random(41)
-    for bx in (2, 4, 6, 8, 9, 11, 13):
+    for bx in (1, 3, 5, 7, 9, 11, 13):
         h = 9 + rng.randrange(6)
         lean = rng.choice((-1, 0, 0, 1))
-        top_x = bx + lean
-        _line(px, bx, 15, top_x, 15 - h, STEM if rng.random() < 0.6 else STEM_DARK)
+        _stem(px, bx, 15, bx + lean, 15 - h, STEM if rng.random() < 0.6 else STEM_DARK, thick=12)
         for k in range(3):
-            y = 15 - h + 1 + 2 * k
-            side = 1 if (k + bx) % 2 else -1
+            y = 15 - h + 1 + 3 * k
+            side = 1 if (k + bx) % 2 else -2
             x = round(bx + lean * (15 - y) / h) + side
-            if 0 <= x < 16 and 0 <= y < 16:
-                px[y][x] = ((214, 150, 52) if k else (196, 120, 40)) + (255,)
+            _pod(px, x, y, 2, 1, (214, 150, 52) if k else (196, 120, 40))
     return px
 
 
@@ -532,7 +558,7 @@ PLANT_FLOORS = [
 
 def plant_block(name, color):
     return _block(f"mazacraft:{name}", {
-        "minecraft:geometry": "minecraft:geometry.cross",
+        "minecraft:geometry": "geometry.mazacraft.plant",
         "minecraft:material_instances": {"*": {"texture": f"mazacraft_{name}", "render_method": "alpha_test",
                                                "ambient_occlusion": False, "face_dimming": False}},
         "minecraft:collision_box": False,
@@ -544,6 +570,19 @@ def plant_block(name, color):
         "minecraft:placement_filter": {"conditions": [{"allowed_faces": ["up"], "block_filter": PLANT_FLOORS}]},
         "minecraft:map_color": color,
     }, category="nature")
+
+
+def plant_geometry():
+    """Two crossed planes, corner to corner like vanilla's cross, but each a
+    single face: vanilla's cross draws a front and a back face on the same
+    plane, and with alpha_test (which shows both sides) they z-fight."""
+    half = 8 * math.sqrt(2)
+    plane = {"origin": [-half, 0, 0], "size": [2 * half, 16, 0],
+             "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16]}}}
+    return {"format_version": "1.21.0", "minecraft:geometry": [{
+        "description": {"identifier": "geometry.mazacraft.plant", "texture_width": 16, "texture_height": 16},
+        "bones": [{"name": "a" if a > 0 else "b", "pivot": [0, 0, 0], "rotation": [0, a, 0], "cubes": [plane]}
+                  for a in (45, -45)]}]}
 
 
 PLANTS = {"cooksonia": "#6E8E3A", "rhynia": "#7C9C46", "asteroxylon": "#3E6A2C", "zosterophyllum": "#7A8C3A",
@@ -850,6 +889,7 @@ def write_all(BP, RP, png):
     dump(RP, "models/blocks/prototaxites_trunk.geo.json", trunk_geometry())
     dump(RP, "models/blocks/prototaxites_tip.geo.json", tip_geometry())
     dump(RP, "models/blocks/prototaxites_side.geo.json", side_geometry())
+    dump(RP, "models/blocks/plant.geo.json", plant_geometry())
     dump(BP, "loot_tables/blocks/mazacraft/prototaxites.json", {"pools": [{"rolls": 1, "entries": [
         {"type": "item", "name": "mazacraft:prototaxites", "weight": 1}]}]})
 
