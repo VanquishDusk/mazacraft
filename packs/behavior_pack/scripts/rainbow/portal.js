@@ -39,7 +39,7 @@ const KINDS = [
     portal: "mazacraft:fossil_portal",
     dim: PREHISTORIC_ID,
     platform: "minecraft:packed_mud",
-    fade: { red: 0.72, green: 0.58, blue: 0.4 },
+    fade: { red: 0.06, green: 0.16, blue: 0.08 },
     landY: prehistoricLandY,
     landing: prehistoricLanding,
     generateAround: generatePrehistoric,

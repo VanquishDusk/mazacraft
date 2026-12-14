@@ -249,8 +249,8 @@ def zosterophyllum():
 
 # --------------------------------------------------------- Fossil Portal
 def fossil_portal_png(png, size=16, frames=32):
-    """A swirl of amber, moss green and misty violet, like looking down a
-    well of deep time, with pale flecks drifting through it."""
+    """A slow swirl of near-black and deep moss green, like looking down a
+    well of deep time, with faint pale-green flecks drifting through it."""
     rows = []
     for f in range(frames):
         t = f / frames
@@ -262,16 +262,15 @@ def fossil_portal_png(png, size=16, frames=32):
                 ang = math.atan2(cy, cx) / (2 * math.pi)
                 swirl = (ang + r * 0.06 - t) % 1.0
                 band = 0.5 + 0.5 * math.sin(2 * math.pi * swirl * 2)
-                hue = 0.06 + 0.09 * band + 0.12 * max(0.0, math.sin(2 * math.pi * (swirl * 3 + r / 7))) ** 4
-                sat = 0.55 + 0.2 * math.sin(2 * math.pi * (swirl + t))
-                val = 0.55 + 0.3 * band
+                glow = max(0.0, math.sin(2 * math.pi * (swirl * 3 + r / 7))) ** 4
+                hue = 0.3 + 0.04 * band - 0.05 * glow       # moss green, a touch olive in the streaks
+                sat = 0.6 + 0.15 * math.sin(2 * math.pi * (swirl + t))
+                val = 0.05 + 0.3 * band ** 1.6 + 0.12 * glow  # mostly black, green bands
                 fleck = random.Random(x * 131 + y * 7 + f // 4).random()
                 if fleck > 0.965:
-                    sat, val = 0.15, 1.0
+                    sat, val = 0.35, 0.75
                 rr, gg, bb = colorsys.hsv_to_rgb(hue % 1.0, sat, val)
-                if band < 0.2:
-                    rr, gg, bb = 0.62 * rr + 0.38 * 0.72, 0.62 * gg + 0.38 * 0.6, 0.62 * bb + 0.38 * 0.78
-                alpha = int(170 + 50 * band)
+                alpha = int(200 + 40 * band)
                 row.append((clamp(rr * 255), clamp(gg * 255), clamp(bb * 255), alpha))
             rows.append(row)
     return png(size, size * frames, rows)

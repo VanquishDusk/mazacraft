@@ -1,5 +1,10 @@
 # Changelog
 
+## V18
+- **Fossil Portal:** the swirl inside is now black and deep moss green (it was amber,
+  olive and mauve), with faint pale-green flecks drifting through it. Going through, the
+  screen now fades to dark green instead of amber.
+
 ## V17
 The Prehistoric is now lit like the picture: one long Devonian sunset.
 

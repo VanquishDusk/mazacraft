@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V17** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V18** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V17.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V18.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -99,7 +99,7 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   410 million years ago), when the giant fungus **Prototaxites** was the tallest thing
   alive on land.
   - **Fossil Portal:** build a **bone block** frame like a Nether portal (inside from 2x3
-    up to 21x21) and light it with **flint and steel**. You come out on dry land, on the
+    up to 21x21) and light it with **flint and steel**. It fills with a slow black-green swirl. You come out on dry land, on the
     Prototaxites plains if there are any near; the portal is built there for the way back.
   - The land: coastal plains and marshes with braided rivers, lagoons and pools, red
     Old Red Sandstone uplands and bare peaks, and a shallow sea. No trees, grass or
