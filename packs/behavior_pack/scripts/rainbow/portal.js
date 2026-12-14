@@ -7,7 +7,8 @@
 //
 // The frame fills with shimmering portal blocks. Stand in them for a few
 // seconds to travel. The first trip builds a matching portal on the other
-// side, and the two stay linked for return trips.
+// side, and the two stay linked for return trips. In the Prehistoric, the
+// portal you arrive through shatters after 10 seconds (V26).
 //
 // No chat, title or action bar text is ever shown: travel is just a
 // coloured screen fade and portal sounds.
@@ -374,6 +375,45 @@ async function travel(player, portalBlock) {
   player.removeEffect("slow_falling");
   player.removeEffect("resistance");
   player.playSound("mob.endermen.portal", { volume: 0.6, pitch: 1.3 });
+  if (destDim.id === PREHISTORIC_ID) system.runTimeout(() => shatter(destDim, base, kind), SHATTER_AFTER);
+}
+
+// V26: 10 seconds after you arrive in the Prehistoric, the portal you came
+// through shatters. The bone frame is left standing: light it again to go home.
+const SHATTER_AFTER = 200;
+
+function shatter(dim, base, kind) {
+  const todo = [base];
+  const seen = new Set();
+  const broken = [];
+  while (todo.length && seen.size < MAX_SIZE * MAX_SIZE * 4) {
+    const p = todo.pop();
+    const k = `${p.x},${p.y},${p.z}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    if (typeAt(dim, p) !== kind.portal) continue;
+    broken.push(p);
+    for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+      todo.push({ x: p.x + dx, y: p.y + dy, z: p.z + dz });
+    }
+  }
+  if (!broken.length) return;
+  for (const p of broken) {
+    try {
+      dim.setBlockType(p, "minecraft:air");
+      dim.spawnParticle("minecraft:basic_smoke_particle", { x: p.x + 0.5, y: p.y + 0.5, z: p.z + 0.5 });
+    } catch (e) {
+      // Unloaded.
+    }
+  }
+  const mid = broken[Math.floor(broken.length / 2)];
+  const at = { x: mid.x + 0.5, y: mid.y + 0.5, z: mid.z + 0.5 };
+  try {
+    dim.playSound("random.glass", at, { volume: 1.2, pitch: 0.6 });
+    dim.playSound("respawn_anchor.deplete", at, { volume: 0.8, pitch: 0.7 });
+  } catch (e) {
+    // No sound.
+  }
 }
 
 system.runInterval(() => {

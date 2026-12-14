@@ -84,6 +84,18 @@
     },
     "mazacraft_zosterophyllum": {
       "textures": "textures/blocks/mazacraft/zosterophyllum"
+    },
+    "mazacraft_prototaxites_planks": {
+      "textures": "textures/blocks/mazacraft/prototaxites_planks"
+    },
+    "mazacraft_prototaxites_door_lower": {
+      "textures": "textures/blocks/mazacraft/prototaxites_door_lower"
+    },
+    "mazacraft_prototaxites_door_upper": {
+      "textures": "textures/blocks/mazacraft/prototaxites_door_upper"
+    },
+    "mazacraft_prototaxites_trapdoor": {
+      "textures": "textures/blocks/mazacraft/prototaxites_trapdoor"
     }
   }
 }

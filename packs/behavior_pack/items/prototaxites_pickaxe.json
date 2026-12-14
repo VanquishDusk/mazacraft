@@ -1,0 +1,63 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_pickaxe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.pickaxe"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_prototaxites_pickaxe"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": {
+        "value": 2
+      },
+      "minecraft:durability": {
+        "max_durability": 59
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible', 'stone', 'metal', 'rail')"
+            },
+            "speed": 2
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "pickaxe",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "mazacraft:prototaxites_planks"
+            ],
+            "repair_amount": 15
+          }
+        ]
+      },
+      "minecraft:fuel": {
+        "duration": 10
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:wooden_tier",
+          "minecraft:is_tool",
+          "minecraft:is_pickaxe"
+        ]
+      },
+      "mazacraft:wood_tool": {}
+    }
+  }
+}

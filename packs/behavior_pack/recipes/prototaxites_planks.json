@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_planks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "mazacraft:prototaxites"
+      }
+    ],
+    "result": {
+      "item": "mazacraft:prototaxites_planks",
+      "count": 4
+    }
+  }
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## V26
+- **Prototaxites wood:**
+  - **Planks:** 1 Prototaxites gives 4 planks. The textures are vanilla's oak textures,
+    pixel for pixel, recoloured to the trunk's pale grey-tan.
+  - **Building blocks from planks:** stairs (they turn corners), slabs (they stack into a
+    double slab), fences (they connect), fence gates, doors and trapdoors. Gates, doors
+    and trapdoors open and shut.
+  - **Other recipes from planks:** sticks, a crafting table, a chest and bowls.
+  - **Tools:** a sword, pickaxe, axe, shovel and hoe, made like wooden tools from planks
+    and sticks. They're wooden tier: 59 uses, wooden mining speed, Unbreaking works.
+    Their right-click uses work like vanilla's: an axe strips logs, a shovel makes paths,
+    a hoe tills.
+- **Fossil Portal:** 10 seconds after you arrive in the Prehistoric, the portal you came
+  through shatters, with a crack of glass. The bone frame is left standing: light it
+  again with flint and steel to go home.
+
 ## V25
 - **Prehistoric:** the music is gone; the dimension has no music now. Instead there's an
   eerie ambience:

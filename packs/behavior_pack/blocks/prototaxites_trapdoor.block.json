@@ -1,0 +1,242 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_trapdoor",
+      "menu_category": {
+        "category": "construction",
+        "group": "minecraft:itemGroup.name.trapdoor"
+      },
+      "states": {
+        "mazacraft:open": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        },
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "minecraft:map_color": "#B4A68C",
+      "minecraft:tags": [
+        "minecraft:is_axe_item_destructible",
+        "mazacraft:prototaxites_wood"
+      ],
+      "minecraft:geometry": {
+        "identifier": "geometry.mazacraft.prototaxites_trapdoor",
+        "bone_visibility": {
+          "shut_bottom": "!q.block_state('mazacraft:open') && q.block_state('minecraft:vertical_half') == 'bottom'",
+          "shut_top": "!q.block_state('mazacraft:open') && q.block_state('minecraft:vertical_half') == 'top'",
+          "open_north": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'north'",
+          "open_east": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'east'",
+          "open_south": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'south'",
+          "open_west": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'west'"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mazacraft_prototaxites_trapdoor",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "mazacraft:openable": {}
+    },
+    "permutations": [
+      {
+        "condition": "!q.block_state('mazacraft:open') && q.block_state('minecraft:vertical_half') == 'bottom'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('mazacraft:open') && q.block_state('minecraft:vertical_half') == 'top'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              13,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              13,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:open') && q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

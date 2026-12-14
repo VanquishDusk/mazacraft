@@ -11,6 +11,7 @@ import "./prehistoric/life.js";
 import "./prehistoric/fauna.js";
 import "./prehistoric/hunters.js";
 import "./prehistoric/clouds.js";
+import "./prehistoric/wood.js";
 import "./golems/hay_golem.js";
 import "./golems/dirt_golem.js";
 import "./cooking/pot.js";

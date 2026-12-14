@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_fence"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "#|#",
+      "#|#"
+    ],
+    "key": {
+      "#": {
+        "item": "mazacraft:prototaxites_planks"
+      },
+      "|": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "mazacraft:prototaxites_fence",
+      "count": 3
+    }
+  }
+}

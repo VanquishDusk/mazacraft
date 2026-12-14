@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V25** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V26** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V25.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V26.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -218,6 +218,8 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 ![Among the Prototaxites spires: the plant carpet with Psilophyton's red spore tips (V16)](docs/prehistoric_forest.png)
 
 ![A hot spring: sinter rim and microbial mats](docs/prehistoric_hot_spring.png)
+
+![Prototaxites wood: stairs, corners, fence, gate, door, trapdoor, slab and the tools (V26)](docs/prototaxites_wood.png)
 
 ![The Fossil Portal: a bone block frame, lit](docs/fossil_portal.png)
 

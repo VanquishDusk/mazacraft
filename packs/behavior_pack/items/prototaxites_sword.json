@@ -1,0 +1,63 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_sword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "mazacraft_prototaxites_sword"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": {
+        "value": 4
+      },
+      "minecraft:durability": {
+        "max_durability": 59
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('minecraft:is_sword_item_destructible')"
+            },
+            "speed": 2
+          }
+        ]
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "mazacraft:prototaxites_planks"
+            ],
+            "repair_amount": 15
+          }
+        ]
+      },
+      "minecraft:fuel": {
+        "duration": 10
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:wooden_tier",
+          "minecraft:is_tool",
+          "minecraft:is_sword"
+        ]
+      },
+      "mazacraft:wood_tool": {}
+    }
+  }
+}

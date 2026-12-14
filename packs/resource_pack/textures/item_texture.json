@@ -76,6 +76,24 @@
     },
     "mazacraft_phacops_bucket": {
       "textures": "textures/items/mazacraft_phacops_bucket"
+    },
+    "mazacraft_prototaxites_sword": {
+      "textures": "textures/items/mazacraft/prototaxites_sword"
+    },
+    "mazacraft_prototaxites_pickaxe": {
+      "textures": "textures/items/mazacraft/prototaxites_pickaxe"
+    },
+    "mazacraft_prototaxites_axe": {
+      "textures": "textures/items/mazacraft/prototaxites_axe"
+    },
+    "mazacraft_prototaxites_shovel": {
+      "textures": "textures/items/mazacraft/prototaxites_shovel"
+    },
+    "mazacraft_prototaxites_hoe": {
+      "textures": "textures/items/mazacraft/prototaxites_hoe"
+    },
+    "mazacraft_prototaxites_door": {
+      "textures": "textures/items/mazacraft/prototaxites_door"
     }
   }
 }

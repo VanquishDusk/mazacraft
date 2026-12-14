@@ -39,5 +39,26 @@
   },
   "mazacraft:zosterophyllum": {
     "sound": "grass"
+  },
+  "mazacraft:prototaxites_planks": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_stairs": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_slab": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_fence": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_fence_gate": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_door": {
+    "sound": "wood"
+  },
+  "mazacraft:prototaxites_trapdoor": {
+    "sound": "wood"
   }
 }
