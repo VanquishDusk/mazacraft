@@ -1,5 +1,14 @@
 # Changelog
 
+## V25
+- **Prehistoric:** the music is gone; the dimension has no music now. Instead there's an
+  eerie ambience:
+  - a low, slowed-down wind droning on all the time;
+  - deep, dark tones now and then;
+  - rare far-off cave groans, hisses and faint whispers.
+
+  All of them are the game's own sounds, slowed down and made quieter.
+
 ## V24
 - **Prototaxites:** fixed the foot pieces on the east and west sides, and the corners,
   which were mirrored. They sat on the outer edge of their block facing away from the

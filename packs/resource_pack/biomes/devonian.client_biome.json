@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.70",
+  "format_version": "1.21.120",
   "minecraft:client_biome": {
     "description": {
       "identifier": "mazacraft:devonian"
@@ -31,8 +31,15 @@
         "color_grading_identifier": "mazacraft:prehistoric"
       },
       "minecraft:biome_music": {
-        "music_definition": "mazacraft_prehistoric",
-        "volume_multiplier": 0.6
+        "music_definition": ""
+      },
+      "minecraft:ambient_sounds": {
+        "loop": "ambient.mazacraft.prehistoric.loop",
+        "mood": "ambient.mazacraft.prehistoric.mood",
+        "addition": {
+          "asset": "ambient.mazacraft.prehistoric.additions",
+          "chance": 0.008
+        }
       }
     }
   }

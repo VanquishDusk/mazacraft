@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Mazacraft BP V24",
-    "description": "Mazacraft V24 - Pillager tents and pillager cities, the Prism Portal, the Rainbow Dimension with its mobs and boss, Hay and Dirt Golems, a Copper Cooking Pot with new stews and foods, and Savior, a storm-bringing swordsman boss.",
+    "name": "Mazacraft BP V25",
+    "description": "Mazacraft V25 - Pillager tents and pillager cities, the Prism Portal, the Rainbow Dimension with its mobs and boss, Hay and Dirt Golems, a Copper Cooking Pot with new stews and foods, and Savior, a storm-bringing swordsman boss.",
     "uuid": "1e0ede1f-a7fd-4220-8f93-e46a2b629406",
     "version": [
-      24,
+      25,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "379de004-4d43-4464-8306-d258fd421352",
       "version": [
-        24,
+        25,
         0,
         0
       ]
@@ -31,7 +31,7 @@
       "entry": "scripts/main.js",
       "uuid": "189e72ab-279b-4a9d-b5fd-6f1dbc54bfff",
       "version": [
-        24,
+        25,
         0,
         0
       ]
@@ -41,7 +41,7 @@
     {
       "uuid": "3e1fd8ce-3161-4653-a8df-c8a5c60a53cc",
       "version": [
-        24,
+        25,
         0,
         0
       ]

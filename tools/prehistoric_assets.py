@@ -643,7 +643,7 @@ def biome():
 
 
 def client_biome():
-    return {"format_version": "1.21.70", "minecraft:client_biome": {
+    return {"format_version": "1.21.120", "minecraft:client_biome": {
         "description": {"identifier": BIOME_ID},
         "components": {
             "minecraft:sky_color": {"sky_color": SKY},
@@ -655,25 +655,35 @@ def client_biome():
             "minecraft:atmosphere_identifier": {"atmosphere_identifier": LIGHT_ID},
             "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
             "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
-            # V23: its own quiet music in place of the vanilla tracks.
-            "minecraft:biome_music": {"music_definition": MUSIC_ID, "volume_multiplier": 0.6},
+            # V25: no music (an empty definition), only the eerie ambience.
+            "minecraft:biome_music": {"music_definition": ""},
+            "minecraft:ambient_sounds": {"loop": LOOP, "mood": MOOD,
+                                         "addition": {"asset": ADDITION, "chance": 0.008}},
         }}}
 
 
-# Music (V23): one track, played quietly on the game's music volume, with a
-# short gap between plays.
-MUSIC_ID = "mazacraft_prehistoric"
-MUSIC_EVENT = "music.mazacraft.prehistoric"
-
-
-def music_definitions():
-    return {MUSIC_ID: {"event_name": MUSIC_EVENT, "min_delay": 15, "max_delay": 45}}
+# Ambience (V25): no music, just an eerie hush. Vanilla's sound files,
+# slowed and lowered: a low wind droning on, deep tones now and then, and
+# rare far-off groans and hisses.
+LOOP = "ambient.mazacraft.prehistoric.loop"
+MOOD = "ambient.mazacraft.prehistoric.mood"
+ADDITION = "ambient.mazacraft.prehistoric.additions"
 
 
 def sound_definitions():
+    nether = "sounds/ambient/nether/"
+    flat = lambda name, vol, pitch, weight=1: {"name": name, "is3D": False, "volume": vol, "pitch": pitch, "weight": weight}
     return {"format_version": "1.20.20", "sound_definitions": {
-        MUSIC_EVENT: {"category": "music", "sounds": [
-            {"name": "sounds/music/mazacraft/prehistoric", "stream": True, "volume": 0.35}]}}}
+        LOOP: {"category": "ambient", "sounds": [
+            {"name": nether + "soulsand_valley/ambience", "is3D": False, "stream": True,
+             "allow_concurrent_streaming": False, "volume": 2.2, "pitch": 0.8}]},
+        MOOD: {"category": "ambient", "sounds": [
+            flat(nether + f"warped_forest/mood{i}", 0.7, 0.75) for i in range(1, 5)]},
+        ADDITION: {"category": "ambient", "sounds": [
+            *[flat(f"sounds/cave/cave{i}", 0.25, 0.6, 3) for i in range(1, 14)],
+            *[flat(nether + f"soulsand_valley/sand{i}", 0.2, 0.7, 6) for i in (1, 2)],
+            *[flat(nether + f"soulsand_valley/whisper{i}", 0.35, 0.65, 2) for i in range(1, 6)]]},
+    }}
 
 
 # Times of day run 0..1 from noon: 0.25 sunset, 0.5 midnight, 0.75 sunrise.
@@ -1074,7 +1084,6 @@ def write_all(BP, RP, png):
     dump(BP, "dimensions/prehistoric.json", dimension_def())
     dump(BP, "biomes/devonian.biome.json", biome())
     dump(RP, "biomes/devonian.client_biome.json", client_biome())
-    dump(RP, "sounds/music_definitions.json", music_definitions())
     dump(RP, "sounds/sound_definitions.json", sound_definitions())
     dump(RP, "atmospherics/prehistoric.json", atmosphere())
     dump(RP, "lighting/prehistoric.json", lighting())
