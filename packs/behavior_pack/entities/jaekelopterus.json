@@ -1,0 +1,196 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "mazacraft:jaekelopterus",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "water_creature",
+      "properties": {
+        "mazacraft:pose": {
+          "type": "enum",
+          "values": [
+            "none",
+            "open",
+            "snap"
+          ],
+          "default": "none",
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "mazacraft:wild": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "min_distance": 48,
+            "max_distance": 96
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "jaekelopterus",
+          "eurypterid",
+          "arthropod",
+          "aquatic",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 50,
+        "max": 50
+      },
+      "minecraft:attack": {
+        "damage": 2
+      },
+      "minecraft:collision_box": {
+        "width": 1.6,
+        "height": 0.6
+      },
+      "minecraft:movement": {
+        "value": 0.08
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.08
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0
+      },
+      "minecraft:navigation.generic": {
+        "can_swim": true,
+        "can_walk": false,
+        "can_breach": false,
+        "can_sink": false,
+        "can_path_over_water": false,
+        "is_amphibious": false
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_air": false,
+        "breathes_water": true
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.7
+      },
+      "minecraft:nameable": {},
+      "minecraft:loot": {
+        "table": "loot_tables/entities/mazacraft/jaekelopterus.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? Math.Random(6,10) : 0"
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "speed_multiplier": 2.4,
+        "track_target": true,
+        "cooldown_time": 2
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 3,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 14,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "cephalaspis"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "fish"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "tully_monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "squid"
+                }
+              ]
+            },
+            "max_dist": 14
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "in_water",
+                  "subject": "other",
+                  "value": true
+                }
+              ]
+            },
+            "max_dist": 10
+          }
+        ]
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 6,
+        "speed_multiplier": 1.0,
+        "xz_dist": 14,
+        "y_dist": 1,
+        "interval": 40
+      },
+      "minecraft:behavior.swim_wander": {
+        "priority": 7,
+        "interval": 8,
+        "look_ahead": 3.0,
+        "speed_multiplier": 1.0,
+        "wander_time": 5.0
+      },
+      "minecraft:behavior.swim_idle": {
+        "priority": 8,
+        "idle_time": 6,
+        "success_rate": 0.2
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "mazacraft:wild"
+          ]
+        }
+      }
+    }
+  }
+}

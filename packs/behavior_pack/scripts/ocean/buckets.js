@@ -8,8 +8,8 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { DINOMISCHUS, TULLY, creative, sound } from "./common.js";
 
-// Every animal that goes in a bucket (Cephalaspis came in V15).
-const BUCKETED = [TULLY, DINOMISCHUS, "mazacraft:cephalaspis"];
+// Every animal that goes in a bucket (Cephalaspis came in V15, Phacops in V16).
+const BUCKETED = [TULLY, DINOMISCHUS, "mazacraft:cephalaspis", "mazacraft:phacops"];
 
 const STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0],

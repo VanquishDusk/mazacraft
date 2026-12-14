@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.trigonotarbid.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "strike": "q.property('mazacraft:pose') == 'strike'"
+            }
+          ]
+        },
+        "strike": {
+          "animations": [
+            "walk",
+            "strike"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

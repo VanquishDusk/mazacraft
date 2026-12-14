@@ -1,0 +1,388 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.jaekelopterus.swim": {
+      "loop": true,
+      "bones": {
+        "seg0": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 0) * 1.20 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 0) * 1.2",
+            0
+          ]
+        },
+        "seg1": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 22) * 1.45 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 18) * 1.2",
+            0
+          ]
+        },
+        "seg2": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 44) * 1.70 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 36) * 1.2",
+            0
+          ]
+        },
+        "seg3": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 66) * 1.95 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 54) * 1.2",
+            0
+          ]
+        },
+        "seg4": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 88) * 2.20 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 72) * 1.2",
+            0
+          ]
+        },
+        "seg5": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 110) * 2.45 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 90) * 1.2",
+            0
+          ]
+        },
+        "seg6": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 132) * 2.70 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 108) * 1.2",
+            0
+          ]
+        },
+        "seg7": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 154) * 2.95 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 126) * 1.2",
+            0
+          ]
+        },
+        "seg8": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 176) * 3.20 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 144) * 1.2",
+            0
+          ]
+        },
+        "seg9": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 198) * 3.45 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 162) * 1.2",
+            0
+          ]
+        },
+        "seg10": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 220) * 3.70 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 180) * 1.2",
+            0
+          ]
+        },
+        "seg11": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 242) * 3.95 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "math.sin(q.life_time * 90 - 198) * 1.2",
+            0
+          ]
+        },
+        "telson": {
+          "rotation": [
+            "math.sin(q.life_time * 160 - 290) * 6 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            0,
+            0
+          ]
+        },
+        "pad_l": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.life_time * 160) * 26 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "1 * math.cos(q.life_time * 160) * 10 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))"
+          ]
+        },
+        "chel_l": {
+          "rotation": [
+            "math.sin(q.life_time * 70 + 40) * 3",
+            0,
+            0
+          ]
+        },
+        "walkl0": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 0) * 10",
+            0,
+            0
+          ]
+        },
+        "walkl1": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 60) * 10",
+            0,
+            0
+          ]
+        },
+        "walkl2": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 120) * 10",
+            0,
+            0
+          ]
+        },
+        "walkl3": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 180) * 10",
+            0,
+            0
+          ]
+        },
+        "pad_r": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.life_time * 160) * 26 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))",
+            "-1 * math.cos(q.life_time * 160) * 10 * (0.35 + math.min(q.modified_move_speed * 10, 1.2))"
+          ]
+        },
+        "chel_r": {
+          "rotation": [
+            "math.sin(q.life_time * 70 + -40) * 3",
+            0,
+            0
+          ]
+        },
+        "walkr0": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 0) * 10",
+            0,
+            0
+          ]
+        },
+        "walkr1": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 60) * 10",
+            0,
+            0
+          ]
+        },
+        "walkr2": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 120) * 10",
+            0,
+            0
+          ]
+        },
+        "walkr3": {
+          "rotation": [
+            "math.sin(q.life_time * 220 - 180) * 10",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 80) * 0.3",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.jaekelopterus.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.3,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -7,
+              0,
+              0
+            ]
+          }
+        },
+        "chel_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -10,
+              -22,
+              0
+            ]
+          }
+        },
+        "chel_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -10,
+              22,
+              0
+            ]
+          }
+        },
+        "fing_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -42,
+              0,
+              0
+            ]
+          }
+        },
+        "fing_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              -42,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.mazacraft.jaekelopterus.snap": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.4,
+      "bones": {
+        "body": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              -1
+            ],
+            "0.1": [
+              0,
+              0,
+              -3
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -7,
+              0,
+              0
+            ],
+            "0.08": [
+              6,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "chel_l": {
+          "rotation": {
+            "0.0": [
+              -10,
+              -22,
+              0
+            ],
+            "0.08": [
+              4,
+              8,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "chel_r": {
+          "rotation": {
+            "0.0": [
+              -10,
+              22,
+              0
+            ],
+            "0.08": [
+              4,
+              -8,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fing_l": {
+          "rotation": {
+            "0.0": [
+              -42,
+              0,
+              0
+            ],
+            "0.06": [
+              2,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fing_r": {
+          "rotation": {
+            "0.0": [
+              -42,
+              0,
+              0
+            ],
+            "0.06": [
+              2,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

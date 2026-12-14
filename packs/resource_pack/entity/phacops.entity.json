@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:phacops",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/phacops"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.phacops"
+      },
+      "animations": {
+        "walk": "animation.mazacraft.phacops.walk",
+        "curl": "animation.mazacraft.phacops.curl",
+        "pose": "controller.animation.mazacraft.phacops.curl"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#62584C",
+        "overlay_color": "#C4BA96"
+      }
+    }
+  }
+}

@@ -1,5 +1,64 @@
 # Changelog
 
+## V16
+More of the Early Devonian, and the Prehistoric made to look more like the
+picture: tall, smooth Prototaxites spires standing over a thick carpet of green
+stems with red spore tips, with mist lying low on the ground.
+
+- **Prototaxites, rebuilt:** the trunks are now smooth and round, not square columns.
+  They taper from a broad, flared foot to a narrow rounded tip, and the bark is a soft
+  mottled grey-tan. There are four sizes:
+  - little **nubs**, 1 to 3 blocks, just poking up;
+  - **small** ones, 4 to 7 blocks;
+  - **large** ones, 8 to 13 blocks;
+  - **giants**, up to 22 blocks tall.
+  Three new building pieces make the shape (trunk, tip and the curved sides of the wide
+  foot). They all drop the Prototaxites block when broken, so nothing is lost.
+- **A thicker carpet of plants**, much denser on the plains, with two new plants:
+  - **Psilophyton:** two blocks tall, branching green stems ending in drooping
+    **red-orange spore cases**. This gives the plains their red haze of tips. Planting
+    one grows its top half at once.
+  - **Zosterophyllum:** a low tuft of stems with yellow-orange spore cases along their
+    sides, also found on the shore and uplands.
+- **Ground mist:** soft pale mist drifts low over the plains, marshes and water near
+  you. No text on screen.
+- **Trigonotarbid:** a small eight-legged arachnid, a relative of the spiders but
+  without silk or venom.
+  - It crouches low and still among the stems and waits, moving on only now and then.
+    When a **millipede** walks by, it leaps on it and bites.
+  - A millipede that rolls up in time is safe, because its armour is too hard to bite.
+    The millipedes roll up when a trigonotarbid comes close.
+  - It leaves players alone unless they hit it (a 1-heart bite). It sometimes drops a
+    spider eye.
+- **Jaekelopterus:** the giant sea scorpion, the biggest arthropod there has ever been.
+  - About three blocks long, with a broad armoured body, swimming paddles, a flat
+    paddle-shaped tail and two great toothed claws in front.
+  - It is rare, and keeps to the bottom of the deep sea, hunting fish, trilobites and
+    anyone **swimming**. Players on land are safe.
+  - **Watch the claws:** when something is in front of it and in reach, it throws its
+    claws wide open for a moment. That is the warning: back off. Then it lunges and
+    snaps them shut, and anything still in reach takes a hard bite (3.5 hearts on
+    Normal).
+  - Touching it nips too. It has 50 health. It drops raw cod and bone meal.
+- **Phacops:** a trilobite with big lensed eyes and a bumpy head, crawling over the sea
+  floor and lagoon bottoms in small groups.
+  - When the sea scorpion or another hunter comes close, or you swim up without
+    sneaking, or it is hit, it **rolls up into a ball**, head shield against tail. It
+    unrolls once all has been quiet. Hits glance off it while it is rolled.
+  - Scoop one up with a **water bucket** (Bucket of Phacops) and let it go wherever
+    you like.
+
+Not yet tested in game. Everything above was checked in a simulation of the game's
+scripting API:
+- terrain and plant generation;
+- spawning: every new animal in the right place, Jaekelopterus only in deep water;
+- the trilobite rolling up;
+- the trigonotarbid's strike;
+- the sea scorpion's warning, snap, reach and targets.
+
+All the V15 checks were run again too. The packs were also checked against the
+game's schemas.
+
 ## V15
 A new dimension: **The Prehistoric**, the Earth of the Early Devonian, about 410
 million years ago. This was when the giant fungus *Prototaxites* stood over the very

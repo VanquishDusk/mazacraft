@@ -75,6 +75,15 @@
     },
     "mazacraft_fossil_portal": {
       "textures": "textures/blocks/fossil_portal"
+    },
+    "mazacraft_psilophyton": {
+      "textures": "textures/blocks/mazacraft/psilophyton"
+    },
+    "mazacraft_psilophyton_top": {
+      "textures": "textures/blocks/mazacraft/psilophyton_top"
+    },
+    "mazacraft_zosterophyllum": {
+      "textures": "textures/blocks/mazacraft/zosterophyllum"
     }
   }
 }

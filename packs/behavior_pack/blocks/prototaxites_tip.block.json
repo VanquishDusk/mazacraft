@@ -1,0 +1,206 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "mazacraft:prototaxites_tip",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "mazacraft:width": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.mazacraft.prototaxites_tip",
+        "bone_visibility": {
+          "w8": "q.block_state('mazacraft:width') == 8",
+          "w10": "q.block_state('mazacraft:width') == 10",
+          "w12": "q.block_state('mazacraft:width') == 12",
+          "w14": "q.block_state('mazacraft:width') == 14",
+          "w16": "q.block_state('mazacraft:width') == 16"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "mazacraft_prototaxites_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "mazacraft_prototaxites_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "mazacraft_prototaxites_top",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 5
+      },
+      "minecraft:loot": "loot_tables/blocks/mazacraft/prototaxites.json",
+      "minecraft:map_color": "#968A76"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('mazacraft:width') == 8",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -4.0,
+              0,
+              -4.0
+            ],
+            "size": [
+              8,
+              10,
+              8
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -4.0,
+              0,
+              -4.0
+            ],
+            "size": [
+              8,
+              12,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:width') == 10",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -5.0,
+              0,
+              -5.0
+            ],
+            "size": [
+              10,
+              10,
+              10
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -5.0,
+              0,
+              -5.0
+            ],
+            "size": [
+              10,
+              12,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:width') == 12",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -6.0,
+              0,
+              -6.0
+            ],
+            "size": [
+              12,
+              11,
+              12
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6.0,
+              0,
+              -6.0
+            ],
+            "size": [
+              12,
+              13,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:width') == 14",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -7.0,
+              0,
+              -7.0
+            ],
+            "size": [
+              14,
+              13,
+              14
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -7.0,
+              0,
+              -7.0
+            ],
+            "size": [
+              14,
+              15,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:width') == 16",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8.0,
+              0,
+              -8.0
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8.0,
+              0,
+              -8.0
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

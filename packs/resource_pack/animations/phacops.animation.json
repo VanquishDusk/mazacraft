@@ -1,0 +1,261 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.phacops.walk": {
+      "loop": true,
+      "bones": {
+        "legl0": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 0) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr0": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 0 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legl1": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 60) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr1": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 60 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legl2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 120) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 120 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legl3": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr3": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 180 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legl4": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 240) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr4": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 240 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legl5": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 300) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "legr5": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 800 - 300 + 180) * 30 * math.min(q.modified_move_speed * 10, 1)",
+            0
+          ]
+        },
+        "ant_l": {
+          "rotation": [
+            "math.sin(q.life_time * 200) * 6",
+            "math.sin(q.life_time * 150) * 12",
+            0
+          ]
+        },
+        "ant_r": {
+          "rotation": [
+            "math.sin(q.life_time * 200 + 60) * 6",
+            "math.sin(q.life_time * 150 + 90) * 12",
+            0
+          ]
+        }
+      }
+    },
+    "animation.mazacraft.phacops.curl": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            80,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            6.0,
+            0
+          ]
+        },
+        "ant_l": {
+          "rotation": [
+            0,
+            30,
+            0
+          ],
+          "scale": 0
+        },
+        "ant_r": {
+          "rotation": [
+            0,
+            -30,
+            0
+          ],
+          "scale": 0
+        },
+        "t0": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t1": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t2": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t3": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t4": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t5": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t6": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t7": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t8": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t9": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "t10": {
+          "rotation": [
+            -23,
+            0,
+            0
+          ]
+        },
+        "pygidium": {
+          "rotation": [
+            -34.5,
+            0,
+            0
+          ]
+        },
+        "legl0": {
+          "scale": 0
+        },
+        "legr0": {
+          "scale": 0
+        },
+        "legl1": {
+          "scale": 0
+        },
+        "legr1": {
+          "scale": 0
+        },
+        "legl2": {
+          "scale": 0
+        },
+        "legr2": {
+          "scale": 0
+        },
+        "legl3": {
+          "scale": 0
+        },
+        "legr3": {
+          "scale": 0
+        },
+        "legl4": {
+          "scale": 0
+        },
+        "legr4": {
+          "scale": 0
+        },
+        "legl5": {
+          "scale": 0
+        },
+        "legr5": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

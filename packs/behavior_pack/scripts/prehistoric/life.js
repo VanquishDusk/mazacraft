@@ -1,6 +1,6 @@
 // Life and air in the Prehistoric dimension:
 //   * a soft mauve haze over the land (a fog, only while you are there);
-//   * spores drifting on the air;
+//   * spores drifting on the air, and low mist over the lowlands;
 //   * steam rising off the hot springs;
 //   * the animals of the Early Devonian, kept around each player there (the
 //     dimension has no natural spawning of its own for custom mobs).
@@ -62,6 +62,18 @@ function airTick() {
     const l = p.location;
     try {
       if (t % 30 === 0 && l.y > SEA_LEVEL - 4) dim.spawnParticle("mazacraft:spore_drift", l);
+      if (t % 20 === 0) {
+        // Low mist lying over the lowlands, in banks a little way off.
+        for (let i = 0; i < 2; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 8 + Math.random() * 22;
+          const x = l.x + Math.cos(a) * r;
+          const z = l.z + Math.sin(a) * r;
+          const h = terrainY(Math.floor(x), Math.floor(z));
+          if (h > SEA_LEVEL + 14) continue;
+          dim.spawnParticle("mazacraft:ground_mist", { x, y: Math.max(h, SEA_LEVEL) + 1.2, z });
+        }
+      }
       if (t % 10 === 0) {
         for (const s of springsIn(l.x - 48, l.z - 48, l.x + 48, l.z + 48)) {
           const m = new MolangVariableMap();
@@ -78,15 +90,25 @@ system.runInterval(airTick, 10);
 
 // ------------------------------------------------------------- animals
 // What lives where, kept topped up near each player: how many at most within
-// 64 blocks, how many come at once, in which lands, and whether in the water.
+// 64 blocks, how many come at once, in which lands, and whether in the water
+// (`depth`: at least this deep; `bottom`: on the sea floor; `chance`: how
+// likely a round is to try at all, for the rare ones).
 export const SPAWNS = [
   // Millipedes among the plants of the plains and marshes.
   { type: "mazacraft:pneumodesmus", cap: 4, group: [1, 2], biomes: [BIOMES.PLAINS, BIOMES.MARSH] },
   // Loose groups of Cephalaspis along the bottom of lagoons, rivers and pools.
   { type: "mazacraft:cephalaspis", cap: 8, group: [3, 5], biomes: [BIOMES.SEA, BIOMES.MARSH, BIOMES.SHORE], water: true },
+  // A trigonotarbid or two lying in wait among the plants.
+  { type: "mazacraft:trigonotarbid", cap: 2, group: [1, 1], biomes: [BIOMES.PLAINS, BIOMES.MARSH] },
+  // Trilobites crawling over the sea floor.
+  { type: "mazacraft:phacops", cap: 6, group: [2, 3], biomes: [BIOMES.SEA, BIOMES.SHORE, BIOMES.MARSH], water: true,
+    bottom: true },
+  // Now and then, out in the deep water, the great sea scorpion.
+  { type: "mazacraft:jaekelopterus", cap: 1, group: [1, 1], biomes: [BIOMES.SEA], water: true, depth: 6, bottom: true,
+    chance: 0.3 },
 ];
 
-const OPEN = /air|cooksonia|rhynia|asteroxylon|moss_carpet/;
+const OPEN = /air|cooksonia|rhynia|asteroxylon|psilophyton|zosterophyllum|moss_carpet/;
 
 const CHECK_EVERY = 200;
 const RANGE = 64;
@@ -102,6 +124,8 @@ function randInt(lo, hi) {
 function trySpawn(dim, player, spawn) {
   const here = dim.getEntities({ type: spawn.type, location: player.location, maxDistance: RANGE }).length;
   if (here >= spawn.cap) return true;
+  if (spawn.chance !== undefined && Math.random() > spawn.chance) return true;
+  const depth = spawn.depth ?? 2;
   const angle = Math.random() * Math.PI * 2;
   const d = MIN_DIST + Math.random() * (MAX_DIST - MIN_DIST);
   const x = Math.floor(player.location.x + Math.cos(angle) * d);
@@ -109,7 +133,7 @@ function trySpawn(dim, player, spawn) {
   const h = terrainY(x, z);
   const biome = biomeAt(x, z, h);
   if (!spawn.biomes.includes(biome)) return false;
-  if (spawn.water ? h > SEA_LEVEL - 2 : h <= SEA_LEVEL) return false;
+  if (spawn.water ? h > SEA_LEVEL - depth : h <= SEA_LEVEL) return false;
   try {
     if (!dim.isChunkLoaded({ x, y: 0, z })) return false;
   } catch (e) {
@@ -119,7 +143,10 @@ function trySpawn(dim, player, spawn) {
   // open ground (not inside a Prototaxites or a boulder).
   const fits = (mx, mz) => {
     const mh = terrainY(mx, mz);
-    if (spawn.water) return mh <= SEA_LEVEL - 2 ? randInt(mh + 1, SEA_LEVEL - 1) : undefined;
+    if (spawn.water) {
+      if (mh > SEA_LEVEL - depth) return undefined;
+      return spawn.bottom ? mh + 1 : randInt(mh + 1, SEA_LEVEL - 1);
+    }
     if (mh <= SEA_LEVEL || Math.abs(mh - h) > 1) return undefined;
     try {
       const b = dim.getBlock({ x: mx, y: mh + 1, z: mz });
@@ -159,3 +186,15 @@ system.runInterval(() => {
 }, CHECK_EVERY);
 
 export { BIOMES };
+
+// ------------------------------------------------------------- planting
+// A Psilophyton planted by hand grows its upper half at once.
+world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
+  try {
+    if (block.typeId !== "mazacraft:psilophyton") return;
+    const above = block.above();
+    if (above?.isAir) above.setType("mazacraft:psilophyton_top");
+  } catch (e) {
+    // Out of reach.
+  }
+});

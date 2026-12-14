@@ -1,9 +1,9 @@
 # Mazacraft
 
-A Minecraft **Bedrock** add-on. Current version: **V15** (see `CHANGELOG.md`).
+A Minecraft **Bedrock** add-on. Current version: **V16** (see `CHANGELOG.md`).
 
 ## Install
-Download `dist/Mazacraft_V15.mcaddon` and open it; Minecraft imports both packs.
+Download `dist/Mazacraft_V16.mcaddon` and open it; Minecraft imports both packs.
 Then turn on the behavior pack for a world (the resource pack is added with it).
 Tents, pillager cities, oases, desert shrines and pyramids only appear in **newly generated chunks**, so use a new world or explore new land.
 
@@ -115,6 +115,19 @@ Needs Minecraft Bedrock 1.26.30 or newer. No experimental toggles are required.
   - **Cephalaspis:** an armoured jawless fish with a horseshoe-shaped head shield. Small
     groups keep to the bottom of lagoons and rivers, grubbing in the mud. Scoop it up in
     a water bucket.
+  - V16 makes it look more like the real Devonian:
+    - smooth, tapering **Prototaxites spires**, from little nubs to giants 22 blocks tall;
+    - a thick carpet of plants, with the new two-block **Psilophyton** (red spore tips)
+      and **Zosterophyllum**;
+    - low mist drifting over the ground.
+  - **Trigonotarbid** (V16): a small arachnid that lies in wait among the stems and
+    leaps on millipedes. It leaves you alone unless you hit it.
+  - **Jaekelopterus** (V16): the giant sea scorpion, rare, in the deep sea.
+    - It hunts fish and swimmers.
+    - When it throws its great claws open, back off. The snap comes a moment later
+      and bites hard.
+  - **Phacops** (V16): a trilobite on the sea floor. It rolls up into a ball when a
+    hunter comes near or you swim up to it. You can scoop it up in a water bucket.
 
 ![Rainbow Dimension biome map](docs/rainbow_biomes.png)
 
@@ -164,10 +177,12 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
   textures, animations, particles) and the pyramid's worldgen marker
 - `tools/ocean_assets.py` – the Endoceras, Tully Monster and Dinomischus (models,
   textures, animations, particles, spawn rules) and their buckets
-- `tools/prehistoric_assets.py` – the Prehistoric's blocks (Prototaxites, the early
-  plants, the Fossil Portal), their textures, the haze fog and its particles
-- `tools/devonian_assets.py` – the Pneumodesmus and Cephalaspis (models, textures,
-  animations, the musk particle) and the Cephalaspis bucket
+- `tools/prehistoric_assets.py` – the Prehistoric's blocks (Prototaxites and its trunk,
+  tip and side pieces, the early plants, the Fossil Portal), their textures and models,
+  the haze fog and its particles (spores, steam, ground mist)
+- `tools/devonian_assets.py` – the Devonian animals: Pneumodesmus, Cephalaspis,
+  Trigonotarbid, Jaekelopterus and Phacops (models, textures, animations, the musk
+  particle) and the Cephalaspis and Phacops buckets
 
 ![Scorpion: walking, winding up, stinging, buried, glowing at night](docs/scorpion.png)
 
@@ -195,6 +210,8 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 
 ![The Prehistoric coast: Prototaxites plains, marsh, a hot spring, the shore and the sea](docs/prehistoric_coast.png)
 
+![Among the Prototaxites spires: the plant carpet with Psilophyton's red spore tips (V16)](docs/prehistoric_forest.png)
+
 ![A hot spring: sinter rim and microbial mats](docs/prehistoric_hot_spring.png)
 
 ![The Fossil Portal: a bone block frame, lit](docs/fossil_portal.png)
@@ -202,3 +219,9 @@ manifests, and writes `dist/Mazacraft_V<n>.mcaddon`. For each update, bump the n
 ![Pneumodesmus: walking, and rolled up](docs/pneumodesmus.png)
 
 ![Cephalaspis](docs/cephalaspis.png)
+
+![Trigonotarbid: lying in wait, and striking](docs/trigonotarbid.png)
+
+![Jaekelopterus: cruising, and claws thrown open as a warning](docs/jaekelopterus.png)
+
+![Phacops: crawling, and rolled up](docs/phacops.png)

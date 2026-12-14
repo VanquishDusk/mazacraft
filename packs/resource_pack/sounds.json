@@ -281,6 +281,41 @@
           "death": "mob.cod.death",
           "flop": "mob.cod.flop"
         }
+      },
+      "mazacraft:trigonotarbid": {
+        "volume": 0.45,
+        "pitch": [
+          1.7,
+          2.0
+        ],
+        "events": {
+          "step": "mob.spider.step",
+          "hurt": "mob.spider.say",
+          "death": "mob.spider.death"
+        }
+      },
+      "mazacraft:jaekelopterus": {
+        "volume": 1.0,
+        "pitch": [
+          0.5,
+          0.65
+        ],
+        "events": {
+          "hurt": "mob.guardian.hit",
+          "death": "mob.guardian.death",
+          "flop": "mob.guardian.flop"
+        }
+      },
+      "mazacraft:phacops": {
+        "volume": 0.5,
+        "pitch": [
+          1.3,
+          1.6
+        ],
+        "events": {
+          "hurt": "mob.turtle_baby.hurt",
+          "death": "mob.turtle_baby.death"
+        }
       }
     }
   }

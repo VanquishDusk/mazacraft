@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.mazacraft.jaekelopterus.pose": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "swim"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "open": "q.property('mazacraft:pose') == 'open'"
+            },
+            {
+              "snap": "q.property('mazacraft:pose') == 'snap'"
+            }
+          ]
+        },
+        "open": {
+          "animations": [
+            "swim",
+            "open"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "snap": "q.property('mazacraft:pose') == 'snap'"
+            }
+          ]
+        },
+        "snap": {
+          "animations": [
+            "swim",
+            "snap"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "default": "q.property('mazacraft:pose') == 'none'"
+            },
+            {
+              "open": "q.property('mazacraft:pose') == 'open'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

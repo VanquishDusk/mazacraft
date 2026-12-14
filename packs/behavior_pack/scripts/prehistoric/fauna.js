@@ -6,6 +6,10 @@
 // hits glance off its armour (the entity file does that), and a hard knock
 // gets a puff of sour musk that leaves whoever hit it queasy for a moment.
 //
+// Phacops (V16), the trilobite, does the same on the sea floor: it rolls up
+// into a ball, head shield against tail shield, when a big hunter or an
+// unwary swimmer comes close, and stays shut till the coast is clear.
+//
 // Cephalaspis keeps to the bottom of lagoons and rivers, and every so often
 // stops to grub in the mud with the mouth under its head shield, nose down in
 // a little cloud of silt.
@@ -17,10 +21,11 @@ import { PREHISTORIC_ID } from "./dimension.js";
 
 export const PNEUMODESMUS = "mazacraft:pneumodesmus";
 export const CEPHALASPIS = "mazacraft:cephalaspis";
+export const PHACOPS = "mazacraft:phacops";
 
 const DIMENSIONS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end", PREHISTORIC_ID];
 
-function all(type) {
+export function all(type) {
   const out = [];
   for (const id of DIMENSIONS) {
     try {
@@ -56,22 +61,34 @@ function particle(dim, id, at) {
   }
 }
 
-// ------------------------------------------------------------ Pneumodesmus
-const ALARM_RANGE = 2.5;    // how close something big may come before it rolls up
+// ------------------------------------------------------------ rolling up
 const QUIET_TICKS = 80;     // all quiet this long, and it unrolls
 const MUSK_COOLDOWN = 60;
 
-/** id -> { until, muskReady } */
+// What each roller fears, and how close it lets it come.
+const ROLLERS = {
+  // On land: anything bigger than a millipede that moves about.
+  [PNEUMODESMUS]: { range: 2.5, pitch: 1.8, fears: (fam) => fam.hasTypeFamily("mob") || fam.hasTypeFamily("monster") },
+  // On the sea floor: hunters (not the harmless fish browsing beside it).
+  [PHACOPS]: {
+    range: 2.5,
+    pitch: 2.0,
+    fears: (fam) =>
+      fam.hasTypeFamily("monster") ||
+      ["jaekelopterus", "endoceras", "axolotl", "dolphin", "turtle"].some((f) => fam.hasTypeFamily(f)),
+  },
+};
+
+/** id -> { until, muskReady, entity } */
 const curled = new Map();
 
-function isThreat(e) {
+function isThreat(e, roller) {
   try {
     if (e.typeId === "minecraft:player") return !e.isSneaking;
     const fam = e.getComponent("minecraft:type_family");
     if (!fam) return false;
-    if (fam.hasTypeFamily("pneumodesmus") || fam.hasTypeFamily("inanimate")) return false;
-    // Anything bigger than a millipede that moves about: mobs and monsters.
-    return fam.hasTypeFamily("mob") || fam.hasTypeFamily("monster");
+    if (fam.hasTypeFamily("inanimate") || fam.hasTypeFamily(roller.typeId.split(":")[1])) return false;
+    return ROLLERS[roller.typeId].fears(fam);
   } catch {
     return false;
   }
@@ -79,11 +96,15 @@ function isThreat(e) {
 
 function threatened(m) {
   try {
-    const near = m.dimension.getEntities({ location: m.location, maxDistance: ALARM_RANGE });
-    return near.some((e) => e.id !== m.id && isThreat(e));
+    const near = m.dimension.getEntities({ location: m.location, maxDistance: ROLLERS[m.typeId].range });
+    return near.some((e) => e.id !== m.id && isThreat(e, m));
   } catch {
     return false;
   }
+}
+
+export function isCurled(m) {
+  return curled.has(m.id);
 }
 
 function curl(m) {
@@ -93,13 +114,13 @@ function curl(m) {
     c.until = now + QUIET_TICKS;
     return;
   }
-  curled.set(m.id, { until: now + QUIET_TICKS, muskReady: now });
+  curled.set(m.id, { until: now + QUIET_TICKS, muskReady: now, entity: m });
   try {
     m.triggerEvent("mazacraft:curl");
   } catch {
     return;
   }
-  sound(m.dimension, "mob.armadillo.roll", m.location, 0.5, 1.8);
+  sound(m.dimension, "mob.armadillo.roll", m.location, 0.5, ROLLERS[m.typeId]?.pitch ?? 1.8);
 }
 
 function uncurl(m) {
@@ -109,7 +130,7 @@ function uncurl(m) {
   } catch {
     return;
   }
-  sound(m.dimension, "mob.armadillo.unroll_finish", m.location, 0.4, 1.9);
+  sound(m.dimension, "mob.armadillo.unroll_finish", m.location, 0.4, (ROLLERS[m.typeId]?.pitch ?? 1.8) + 0.1);
 }
 
 system.runInterval(() => {
@@ -117,7 +138,7 @@ system.runInterval(() => {
   for (const [id, c] of [...curled]) {
     if (c.entity && !valid(c.entity)) curled.delete(id);
   }
-  for (const m of all(PNEUMODESMUS)) {
+  for (const m of [...all(PNEUMODESMUS), ...all(PHACOPS)]) {
     if (threatened(m)) {
       curl(m);
       const c = curled.get(m.id);
@@ -144,6 +165,7 @@ world.afterEvents.entityHurt.subscribe(
     const c = curled.get(m.id);
     if (!c) return;
     c.entity = m;
+    if (m.typeId !== PNEUMODESMUS) return; // only the millipede has musk
     const now = system.currentTick;
     const attacker = damageSource.damagingEntity;
     if (now < c.muskReady || !valid(attacker)) return;
@@ -160,7 +182,7 @@ world.afterEvents.entityHurt.subscribe(
       // Can't be affected.
     }
   },
-  { entityTypes: [PNEUMODESMUS] },
+  { entityTypes: [PNEUMODESMUS, PHACOPS] },
 );
 
 // ------------------------------------------------------------- Cephalaspis

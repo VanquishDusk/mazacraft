@@ -304,7 +304,7 @@ export function surfaceAt(x, z, h, biome, steep) {
       return patch > 0.66 ? "minecraft:gravel" : patch < 0.24 ? "minecraft:red_sand" : "minecraft:coarse_dirt";
     default:
       if (steep >= 4) return strata(x, h, z);
-      if (patch > 0.64) return "minecraft:moss_block";
+      if (patch > 0.8) return "minecraft:moss_block";
       return r < 0.5 ? "minecraft:coarse_dirt" : r < 0.88 ? "minecraft:dirt" : "minecraft:dirt_with_roots";
   }
 }
@@ -362,49 +362,77 @@ function buildColumn(dim, x, z, h, biome, steep, baseTop) {
 
 // ------------------------------------------------------------ decoration
 const PROTO = "mazacraft:prototaxites";
-const CAP = "mazacraft:prototaxites_cap";
+const TRUNK = "mazacraft:prototaxites_trunk";
+const TIP = "mazacraft:prototaxites_tip";
+const SIDE = "mazacraft:prototaxites_side";
 
-// One Prototaxites: "small" (2-6 tall), "large" (7-10, with a flared foot) or
-// "giant" (11-16: a thick, rounded lower trunk on a wide foot).
-// `ground(dx, dz)` gives the ground height next to it, so the foot reaches
-// down to the soil on a slope.
+// Prototaxites: a smooth, round trunk, broad and a little flared at the
+// foot, tapering gently all the way up to a rounded tip. Built from a core
+// of full blocks with side slices round it where it is wider than a block,
+// and narrower trunk pieces where it is thinner. Sizes, in block pixels:
+//   [height range, base width, top width]
+export const PROTO_KINDS = {
+  nub: [1, 3, 14, 10],
+  small: [4, 7, 16, 11],
+  large: [8, 13, 26, 13],
+  giant: [14, 22, 34, 14],
+};
+
+/** How wide the trunk is (pixels) at each level, from the ground up. */
+export function protoProfile(kind, h) {
+  const [, , base, top] = PROTO_KINDS[kind];
+  const out = [];
+  for (let y = 0; y < h; y++) {
+    const t = h > 1 ? y / (h - 1) : 0;
+    let w = top + (base - top) * Math.pow(1 - t, 1.25);
+    if (y === 0) w += h > 3 ? 8 : 2; // the flared foot
+    else if (y === 1 && h > 6) w += 3;
+    out.push(w);
+  }
+  return out;
+}
+
+/** A width (pixels) as one of the shapes: a full-block core with side slices, or a trunk piece. */
+export function protoLevel(w) {
+  if (w >= 36) return { side: 12 };
+  if (w >= 28) return { side: 8 };
+  if (w >= 20) return { side: 4 };
+  if (w >= 15) return { core: true };
+  if (w >= 13) return { trunk: 14 };
+  if (w >= 11) return { trunk: 12 };
+  if (w >= 9) return { trunk: 10 };
+  return { trunk: 8 };
+}
+
+const SIDES = [[0, -1, "south"], [0, 1, "north"], [1, 0, "west"], [-1, 0, "east"]];
+
 function prototaxites(dim, x, z, s, kind, salt, ground) {
-  const up = (dx, dz, y0, y1) => {
-    const g = ground(dx, dz);
-    fill(dim, x + dx, Math.min(g + 1, y0), y1, z + dz, PROTO);
-  };
-  if (kind === "small") {
-    const h = 2 + Math.floor(hash(x, z, salt) * 5);
-    fill(dim, x, s + 1, s + h, z, PROTO);
-    dim.setBlockType({ x, y: s + h + 1, z }, CAP);
-    return;
-  }
-  if (kind === "large") {
-    const h = 7 + Math.floor(hash(x, z, salt) * 4);
-    fill(dim, x, s + 1, s + h, z, PROTO);
-    dim.setBlockType({ x, y: s + h + 1, z }, CAP);
-    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      up(dx, dz, s + 1, s + 1);
-      dim.setBlockType({ x: x + dx, y: s + 2, z: z + dz }, CAP);
+  const [lo, hi] = PROTO_KINDS[kind];
+  const h = lo + Math.floor(hash(x, z, salt) * (hi - lo + 1));
+  const prof = protoProfile(kind, h);
+  let topWidth = 16;
+  for (let i = 0; i < h; i++) {
+    const y = s + 1 + i;
+    const lvl = protoLevel(prof[i]);
+    if (lvl.trunk) {
+      dim.setBlockPermutation({ x, y, z }, perm(TRUNK, { "mazacraft:width": lvl.trunk }));
+      topWidth = lvl.trunk;
+      continue;
     }
-    return;
+    dim.setBlockType({ x, y, z }, PROTO);
+    topWidth = 16;
+    if (!lvl.side) continue;
+    for (const [dx, dz, toward] of SIDES) {
+      if (i === 0) {
+        // The foot sits on the ground even where the ground dips.
+        const g = ground(dx, dz);
+        if (g + 1 < y) fill(dim, x + dx, g + 1, y - 1, z + dz, PROTO);
+      }
+      dim.setBlockPermutation({ x: x + dx, y, z: z + dz },
+        perm(SIDE, { "mazacraft:depth": lvl.side, "mazacraft:toward": toward }));
+    }
   }
-  const h = 11 + Math.floor(hash(x, z, salt) * 6);
-  const lower = Math.floor(h * 0.55);
-  fill(dim, x, s + 1, s + h, z, PROTO);
-  dim.setBlockType({ x, y: s + h + 1, z }, CAP);
-  for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    up(dx, dz, s + 1, s + lower);
-    dim.setBlockType({ x: x + dx, y: s + lower + 1, z: z + dz }, CAP);
-  }
-  for (const [dx, dz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-    up(dx, dz, s + 1, s + 2);
-    dim.setBlockType({ x: x + dx, y: s + 3, z: z + dz }, CAP);
-  }
-  for (const [dx, dz] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) {
-    up(dx, dz, s + 1, s + 1);
-    dim.setBlockType({ x: x + dx, y: s + 2, z: z + dz }, CAP);
-  }
+  dim.setBlockPermutation({ x, y: s + h + 1, z }, perm(TIP, { "mazacraft:width": topWidth }));
 }
 
 const SOIL = new Set([
@@ -412,34 +440,45 @@ const SOIL = new Set([
   "minecraft:red_sand", "minecraft:sand", "minecraft:gravel", "minecraft:clay",
 ]);
 
-// Ground plants, one column at a time. Plant cover comes in patches.
+// Ground plants, one column at a time. On the plains they stand thick, a
+// carpet of green stems with red-orange spore tips, thinning out in patches
+// where the bare red-brown soil shows; Psilophyton stands two blocks tall.
+const PSILO = "mazacraft:psilophyton";
+const PSILO_TOP = "mazacraft:psilophyton_top";
+
 function plantFor(x, z, biome, top) {
   if (!SOIL.has(top)) return undefined;
   const p = hash(x, z, 300);
   const d = Math.min(1, Math.max(0, fbm(x, z, 26, 301, 2) * 1.5 - 0.25));
+  const q = hash(x, z, 302);
   if (biome === BIOMES.PLAINS) {
     if (top === "minecraft:gravel") return undefined;
-    if (p < 0.62 * d) return "mazacraft:cooksonia";
-    if (p < 0.62 * d + 0.06) return "mazacraft:rhynia";
-    if (p < 0.62 * d + 0.08) return "mazacraft:asteroxylon";
-    return undefined;
+    if (p > 0.92 * (0.45 + 0.55 * d)) return undefined;
+    if (q < 0.4) return "mazacraft:cooksonia";
+    if (q < 0.6) return PSILO;
+    if (q < 0.78) return "mazacraft:zosterophyllum";
+    if (q < 0.9) return "mazacraft:rhynia";
+    return "mazacraft:asteroxylon";
   }
   if (biome === BIOMES.MARSH) {
-    if (p < 0.32 * (0.4 + d)) return "mazacraft:rhynia";
-    if (p < 0.55 * (0.4 + d)) return "mazacraft:asteroxylon";
-    if (p < 0.62 * (0.4 + d)) return "mazacraft:cooksonia";
-    if (top === "minecraft:moss_block" && p < 0.8) return "minecraft:moss_carpet";
+    if (p < 0.75 * (0.4 + d)) {
+      if (q < 0.35) return "mazacraft:rhynia";
+      if (q < 0.6) return "mazacraft:asteroxylon";
+      if (q < 0.8) return "mazacraft:zosterophyllum";
+      if (q < 0.9) return PSILO;
+      return "mazacraft:cooksonia";
+    }
+    if (top === "minecraft:moss_block" && p < 0.85) return "minecraft:moss_carpet";
     return undefined;
   }
   if (biome === BIOMES.UPLANDS) {
-    if (top === "minecraft:coarse_dirt" && p < 0.18 * d) return "mazacraft:cooksonia";
+    if (top === "minecraft:coarse_dirt" && p < 0.3 * d) return q < 0.6 ? "mazacraft:cooksonia" : "mazacraft:zosterophyllum";
     return undefined;
   }
-  if (biome === BIOMES.SHORE && top !== "minecraft:gravel" && p < 0.03) return "mazacraft:cooksonia";
+  if (biome === BIOMES.SHORE && top !== "minecraft:gravel" && p < 0.05) return "mazacraft:zosterophyllum";
   return undefined;
 }
 
-// Prototaxites tries per chunk, by biome; plains groves come and go.
 function protoTries(biome, x, z) {
   if (biome === BIOMES.PLAINS) return 1.1 + 6 * smoothstep(0.42, 0.72, fbm(x, z, 240, 230, 2));
   if (biome === BIOMES.MARSH) return 1;
@@ -617,8 +656,10 @@ function* generateChunk(dim, cx, cz) {
       const lx = 3 + Math.floor(hash(cx, cz, 40 + i) * 10);
       const lz = 3 + Math.floor(hash(cx, cz, 50 + i) * 10);
       const r = hash(cx, cz, 60 + i);
-      const kind = centre === BIOMES.UPLANDS ? "small" : r < 0.08 ? "giant" : r < 0.38 ? "large" : "small";
-      const reach = kind === "giant" ? 3 : kind === "large" ? 2 : 1;
+      const kind = centre === BIOMES.UPLANDS
+        ? (r < 0.5 ? "nub" : "small")
+        : r < 0.18 ? "giant" : r < 0.46 ? "large" : r < 0.8 ? "small" : "nub";
+      const reach = kind === "giant" || kind === "large" ? 2 : 1;
       if (!dryLand(lx, lz) || steeps[at(lx, lz)] > 1 || !free(lx, lz, reach)) continue;
       claim(lx, lz, reach);
       const s = heights[at(lx, lz)];
@@ -643,7 +684,9 @@ function* generateChunk(dim, cx, cz) {
         const i = at(lx, lz);
         if (used.has(i) || !dryLand(lx, lz)) continue;
         const plant = plantFor(x0 + lx, z0 + lz, biomes[i], tops[i]);
-        if (plant) dim.setBlockType({ x: x0 + lx, y: heights[i] + 1, z: z0 + lz }, plant);
+        if (!plant) continue;
+        dim.setBlockType({ x: x0 + lx, y: heights[i] + 1, z: z0 + lz }, plant);
+        if (plant === PSILO) dim.setBlockType({ x: x0 + lx, y: heights[i] + 2, z: z0 + lz }, PSILO_TOP);
       }
     }
     dim.setBlockType(markerLocation(dim, cx, cz), "minecraft:bedrock");

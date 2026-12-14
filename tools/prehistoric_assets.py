@@ -42,20 +42,29 @@ PROTO = (150, 138, 118)
 
 
 def proto_side(seed=3):
+    """Smooth, faintly streaked grey-tan, mottled with olive and brown, like
+    the trunks in reconstructions of a Prototaxites grove."""
     rng = random.Random(seed)
-    col_tone = [0.9 + 0.2 * rng.random() for _ in range(16)]
+    blot = [[0.0] * 16 for _ in range(16)]
+    for _ in range(7):  # soft blotches (wrapping, so the bark tiles)
+        cx, cy, r, k = rng.random() * 16, rng.random() * 16, 2 + rng.random() * 3, rng.choice((-1, 1)) * (0.5 + 0.5 * rng.random())
+        for y in range(16):
+            for x in range(16):
+                dx = min(abs(x - cx), 16 - abs(x - cx))
+                dy = min(abs(y - cy), 16 - abs(y - cy))
+                blot[y][x] += k * max(0.0, 1 - math.hypot(dx, dy) / r)
+    streak = [0.96 + 0.08 * rng.random() for _ in range(16)]
+    olive = (128, 128, 100)
+    brown = (138, 118, 92)
     rows = []
     for y in range(16):
         row = []
         for x in range(16):
-            k = col_tone[x] * (0.93 + 0.14 * rng.random())
-            if x % 3 == 0:
-                k *= 0.88  # the grooves between fibre bundles
-            c = shade(PROTO, k)
-            if rng.random() < 0.05:
-                c = shade((112, 104, 86), 0.95 + 0.1 * rng.random())  # darker flecks
-            if rng.random() < 0.025:
-                c = shade((176, 166, 146), 1.0)  # pale flecks
+            b = blot[y][x]
+            c = mix(PROTO, olive if b < 0 else brown, min(1.0, abs(b)) * 0.55)
+            c = shade(c, streak[x] * (0.96 + 0.07 * rng.random()))
+            if rng.random() < 0.03:
+                c = shade(c, 0.86)
             row.append(c + (255,))
         rows.append(row)
     return rows
@@ -171,6 +180,70 @@ def asteroxylon():
         for dx, dy in ((0, 0), (1, 0), (1, 1)):
             if 0 <= tx + dx < 16 and 0 <= ty + dy < 16:
                 px[ty + dy][tx + dx] = leaf_light + (255,)
+    return px
+
+
+RED_TIP = (184, 70, 34)
+RED_TIP_DARK = (128, 46, 26)
+PSILO_STEMS = (2, 6, 10, 13)  # where the stems cross from the lower block into the upper
+
+
+def psilophyton():
+    """The lower half of a Psilophyton: tall bare stems, a few side branches."""
+    px = blank()
+    rng = random.Random(31)
+    for i, x in enumerate(PSILO_STEMS):
+        base = x + rng.choice((-1, 0, 1))
+        col = STEM if i % 2 == 0 else STEM_PALE
+        _line(px, base, 15, x, 0, col)
+        if rng.random() < 0.7:
+            y = 4 + rng.randrange(6)
+            d = rng.choice((-1, 1))
+            _line(px, x, y, x + 2 * d, y - 3, STEM_DARK)
+    return px
+
+
+def psilophyton_top():
+    """The upper half: the stems fork and fork again, and every tip droops
+    with a pair of spindle-shaped red-orange spore cases."""
+    px = blank()
+    rng = random.Random(37)
+
+    def branch(x, y, length, angle, depth):
+        x1 = x + math.sin(angle) * length
+        y1 = y - math.cos(angle) * length
+        _line(px, round(x), round(y), round(x1), round(y1), STEM if depth % 2 else STEM_PALE)
+        if depth == 0 or y1 < 3:
+            tx, ty = round(x1), round(y1)
+            for dx, dy, c in ((0, 0, RED_TIP), (0, 1, RED_TIP_DARK)):
+                if 0 <= tx + dx < 16 and 0 <= ty + dy < 16:
+                    px[ty + dy][tx + dx] = c + (255,)
+            return
+        spread = 0.32 + 0.2 * rng.random()
+        branch(x1, y1, length * 0.7, angle - spread, depth - 1)
+        branch(x1, y1, length * 0.7, angle + spread, depth - 1)
+
+    for x in PSILO_STEMS:
+        branch(x, 16, 6 + rng.random() * 2, (rng.random() - 0.5) * 0.25, 2)
+    return px
+
+
+def zosterophyllum():
+    """A dense tuft of upright leafless stems, the upper part of each lined
+    with little round yellow-orange spore cases on short stalks."""
+    px = blank()
+    rng = random.Random(41)
+    for bx in (2, 4, 6, 8, 9, 11, 13):
+        h = 9 + rng.randrange(6)
+        lean = rng.choice((-1, 0, 0, 1))
+        top_x = bx + lean
+        _line(px, bx, 15, top_x, 15 - h, STEM if rng.random() < 0.6 else STEM_DARK)
+        for k in range(3):
+            y = 15 - h + 1 + 2 * k
+            side = 1 if (k + bx) % 2 else -1
+            x = round(bx + lean * (15 - y) / h) + side
+            if 0 <= x < 16 and 0 <= y < 16:
+                px[y][x] = ((214, 150, 52) if k else (196, 120, 40)) + (255,)
     return px
 
 
@@ -305,6 +378,134 @@ def cap_geometry():
     }
 
 
+# The rounded, tapering trunk of a Prototaxites is built from three shapes
+# around (and above) a core of full blocks: slices on its four sides for the
+# broad base, narrower round-ish trunk pieces for the upper part, and a
+# rounded tip. One geometry per shape; block states pick which bone shows.
+TRUNK_WIDTHS = [8, 10, 12, 14]
+TIP_WIDTHS = [8, 10, 12, 14, 16]
+SIDE_DEPTHS = [4, 8, 12]
+TOWARD = ["north", "east", "south", "west"]
+
+
+def _cube(x0, y0, z0, x1, y1, z1):
+    """A box in block pixels (-8..8 across, 0..16 up), textured as the same
+    slice of a whole block, so the bark runs on across the pieces."""
+    w, h, d = x1 - x0, y1 - y0, z1 - z0
+    v = 16 - y1
+    uv = {
+        "north": {"uv": [8 - x1, v], "uv_size": [w, h]},
+        "south": {"uv": [x0 + 8, v], "uv_size": [w, h]},
+        "east": {"uv": [8 - z1, v], "uv_size": [d, h]},
+        "west": {"uv": [z0 + 8, v], "uv_size": [d, h]},
+        "up": {"uv": [x0 + 8, z0 + 8], "uv_size": [w, d]},
+        "down": {"uv": [x0 + 8, z0 + 8], "uv_size": [w, d]},
+    }
+    return {"origin": [x0, y0, z0], "size": [w, h, d], "uv": uv}
+
+
+def _geo(identifier, bones):
+    return {"format_version": "1.21.0", "minecraft:geometry": [{
+        "description": {"identifier": identifier, "texture_width": 16, "texture_height": 16},
+        "bones": [{"name": n, "pivot": [0, 0, 0], "cubes": c} for n, c in bones]}]}
+
+
+def tip_layers(w):
+    """A rounded, slightly pointed top for a trunk w pixels across."""
+    k = max(0.7, w / 16) * 1.25
+    out, y = [], 0.0
+    for shrink, h in ((0, 5), (2, 3), (4.5, 2.5), (7.5, 2), (10, 1.5)):
+        lw = w - shrink * w / 16 * 1.0
+        if lw < 2:
+            break
+        out.append((lw, y, y + h * k))
+        y += h * k
+    return out
+
+
+def trunk_geometry():
+    return _geo("geometry.mazacraft.prototaxites_trunk",
+                [(f"w{w}", [_cube(-w / 2, 0, -w / 2, w / 2, 16, w / 2)]) for w in TRUNK_WIDTHS])
+
+
+def tip_geometry():
+    bones = []
+    for w in TIP_WIDTHS:
+        bones.append((f"w{w}", [_cube(-lw / 2, y0, -lw / 2, lw / 2, y1, lw / 2) for lw, y0, y1 in tip_layers(w)]))
+    return _geo("geometry.mazacraft.prototaxites_tip", bones)
+
+
+def side_box(depth, toward):
+    """The box for a side slice: against the edge of the block facing the core."""
+    if toward == "north":
+        return (-8, 0, -8, 8, 16, -8 + depth)
+    if toward == "south":
+        return (-8, 0, 8 - depth, 8, 16, 8)
+    if toward == "west":
+        return (-8, 0, -8, -8 + depth, 16, 8)
+    return (8 - depth, 0, -8, 8, 16, 8)
+
+
+def side_geometry():
+    return _geo("geometry.mazacraft.prototaxites_side",
+                [(f"d{d}_{t}", [_cube(*side_box(d, t))]) for d in SIDE_DEPTHS for t in TOWARD])
+
+
+PROTO_MATS = {
+    "*": {"texture": "mazacraft_prototaxites_side", "render_method": "opaque"},
+    "up": {"texture": "mazacraft_prototaxites_top", "render_method": "opaque"},
+    "down": {"texture": "mazacraft_prototaxites_top", "render_method": "opaque"},
+}
+
+
+def _proto_part(identifier, geometry, vis, states, perms):
+    return _block(identifier, {
+        "minecraft:geometry": {"identifier": geometry, "bone_visibility": vis},
+        "minecraft:material_instances": PROTO_MATS,
+        "minecraft:light_dampening": 0,
+        "minecraft:destructible_by_mining": {"seconds_to_destroy": 2.0},
+        "minecraft:destructible_by_explosion": {"explosion_resistance": 2},
+        "minecraft:flammable": {"catch_chance_modifier": 5, "destroy_chance_modifier": 5},
+        "minecraft:loot": "loot_tables/blocks/mazacraft/prototaxites.json",
+        "minecraft:map_color": "#968A76",
+    }, states=states, permutations=perms, category="none")
+
+
+def trunk_block():
+    q = lambda w: f"q.block_state('mazacraft:width') == {w}"
+    perms = [{"condition": q(w), "components": {
+        "minecraft:collision_box": {"origin": [-w / 2, 0, -w / 2], "size": [w, 16, w]},
+        "minecraft:selection_box": {"origin": [-w / 2, 0, -w / 2], "size": [w, 16, w]}}} for w in TRUNK_WIDTHS]
+    return _proto_part("mazacraft:prototaxites_trunk", "geometry.mazacraft.prototaxites_trunk",
+                       {f"w{w}": q(w) for w in TRUNK_WIDTHS}, {"mazacraft:width": TRUNK_WIDTHS}, perms)
+
+
+def tip_block():
+    q = lambda w: f"q.block_state('mazacraft:width') == {w}"
+    perms = []
+    for w in TIP_WIDTHS:
+        top = min(16, round(tip_layers(w)[-1][2]))
+        perms.append({"condition": q(w), "components": {
+            "minecraft:collision_box": {"origin": [-w / 2, 0, -w / 2], "size": [w, max(4, top - 2), w]},
+            "minecraft:selection_box": {"origin": [-w / 2, 0, -w / 2], "size": [w, top, w]}}})
+    return _proto_part("mazacraft:prototaxites_tip", "geometry.mazacraft.prototaxites_tip",
+                       {f"w{w}": q(w) for w in TIP_WIDTHS}, {"mazacraft:width": TIP_WIDTHS}, perms)
+
+
+def side_block():
+    q = lambda d, t: f"q.block_state('mazacraft:depth') == {d} && q.block_state('mazacraft:toward') == '{t}'"
+    perms = []
+    for d in SIDE_DEPTHS:
+        for t in TOWARD:
+            x0, y0, z0, x1, y1, z1 = side_box(d, t)
+            box = {"origin": [x0, y0, z0], "size": [x1 - x0, y1 - y0, z1 - z0]}
+            perms.append({"condition": q(d, t), "components": {"minecraft:collision_box": box,
+                                                               "minecraft:selection_box": box}})
+    return _proto_part("mazacraft:prototaxites_side", "geometry.mazacraft.prototaxites_side",
+                       {f"d{d}_{t}": q(d, t) for d in SIDE_DEPTHS for t in TOWARD},
+                       {"mazacraft:depth": SIDE_DEPTHS, "mazacraft:toward": TOWARD}, perms)
+
+
 PLANT_FLOORS = [
     "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:dirt_with_roots", "minecraft:grass_block", "minecraft:podzol",
     "minecraft:moss_block", "minecraft:mud", "minecraft:muddy_mangrove_roots", "minecraft:farmland", "minecraft:clay",
@@ -328,7 +529,18 @@ def plant_block(name, color):
     }, category="nature")
 
 
-PLANTS = {"cooksonia": "#6E8E3A", "rhynia": "#7C9C46", "asteroxylon": "#3E6A2C"}
+PLANTS = {"cooksonia": "#6E8E3A", "rhynia": "#7C9C46", "asteroxylon": "#3E6A2C", "zosterophyllum": "#7A8C3A",
+          "psilophyton": "#5E8434"}
+
+
+def psilophyton_top_block():
+    """The upper half of a Psilophyton: only stays on top of a lower half."""
+    b = plant_block("psilophyton_top", "#8C6A34")
+    c = b["minecraft:block"]["components"]
+    c["minecraft:placement_filter"] = {"conditions": [{"allowed_faces": ["up"], "block_filter": ["mazacraft:psilophyton"]}]}
+    c["minecraft:loot"] = "loot_tables/empty.json"
+    b["minecraft:block"]["description"]["menu_category"] = {"category": "none"}
+    return b
 
 
 # ------------------------------------------------------------- fog, fx
@@ -372,6 +584,36 @@ def spores():
     }
 
 
+def mist():
+    """Low mist lying over the plains and marshes, drifting slowly."""
+    return {
+        "format_version": "1.10.0",
+        "particle_effect": {
+            "description": {"identifier": "mazacraft:ground_mist",
+                            "basic_render_parameters": {"material": "particles_blend",
+                                                        "texture": "textures/particle/campfire_smoke"}},
+            "components": {
+                "minecraft:emitter_rate_instant": {"num_particles": 3},
+                "minecraft:emitter_lifetime_once": {"active_time": 0.05},
+                "minecraft:emitter_shape_disc": {"radius": 2.5, "direction": "outwards"},
+                "minecraft:particle_lifetime_expression": {"max_lifetime": "9 + variable.particle_random_1 * 5"},
+                "minecraft:particle_initial_speed": 0.12,
+                "minecraft:particle_motion_dynamic": {"linear_acceleration": [0.02, 0.004, 0.012],
+                                                      "linear_drag_coefficient": 0.3},
+                "minecraft:particle_appearance_billboard": {
+                    "size": ["2.2 + variable.particle_random_2 * 2", "1.2 + variable.particle_random_2 * 1.2"],
+                    "facing_camera_mode": "lookat_y",
+                    "uv": {"texture_height": 12, "uv": [0, "math.floor(variable.particle_random_3 * 12)"],
+                           "uv_size": [1, 1]}},
+                "minecraft:particle_appearance_tinting": {"color": [
+                    0.93, 0.88, 0.9,
+                    "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.32"]},
+                "minecraft:particle_appearance_lighting": {},
+            },
+        },
+    }
+
+
 def steam():
     """Steam rising off a hot spring."""
     return {
@@ -406,6 +648,12 @@ NAMES = {
     "tile.mazacraft:cooksonia.name": "Cooksonia",
     "tile.mazacraft:rhynia.name": "Rhynia",
     "tile.mazacraft:asteroxylon.name": "Asteroxylon",
+    "tile.mazacraft:prototaxites_trunk.name": "Prototaxites",
+    "tile.mazacraft:prototaxites_tip.name": "Prototaxites",
+    "tile.mazacraft:prototaxites_side.name": "Prototaxites",
+    "tile.mazacraft:psilophyton.name": "Psilophyton",
+    "tile.mazacraft:psilophyton_top.name": "Psilophyton",
+    "tile.mazacraft:zosterophyllum.name": "Zosterophyllum",
 }
 
 SOUNDS = {
@@ -414,6 +662,12 @@ SOUNDS = {
     "mazacraft:cooksonia": {"sound": "grass"},
     "mazacraft:rhynia": {"sound": "grass"},
     "mazacraft:asteroxylon": {"sound": "grass"},
+    "mazacraft:prototaxites_trunk": {"sound": "stem"},
+    "mazacraft:prototaxites_tip": {"sound": "stem"},
+    "mazacraft:prototaxites_side": {"sound": "stem"},
+    "mazacraft:psilophyton": {"sound": "grass"},
+    "mazacraft:psilophyton_top": {"sound": "grass"},
+    "mazacraft:zosterophyllum": {"sound": "grass"},
     "mazacraft:fossil_portal": {"sound": "glass"},
 }
 
@@ -435,6 +689,9 @@ def write_all(BP, RP, png):
         "mazacraft_cooksonia": cooksonia(),
         "mazacraft_rhynia": rhynia(),
         "mazacraft_asteroxylon": asteroxylon(),
+        "mazacraft_psilophyton": psilophyton(),
+        "mazacraft_psilophyton_top": psilophyton_top(),
+        "mazacraft_zosterophyllum": zosterophyllum(),
     }
     terrain = json.loads((RP / TERRAIN).read_text())
     for name, rows in textures.items():
@@ -456,7 +713,14 @@ def write_all(BP, RP, png):
     dump(BP, "blocks/prototaxites_cap.block.json", prototaxites_cap_block())
     for name, color in PLANTS.items():
         dump(BP, f"blocks/{name}.block.json", plant_block(name, color))
+    dump(BP, "blocks/psilophyton_top.block.json", psilophyton_top_block())
+    dump(BP, "blocks/prototaxites_trunk.block.json", trunk_block())
+    dump(BP, "blocks/prototaxites_tip.block.json", tip_block())
+    dump(BP, "blocks/prototaxites_side.block.json", side_block())
     dump(RP, "models/blocks/prototaxites_cap.geo.json", cap_geometry())
+    dump(RP, "models/blocks/prototaxites_trunk.geo.json", trunk_geometry())
+    dump(RP, "models/blocks/prototaxites_tip.geo.json", tip_geometry())
+    dump(RP, "models/blocks/prototaxites_side.geo.json", side_geometry())
     dump(BP, "loot_tables/blocks/mazacraft/prototaxites.json", {"pools": [{"rolls": 1, "entries": [
         {"type": "item", "name": "mazacraft:prototaxites", "weight": 1}]}]})
 
@@ -468,6 +732,7 @@ def write_all(BP, RP, png):
     dump(RP, "fogs/prehistoric_haze.json", fog())
     dump(RP, "particles/spore_drift.json", spores())
     dump(RP, "particles/spring_steam.json", steam())
+    dump(RP, "particles/ground_mist.json", mist())
 
     lang = RP / "texts/en_US.lang"
     lines = [l for l in lang.read_text().splitlines() if l.split("=")[0] not in NAMES]

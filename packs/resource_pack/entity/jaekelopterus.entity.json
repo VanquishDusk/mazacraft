@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mazacraft:jaekelopterus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mazacraft/jaekelopterus"
+      },
+      "geometry": {
+        "default": "geometry.mazacraft.jaekelopterus"
+      },
+      "animations": {
+        "swim": "animation.mazacraft.jaekelopterus.swim",
+        "open": "animation.mazacraft.jaekelopterus.open",
+        "snap": "animation.mazacraft.jaekelopterus.snap",
+        "pose": "controller.animation.mazacraft.jaekelopterus.pose"
+      },
+      "scripts": {
+        "animate": [
+          "pose"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#7C402A",
+        "overlay_color": "#BA7C54"
+      }
+    }
+  }
+}

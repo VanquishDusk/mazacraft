@@ -73,6 +73,9 @@
     },
     "mazacraft_cephalaspis_bucket": {
       "textures": "textures/items/mazacraft_cephalaspis_bucket"
+    },
+    "mazacraft_phacops_bucket": {
+      "textures": "textures/items/mazacraft_phacops_bucket"
     }
   }
 }

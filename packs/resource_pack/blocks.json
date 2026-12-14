@@ -21,5 +21,23 @@
   },
   "mazacraft:fossil_portal": {
     "sound": "glass"
+  },
+  "mazacraft:prototaxites_trunk": {
+    "sound": "stem"
+  },
+  "mazacraft:prototaxites_tip": {
+    "sound": "stem"
+  },
+  "mazacraft:prototaxites_side": {
+    "sound": "stem"
+  },
+  "mazacraft:psilophyton": {
+    "sound": "grass"
+  },
+  "mazacraft:psilophyton_top": {
+    "sound": "grass"
+  },
+  "mazacraft:zosterophyllum": {
+    "sound": "grass"
   }
 }
