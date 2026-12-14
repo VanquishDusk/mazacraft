@@ -1,5 +1,14 @@
 # Changelog
 
+## V28
+- **No music in the Prehistoric:** only the eerie ambience plays there.
+  - The biome asks for no music and sets the music volume to zero.
+  - In case the game plays a track anyway, every vanilla music track is cut every
+    3 seconds for players in the dimension.
+  - Jukebox discs still play.
+- **Fossil Portal:** the portal and its frame are now destroyed 20 seconds after you
+  arrive (was 10).
+
 ## V27
 - **Fossil Portal:** 10 seconds after you arrive in the Prehistoric, the whole portal is
   destroyed, bone frame and all. You have to build a new frame and light it to get home.

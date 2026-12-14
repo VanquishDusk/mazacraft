@@ -656,7 +656,7 @@ def client_biome():
             "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
             "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
             # No music (an empty definition); the eerie ambience is played by script.
-            "minecraft:biome_music": {"music_definition": ""},
+            "minecraft:biome_music": {"music_definition": "", "volume_multiplier": 0.0},
 
         }}}
 

@@ -8,7 +8,7 @@
 // The frame fills with shimmering portal blocks. Stand in them for a few
 // seconds to travel. The first trip builds a matching portal on the other
 // side, and the two stay linked for return trips. In the Prehistoric, the
-// portal you arrive through shatters after 10 seconds (V26).
+// portal you arrive through is destroyed, frame and all, after 20 seconds.
 //
 // No chat, title or action bar text is ever shown: travel is just a
 // coloured screen fade and portal sounds.
@@ -378,9 +378,9 @@ async function travel(player, portalBlock) {
   if (destDim.id === PREHISTORIC_ID) system.runTimeout(() => shatter(destDim, base, kind), SHATTER_AFTER);
 }
 
-// V26/V27: 10 seconds after you arrive in the Prehistoric, the portal you came
+// V26-V28: 20 seconds after you arrive in the Prehistoric, the portal you came
 // through shatters, frame and all: you have to build a new one to go home.
-const SHATTER_AFTER = 200;
+const SHATTER_AFTER = 400; // 20 seconds
 
 function shatter(dim, base, kind) {
   const todo = [base];

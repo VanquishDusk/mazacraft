@@ -12,6 +12,32 @@ const ADDITION = "ambient.mazacraft.prehistoric.additions";
 const EVERY = 20; // ticks between checks
 const DRONE_TICKS = 56 * 20; // the drone is 60 s with 3 s fades: overlap them
 
+// No music in the Prehistoric, only the ambience (V28). The biome asks for no
+// music; in case the game plays some anyway, every vanilla track is cut for
+// players there every few seconds. (Jukebox discs are left alone.)
+const MUSIC = [
+  "music.game", "music.game.creative", "music.game.water", "music.game_and_wild_equal_chance",
+  "music.game_and_wild_favor_game", "music.game.nether", "music.game.end", "music.game.endboss", "music.game.credits",
+  ...["basalt_deltas", "crimson_forest", "warped_forest", "nether_wastes", "soulsand_valley", "deep_dark",
+    "dripstone_caves", "frozen_peaks", "grove", "jagged_peaks", "lush_caves", "meadow", "snowy_slopes",
+    "stony_peaks", "swamp_music"].map((b) => `music.game.${b}`),
+  ...["bamboo_jungle", "cherry_grove", "deep_dark", "desert", "dripstone_caves", "flower_forest", "forest",
+    "frozen_peaks", "grove", "jagged_peaks", "jungle", "jungle_edge", "lush_caves", "meadow", "mesa",
+    "old_growth_taiga", "snowy_slopes", "stony_peaks", "sulfur_caves", "swamp_music"].map((b) => `music.overworld.${b}`),
+];
+const HUSH_EVERY = 3; // checks (3 seconds)
+let checks = 0;
+
+function hush(p) {
+  for (const m of MUSIC) {
+    try {
+      p.runCommand(`stopsound @s ${m}`);
+    } catch (e) {
+      // Not playing.
+    }
+  }
+}
+
 const state = new Map(); // player id -> { drone, mood, add } (ticks when next due)
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a));
 
@@ -25,6 +51,7 @@ function play(p, id, volume) {
 
 system.runInterval(() => {
   const now = system.currentTick;
+  checks++;
   for (const p of world.getAllPlayers()) {
     let here;
     try {
@@ -46,6 +73,7 @@ system.runInterval(() => {
       }
       continue;
     }
+    if (!s || checks % HUSH_EVERY === 0) hush(p);
     if (!s) {
       s = { drone: now + 20, mood: now + rand(400, 900), add: now + rand(200, 500) };
       state.set(p.id, s);
