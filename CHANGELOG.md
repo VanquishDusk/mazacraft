@@ -1,5 +1,9 @@
 # Changelog
 
+## V19
+- **Fossil Portal:** now one plain, still, dark green. There's no swirl and no
+  animation.
+
 ## V18
 - **Fossil Portal:** the swirl inside is now black and deep moss green (it was amber,
   olive and mauve), with faint pale-green flecks drifting through it. Going through, the

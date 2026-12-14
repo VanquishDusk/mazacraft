@@ -248,32 +248,12 @@ def zosterophyllum():
 
 
 # --------------------------------------------------------- Fossil Portal
-def fossil_portal_png(png, size=16, frames=32):
-    """A slow swirl of near-black and deep moss green, like looking down a
-    well of deep time, with faint pale-green flecks drifting through it."""
-    rows = []
-    for f in range(frames):
-        t = f / frames
-        for y in range(size):
-            row = []
-            for x in range(size):
-                cx, cy = x - 7.5, y - 7.5
-                r = math.hypot(cx, cy)
-                ang = math.atan2(cy, cx) / (2 * math.pi)
-                swirl = (ang + r * 0.06 - t) % 1.0
-                band = 0.5 + 0.5 * math.sin(2 * math.pi * swirl * 2)
-                glow = max(0.0, math.sin(2 * math.pi * (swirl * 3 + r / 7))) ** 4
-                hue = 0.3 + 0.04 * band - 0.05 * glow       # moss green, a touch olive in the streaks
-                sat = 0.6 + 0.15 * math.sin(2 * math.pi * (swirl + t))
-                val = 0.05 + 0.3 * band ** 1.6 + 0.12 * glow  # mostly black, green bands
-                fleck = random.Random(x * 131 + y * 7 + f // 4).random()
-                if fleck > 0.965:
-                    sat, val = 0.35, 0.75
-                rr, gg, bb = colorsys.hsv_to_rgb(hue % 1.0, sat, val)
-                alpha = int(200 + 40 * band)
-                row.append((clamp(rr * 255), clamp(gg * 255), clamp(bb * 255), alpha))
-            rows.append(row)
-    return png(size, size * frames, rows)
+PORTAL_GREEN = (26, 70, 34, 225)   # one flat, dark moss green
+
+
+def fossil_portal_png(png, size=16):
+    """The portal's sheet: plain dark green, no swirl and no animation."""
+    return png(size, size, [[PORTAL_GREEN] * size for _ in range(size)])
 
 
 # ---------------------------------------------------------------- blocks
@@ -816,8 +796,7 @@ def write_all(BP, RP, png):
 
     flip = json.loads((RP / "textures/flipbook_textures.json").read_text())
     flip = [f for f in flip if f["atlas_tile"] != "mazacraft_fossil_portal"]
-    flip.append({"flipbook_texture": "textures/blocks/fossil_portal", "atlas_tile": "mazacraft_fossil_portal",
-                 "ticks_per_frame": 3, "blend_frames": True})
+    # V19: the portal is one still colour, so it has no flipbook any more.
     dump(RP, "textures/flipbook_textures.json", flip)
 
     dump(BP, "blocks/fossil_portal.block.json", portal_block())

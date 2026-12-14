@@ -65,11 +65,5 @@
     "flipbook_texture": "textures/blocks/mazacraft/pot_mystery_mush",
     "atlas_tile": "mazacraft_pot_mystery_mush",
     "ticks_per_frame": 5
-  },
-  {
-    "flipbook_texture": "textures/blocks/fossil_portal",
-    "atlas_tile": "mazacraft_fossil_portal",
-    "ticks_per_frame": 3,
-    "blend_frames": true
   }
 ]
