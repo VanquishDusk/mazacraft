@@ -405,6 +405,8 @@ export function protoLevel(w) {
 }
 
 const SIDES = [[0, -1, "south"], [0, 1, "north"], [1, 0, "west"], [-1, 0, "east"]];
+// Corner pieces on the diagonals round off the wider feet (V20).
+const CORNERS = [[1, -1, "south_west"], [-1, -1, "south_east"], [1, 1, "north_west"], [-1, 1, "north_east"]];
 
 function prototaxites(dim, x, z, s, kind, salt, ground) {
   const [lo, hi] = PROTO_KINDS[kind];
@@ -422,14 +424,16 @@ function prototaxites(dim, x, z, s, kind, salt, ground) {
     dim.setBlockType({ x, y, z }, PROTO);
     topWidth = 16;
     if (!lvl.side) continue;
-    for (const [dx, dz, toward] of SIDES) {
+    const pieces = lvl.side >= 8 ? [...SIDES, ...CORNERS] : SIDES;
+    for (const [dx, dz, toward] of pieces) {
+      const piece = perm(SIDE, { "mazacraft:depth": lvl.side, "mazacraft:toward": toward });
+      dim.setBlockPermutation({ x: x + dx, y, z: z + dz }, piece);
       if (i === 0) {
-        // The foot sits on the ground even where the ground dips.
+        // The foot reaches down to the ground even where the ground dips,
+        // in the same shape (not whole blocks sticking out under it).
         const g = ground(dx, dz);
-        if (g + 1 < y) fill(dim, x + dx, g + 1, y - 1, z + dz, PROTO);
+        for (let fy = g + 1; fy < y; fy++) dim.setBlockPermutation({ x: x + dx, y: fy, z: z + dz }, piece);
       }
-      dim.setBlockPermutation({ x: x + dx, y, z: z + dz },
-        perm(SIDE, { "mazacraft:depth": lvl.side, "mazacraft:toward": toward }));
     }
   }
   dim.setBlockPermutation({ x, y: s + h + 1, z }, perm(TIP, { "mazacraft:width": topWidth }));

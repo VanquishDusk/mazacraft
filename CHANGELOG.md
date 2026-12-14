@@ -1,5 +1,11 @@
 # Changelog
 
+## V20
+- **Prototaxites:** the wide feet at the base of the big trunks are now round. Before,
+  they were a plus shape with notched corners, and slices of the cut-trunk rings
+  showed on top. Now the corners are filled in, each foot piece follows a curve, the
+  tops are bark, and the foot runs down to the ground with no blocky gaps.
+
 ## V19
 - **Fossil Portal:** now one plain, still, dark green. There's no swirl and no
   animation.

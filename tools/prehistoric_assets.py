@@ -365,6 +365,10 @@ TRUNK_WIDTHS = [8, 10, 12, 14]
 TIP_WIDTHS = [8, 10, 12, 14, 16]
 SIDE_DEPTHS = [4, 8, 12]
 TOWARD = ["north", "east", "south", "west"]
+# V20: corner pieces fill the diagonals of a wide foot so it rounds off
+# instead of making a plus shape. The corner named is the one of the block
+# nearest the trunk.
+CORNERS = ["north_east", "south_east", "south_west", "north_west"]
 
 
 def _cube(x0, y0, z0, x1, y1, z1):
@@ -414,20 +418,46 @@ def tip_geometry():
     return _geo("geometry.mazacraft.prototaxites_tip", bones)
 
 
-def side_box(depth, toward):
-    """The box for a side slice: against the edge of the block facing the core."""
-    if toward == "north":
-        return (-8, 0, -8, 8, 16, -8 + depth)
-    if toward == "south":
-        return (-8, 0, 8 - depth, 8, 16, 8)
-    if toward == "west":
-        return (-8, 0, -8, -8 + depth, 16, 8)
-    return (8 - depth, 0, -8, 8, 16, 8)
+DIRS = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}
+
+
+def piece_boxes(depth, toward):
+    """The boxes for one piece of a wide foot: the part of a round foot of
+    radius 8 + depth (centred on the trunk, one block over `toward`) that
+    falls in this block, in 2-pixel steps, so the foot reads as round."""
+    tx = tz = 0
+    for part in toward.split("_"):
+        dx, dz = DIRS[part]
+        tx, tz = tx + dx, tz + dz
+    cx, cz = 16 * tx, 16 * tz     # the trunk's centre, in this block's pixels
+    r = 8 + depth
+    bands = []
+    for zb in range(-8, 8, 2):
+        dz = zb + 1 - cz
+        if abs(dz) >= r:
+            bands.append(None)
+            continue
+        half = math.sqrt(r * r - dz * dz)
+        x0 = max(-8, 2 * round((cx - half) / 2))
+        x1 = min(8, 2 * round((cx + half) / 2))
+        bands.append((x0, x1) if x1 > x0 else None)
+    boxes = []   # [x0, z0, x1, z1]; bands with the same x range merge
+    for i, band in enumerate(bands):
+        if band is None:
+            continue
+        zb = -8 + 2 * i
+        if boxes and boxes[-1][3] == zb and (boxes[-1][0], boxes[-1][2]) == band:
+            boxes[-1][3] = zb + 2
+        else:
+            boxes.append([band[0], zb, band[1], zb + 2])
+    boxes = [(x0, 0, z0, x1, 16, z1) for x0, z0, x1, z1 in boxes]
+    return boxes or [(-1, 0, -1, 1, 16, 1)]
 
 
 def side_geometry():
     return _geo("geometry.mazacraft.prototaxites_side",
-                [(f"d{d}_{t}", [_cube(*side_box(d, t))]) for d in SIDE_DEPTHS for t in TOWARD])
+                [(f"d{d}_{t}", [_cube(*b) for b in piece_boxes(d, t)])
+                 for d in SIDE_DEPTHS for t in TOWARD + CORNERS])
 
 
 PROTO_MATS = {
@@ -437,10 +467,15 @@ PROTO_MATS = {
 }
 
 
-def _proto_part(identifier, geometry, vis, states, perms):
+# The foot pieces are bark all over: their tops are the sloping shoulders of
+# the foot, not a cut end.
+BARK_MATS = {"*": {"texture": "mazacraft_prototaxites_side", "render_method": "opaque"}}
+
+
+def _proto_part(identifier, geometry, vis, states, perms, mats=PROTO_MATS):
     return _block(identifier, {
         "minecraft:geometry": {"identifier": geometry, "bone_visibility": vis},
-        "minecraft:material_instances": PROTO_MATS,
+        "minecraft:material_instances": mats,
         "minecraft:light_dampening": 0,
         "minecraft:destructible_by_mining": {"seconds_to_destroy": 2.0},
         "minecraft:destructible_by_explosion": {"explosion_resistance": 2},
@@ -475,14 +510,17 @@ def side_block():
     q = lambda d, t: f"q.block_state('mazacraft:depth') == {d} && q.block_state('mazacraft:toward') == '{t}'"
     perms = []
     for d in SIDE_DEPTHS:
-        for t in TOWARD:
-            x0, y0, z0, x1, y1, z1 = side_box(d, t)
-            box = {"origin": [x0, y0, z0], "size": [x1 - x0, y1 - y0, z1 - z0]}
+        for t in TOWARD + CORNERS:
+            bxs = piece_boxes(d, t)
+            x0, z0 = min(b[0] for b in bxs), min(b[2] for b in bxs)
+            x1, z1 = max(b[3] for b in bxs), max(b[5] for b in bxs)
+            box = {"origin": [x0, 0, z0], "size": [x1 - x0, 16, z1 - z0]}
             perms.append({"condition": q(d, t), "components": {"minecraft:collision_box": box,
                                                                "minecraft:selection_box": box}})
     return _proto_part("mazacraft:prototaxites_side", "geometry.mazacraft.prototaxites_side",
-                       {f"d{d}_{t}": q(d, t) for d in SIDE_DEPTHS for t in TOWARD},
-                       {"mazacraft:depth": SIDE_DEPTHS, "mazacraft:toward": TOWARD}, perms)
+                       {f"d{d}_{t}": q(d, t) for d in SIDE_DEPTHS for t in TOWARD + CORNERS},
+                       {"mazacraft:depth": SIDE_DEPTHS, "mazacraft:toward": TOWARD + CORNERS}, perms,
+                       mats=BARK_MATS)
 
 
 PLANT_FLOORS = [

@@ -16,7 +16,11 @@
           "north",
           "east",
           "south",
-          "west"
+          "west",
+          "north_east",
+          "south_east",
+          "south_west",
+          "north_west"
         ]
       }
     },
@@ -28,27 +32,31 @@
           "d4_east": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'east'",
           "d4_south": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'south'",
           "d4_west": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'west'",
+          "d4_north_east": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'north_east'",
+          "d4_south_east": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'south_east'",
+          "d4_south_west": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'south_west'",
+          "d4_north_west": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'north_west'",
           "d8_north": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north'",
           "d8_east": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'east'",
           "d8_south": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'south'",
           "d8_west": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'west'",
+          "d8_north_east": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north_east'",
+          "d8_south_east": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'south_east'",
+          "d8_south_west": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'south_west'",
+          "d8_north_west": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north_west'",
           "d12_north": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north'",
           "d12_east": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'east'",
           "d12_south": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'south'",
-          "d12_west": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'west'"
+          "d12_west": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'west'",
+          "d12_north_east": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north_east'",
+          "d12_south_east": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'south_east'",
+          "d12_south_west": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'south_west'",
+          "d12_north_west": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north_west'"
         }
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "mazacraft_prototaxites_side",
-          "render_method": "opaque"
-        },
-        "up": {
-          "texture": "mazacraft_prototaxites_top",
-          "render_method": "opaque"
-        },
-        "down": {
-          "texture": "mazacraft_prototaxites_top",
           "render_method": "opaque"
         }
       },
@@ -184,6 +192,122 @@
         }
       },
       {
+        "condition": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'north_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'south_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'south_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 4 && q.block_state('mazacraft:toward') == 'north_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -1,
+              0,
+              -1
+            ],
+            "size": [
+              2,
+              16,
+              2
+            ]
+          }
+        }
+      },
+      {
         "condition": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north'",
         "components": {
           "minecraft:collision_box": {
@@ -300,6 +424,122 @@
         }
       },
       {
+        "condition": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              2,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              2,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'south_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              2,
+              0,
+              2
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              2,
+              0,
+              2
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'south_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              2
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              2
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 8 && q.block_state('mazacraft:toward') == 'north_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              16,
+              6
+            ]
+          }
+        }
+      },
+      {
         "condition": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north'",
         "components": {
           "minecraft:collision_box": {
@@ -411,6 +651,122 @@
               12,
               16,
               16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -2,
+              0,
+              -8
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -2,
+              0,
+              -8
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'south_east'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -2,
+              0,
+              -2
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -2,
+              0,
+              -2
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'south_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -2
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -2
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('mazacraft:depth') == 12 && q.block_state('mazacraft:toward') == 'north_west'",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              10,
+              16,
+              10
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              10,
+              16,
+              10
             ]
           }
         }
