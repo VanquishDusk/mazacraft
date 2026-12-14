@@ -1,5 +1,25 @@
 # Changelog
 
+## V22
+- **Prehistoric sky, darker and moodier:**
+  - The sky is now a dusky plum-grey, and the horizon a misty lavender-grey haze.
+  - The vanilla white clouds are gone. Instead there's a wide layer of dark, streaky
+    sunset cloud: plum-grey where it's thick and pink-peach where it thins, with faint
+    peach wisps higher up.
+  - The clouds stay fixed to the world and drift slowly. Each player has a still model
+    parked high overhead that moves a whole cloud tile at a time, so it never shows a
+    seam.
+- **Dusky colours:**
+  - Grass and leaves are a muted olive.
+  - The Devonian plants' greens and their orange and red spore cases are toned down to
+    match.
+  - The low ground mist is a cool bluish white.
+- **Vibrant Visuals:**
+  - A much dimmer, softer sun (about a third of the old brightness) and less fill light.
+  - A darker plum sky.
+  - Colour grading with lower brightness and a little less saturation.
+  - A bluish-white ground haze.
+
 ## V21
 - **Devonian plants:** new, shaded textures. Stems are darker at the foot and lighter
   at the tips, and thicker low down with a shadow side. Spore cases are rounded, with a

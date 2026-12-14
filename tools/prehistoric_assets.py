@@ -88,10 +88,10 @@ def proto_top(seed=5):
 
 
 # ------------------------------------------------------------- plants
-STEM = (88, 128, 52)
+STEM = (84, 112, 56)
 STEM_DARK = (62, 96, 40)
-STEM_PALE = (124, 156, 70)
-SPORANGIUM = (196, 104, 40)
+STEM_PALE = (114, 136, 72)
+SPORANGIUM = (168, 86, 44)
 SPORANGIUM_DARK = (142, 70, 30)
 
 
@@ -211,7 +211,7 @@ def asteroxylon():
     return px
 
 
-RED_TIP = (184, 70, 34)
+RED_TIP = (160, 64, 38)
 RED_TIP_DARK = (128, 46, 26)
 PSILO_STEMS = (2, 6, 10, 13)  # where the stems cross from the lower block into the upper
 
@@ -269,7 +269,7 @@ def zosterophyllum():
             y = 15 - h + 1 + 3 * k
             side = 1 if (k + bx) % 2 else -2
             x = round(bx + lean * (15 - y) / h) + side
-            _pod(px, x, y, 2, 1, (214, 150, 52) if k else (196, 120, 40))
+            _pod(px, x, y, 2, 1, (190, 130, 56) if k else (172, 104, 44))
     return px
 
 
@@ -608,9 +608,11 @@ def psilophyton_top_block():
 # scattering and the colour grading.
 BIOME_ID = "mazacraft:devonian"
 LIGHT_ID = "mazacraft:prehistoric"
-SKY = "#C99CB4"          # pink-mauve overhead
-HORIZON = "#E2B2A0"      # peach at the horizon: the fog melts into it
+SKY = "#7C6880"          # dusky plum-grey overhead (V22: darker, like the picture)
+HORIZON = "#A9A0B4"      # misty blue-lavender grey at the horizon: the fog melts into it
 WATER = "#3E7A72"        # murky green-teal
+GRASS = "#6B7A48"        # dusky olive
+FOLIAGE = "#5C6E42"
 
 
 def dimension_def():
@@ -621,6 +623,9 @@ def dimension_def():
         "components": {
             "minecraft:generation": {"generator_type": "void"},
             "minecraft:default_biome": {"biome": BIOME_ID},
+            # The vanilla clouds go far below the ground, out of sight: the
+            # Prehistoric has its own darker ones (cloud_layer).
+            "minecraft:clouds": {"height": -512},
         }}}
 
 
@@ -642,6 +647,9 @@ def client_biome():
             "minecraft:sky_color": {"sky_color": SKY},
             "minecraft:fog_appearance": {"fog_identifier": "mazacraft:prehistoric_haze"},
             "minecraft:water_appearance": {"surface_color": WATER, "surface_opacity": 0.75},
+            # Muted, dusky olive grass and leaves rather than bright green.
+            "minecraft:grass_appearance": {"color": GRASS},
+            "minecraft:foliage_appearance": {"color": FOLIAGE},
             "minecraft:atmosphere_identifier": {"atmosphere_identifier": LIGHT_ID},
             "minecraft:lighting_identifier": {"lighting_identifier": LIGHT_ID},
             "minecraft:color_grading_identifier": {"color_grading_identifier": LIGHT_ID},
@@ -657,12 +665,12 @@ def atmosphere():
         "sun_mie_strength": 2.2,       # a big soft glow round the sun
         "moon_mie_strength": 0.4,
         "sun_glare_shape": 0.55,
-        "sky_zenith_color": {"0.0": [178, 140, 176], "0.2": [150, 108, 156], "0.25": [112, 76, 128],
-                             "0.3": [46, 30, 66], "0.5": [12, 8, 24], "0.7": [46, 30, 66],
-                             "0.75": [112, 76, 128], "0.8": [150, 108, 156], "1.0": [178, 140, 176]},
-        "sky_horizon_color": {"0.0": [236, 184, 160], "0.2": [244, 162, 120], "0.25": [240, 128, 92],
-                              "0.3": [96, 52, 64], "0.5": [22, 14, 30], "0.7": [96, 52, 64],
-                              "0.75": [240, 128, 92], "0.8": [244, 162, 120], "1.0": [236, 184, 160]},
+        "sky_zenith_color": {"0.0": [116, 96, 124], "0.2": [100, 78, 110], "0.25": [84, 60, 96],
+                             "0.3": [38, 26, 52], "0.5": [10, 7, 20], "0.7": [38, 26, 52],
+                             "0.75": [84, 60, 96], "0.8": [100, 78, 110], "1.0": [116, 96, 124]},
+        "sky_horizon_color": {"0.0": [196, 172, 186], "0.2": [214, 156, 150], "0.25": [212, 126, 110],
+                              "0.3": [84, 50, 64], "0.5": [20, 13, 28], "0.7": [84, 50, 64],
+                              "0.75": [212, 126, 110], "0.8": [214, 156, 150], "1.0": [196, 172, 186]},
     }}
 
 
@@ -672,16 +680,16 @@ def lighting():
         "directional_lights": {"orbital": {
             # A warm, low-feeling sun all day long, golden at noon and deep
             # orange as it sets; a lilac moon.
-            "sun": {"illuminance": {"0.0": 60000.0, "0.2": 18000.0, "0.25": 4000.0, "0.32": 200.0, "0.5": 1.0,
-                                    "0.68": 200.0, "0.75": 4000.0, "0.8": 18000.0, "1.0": 60000.0},
-                    "color": {"0.0": "#FFD2A8", "0.2": "#FFB07A", "0.25": "#FF8A58", "0.5": "#FF8A58",
-                              "0.75": "#FF8A58", "0.8": "#FFB07A", "1.0": "#FFD2A8"}},
+            "sun": {"illuminance": {"0.0": 20000.0, "0.2": 9000.0, "0.25": 2500.0, "0.32": 120.0, "0.5": 1.0,
+                                    "0.68": 120.0, "0.75": 2500.0, "0.8": 9000.0, "1.0": 20000.0},
+                    "color": {"0.0": "#F2C8B0", "0.2": "#F2A888", "0.25": "#E88A68", "0.5": "#E88A68",
+                              "0.75": "#E88A68", "0.8": "#F2A888", "1.0": "#F2C8B0"}},
             "moon": {"illuminance": 0.3, "color": "#C9B8FF"},
             "orbital_offset_degrees": 12.0,
         }},
         # Pink light from the hazy sky fills the shadows.
-        "ambient": {"color": "#F0B4B0", "illuminance": 0.6},
-        "sky": {"intensity": 0.85},
+        "ambient": {"color": "#B8A2BC", "illuminance": 0.4},
+        "sky": {"intensity": 0.6},
         "emissive": {"desaturation": 0.1},
     }}
 
@@ -690,9 +698,9 @@ def color_grading():
     return {"format_version": "1.21.90", "minecraft:color_grading_settings": {
         "description": {"identifier": LIGHT_ID},
         "color_grading": {
-            "midtones": {"contrast": [1.04, 1.04, 1.04], "gain": [1.0, 1.0, 1.0], "gamma": [2.2, 2.2, 2.2],
-                         "offset": [0.0, 0.0, 0.0], "saturation": [1.08, 1.06, 1.04]},
-            "temperature": {"enabled": True, "temperature": 5200, "type": "color_temperature"},
+            "midtones": {"contrast": [1.06, 1.06, 1.06], "gain": [0.84, 0.82, 0.86], "gamma": [2.2, 2.2, 2.2],
+                         "offset": [0.0, 0.0, 0.0], "saturation": [0.9, 0.9, 0.9]},
+            "temperature": {"enabled": True, "temperature": 5800, "type": "color_temperature"},
         }}}
 
 
@@ -702,9 +710,9 @@ def fog():
         "minecraft:fog_settings": {
             "description": {"identifier": "mazacraft:prehistoric_haze"},
             "distance": {
-                # Warm sunset haze: hills fade into the peach horizon.
-                "air": {"fog_start": 0.08, "fog_end": 0.8, "fog_color": HORIZON, "render_distance_type": "render"},
-                "weather": {"fog_start": 0.04, "fog_end": 0.55, "fog_color": "#B59AA0", "render_distance_type": "render"},
+                # Dusky haze: hills fade into a misty lavender-grey horizon.
+                "air": {"fog_start": 0.1, "fog_end": 0.75, "fog_color": HORIZON, "render_distance_type": "render"},
+                "weather": {"fog_start": 0.04, "fog_end": 0.55, "fog_color": "#8E8696", "render_distance_type": "render"},
                 "water": {"fog_start": 0, "fog_end": 30, "fog_color": "#3E6650", "render_distance_type": "fixed"},
             },
         },
@@ -720,8 +728,8 @@ def glow_fog():
         "minecraft:fog_settings": {
             "description": {"identifier": "mazacraft:prehistoric_glow"},
             "volumetric": {
-                "density": {"air": {"max_density": 0.08, "max_density_height": 63, "zero_density_height": 80}},
-                "media_coefficients": {"air": {"scattering": [0.05, 0.038, 0.034], "absorption": [0.0, 0.004, 0.008]}},
+                "density": {"air": {"max_density": 0.1, "max_density_height": 63, "zero_density_height": 80}},
+                "media_coefficients": {"air": {"scattering": [0.046, 0.048, 0.056], "absorption": [0.004, 0.004, 0.002]}},
             },
         },
     }
@@ -775,8 +783,8 @@ def mist():
                     "uv": {"texture_height": 12, "uv": [0, "math.floor(variable.particle_random_3 * 12)"],
                            "uv_size": [1, 1]}},
                 "minecraft:particle_appearance_tinting": {"color": [
-                    0.98, 0.86, 0.82,
-                    "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.34"]},
+                    0.84, 0.86, 0.92,
+                    "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.42"]},
                 "minecraft:particle_appearance_lighting": {},
             },
         },
@@ -841,6 +849,144 @@ SOUNDS = {
 }
 
 
+# ---------------------------------------------------------- clouds (V22)
+# Outside Vibrant Visuals the game won't let a dimension colour its own
+# clouds, so the Prehistoric hides the vanilla ones (dimension_def) and has
+# its own: a wide layer of dark, streaky sunset cloud (plum-grey cores, pink
+# where it thins), with a fainter layer of peach wisps above. It is a model
+# on one still entity per player, parked high over them and moved a whole
+# tile at a time, so the clouds stay fixed to the world and drift slowly.
+CLOUD_ID = "mazacraft:cloud_layer"
+CLOUD_TILE = 128         # blocks per texture tile (the texture repeats this often)
+CLOUD_TEX = 256          # texels per tile
+CLOUD_REACH = 4          # tiles each way from the middle
+CLOUD_GAP = 10           # blocks between the low and high layers
+
+
+def _periodic_noise(n, cells_x, cells_y, rng):
+    g = [[rng.random() for _ in range(cells_x)] for _ in range(cells_y)]
+    out = [[0.0] * n for _ in range(n)]
+    for y in range(n):
+        fy = y * cells_y / n
+        j0 = int(fy)
+        ty = fy - j0
+        ty = ty * ty * (3 - 2 * ty)
+        for x in range(n):
+            fx = x * cells_x / n
+            i0 = int(fx)
+            tx = fx - i0
+            tx = tx * tx * (3 - 2 * tx)
+            a, b = g[j0 % cells_y][i0 % cells_x], g[j0 % cells_y][(i0 + 1) % cells_x]
+            c, d = g[(j0 + 1) % cells_y][i0 % cells_x], g[(j0 + 1) % cells_y][(i0 + 1) % cells_x]
+            out[y][x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty
+    return out
+
+
+def _cloud_field(seed, stretch):
+    """Tileable cloud density 0..1, streaked along x (`stretch` times
+    finer across the streaks than along them)."""
+    rng = random.Random(seed)
+    n = CLOUD_TEX
+    total = [[0.0] * n for _ in range(n)]
+    amp, norm = 1.0, 0.0
+    for o in range(5):
+        cx = 3 << o
+        layer = _periodic_noise(n, cx, cx * stretch, rng)
+        for y in range(n):
+            row = total[y]
+            for x in range(n):
+                row[x] += layer[y][x] * amp
+        norm += amp
+        amp *= 0.55
+    return [[v / norm for v in row] for row in total]
+
+
+def _smooth(a, b, v):
+    t = max(0.0, min(1.0, (v - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def clouds_png():
+    """Two tiles, one above the other: the low dark layer, then the high wisps.
+    The model's underside is drawn in shade, so these are a little lighter
+    than they look in the sky."""
+    rows = []
+    low = _cloud_field(91, 4)
+    for row in low:
+        out = []
+        for v in row:
+            a = _smooth(0.30, 0.50, v)
+            thick = _smooth(0.38, 0.62, v)
+            col = mix((244, 152, 134), (66, 52, 80), thick)        # pink edges, dark plum-grey cores
+            out.append(col + (int(a * 245),))
+        rows.append(out)
+    high = _cloud_field(57, 6)
+    for row in high:
+        out = []
+        for v in row:
+            a = _smooth(0.50, 0.70, v)
+            col = mix((250, 190, 160), (196, 140, 150), _smooth(0.55, 0.8, v))
+            out.append(col + (int(a * 150),))
+        rows.append(out)
+    return rows
+
+
+def cloud_geometry():
+    s = CLOUD_TILE * 16
+    tiles = range(-CLOUD_REACH, CLOUD_REACH)
+
+    def layer(y, v):
+        return [{"origin": [i * s, y, j * s], "size": [s, 0, s],
+                 "uv": {"down": {"uv": [0, v], "uv_size": [CLOUD_TEX, CLOUD_TEX]}}} for i in tiles for j in tiles]
+
+    span = CLOUD_TILE * CLOUD_REACH * 2 + CLOUD_TILE
+    return {"format_version": "1.12.0", "minecraft:geometry": [{
+        "description": {"identifier": "geometry.mazacraft.cloud_layer", "texture_width": CLOUD_TEX,
+                        "texture_height": CLOUD_TEX * 2, "visible_bounds_width": span,
+                        "visible_bounds_height": CLOUD_GAP + 4, "visible_bounds_offset": [0, CLOUD_GAP / 2, 0]},
+        "bones": [{"name": "low", "pivot": [0, 0, 0], "cubes": layer(0, 0)},
+                  {"name": "high", "pivot": [0, 0, 0], "cubes": layer(CLOUD_GAP * 16, CLOUD_TEX)}]}]}
+
+
+def cloud_animation():
+    """Both layers drift a whole tile and loop, so the loop never shows; the
+    high wisps a little faster and on a slant."""
+    s = CLOUD_TILE * 16
+    return {"format_version": "1.8.0", "animations": {"animation.mazacraft.cloud_layer.drift": {
+        "loop": True, "animation_length": 1200,
+        "bones": {
+            "low": {"position": {"0": [0, 0, 0], "1200": [s, 0, 0]}},
+            "high": {"position": {"0": [0, 0, 0], "600": [s, 0, s / 2], "1200": [2 * s, 0, s]}},
+        }}}}
+
+
+def cloud_entity():
+    return {"format_version": "1.26.0", "minecraft:entity": {
+        "description": {"identifier": CLOUD_ID, "is_spawnable": False, "is_summonable": True},
+        "components": {
+            "minecraft:type_family": {"family": ["cloud_layer", "inanimate"]},
+            "minecraft:collision_box": {"width": 0.1, "height": 0.1},
+            "minecraft:physics": {"has_gravity": False, "has_collision": False},
+            "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": "no"}]},
+            "minecraft:health": {"value": 1, "max": 1},
+            "minecraft:knockback_resistance": {"value": 1},
+            "minecraft:fire_immune": {},
+        }}}
+
+
+def cloud_client_entity():
+    return {"format_version": "1.10.0", "minecraft:client_entity": {
+        "description": {
+            "identifier": CLOUD_ID,
+            "materials": {"default": "entity_alphablend"},
+            "textures": {"default": "textures/entity/mazacraft/cloud_layer"},
+            "geometry": {"default": "geometry.mazacraft.cloud_layer"},
+            "animations": {"drift": "animation.mazacraft.cloud_layer.drift"},
+            "scripts": {"animate": ["drift"]},
+            "render_controllers": ["controller.render.default"],
+        }}}
+
+
 def write_all(BP, RP, png):
     def dump(root, rel, obj):
         p = root / rel
@@ -890,6 +1036,11 @@ def write_all(BP, RP, png):
     dump(RP, "models/blocks/prototaxites_tip.geo.json", tip_geometry())
     dump(RP, "models/blocks/prototaxites_side.geo.json", side_geometry())
     dump(RP, "models/blocks/plant.geo.json", plant_geometry())
+    image("textures/entity/mazacraft/cloud_layer.png", clouds_png())
+    dump(RP, "models/entity/cloud_layer.geo.json", cloud_geometry())
+    dump(RP, "animations/cloud_layer.animation.json", cloud_animation())
+    dump(RP, "entity/cloud_layer.entity.json", cloud_client_entity())
+    dump(BP, "entities/cloud_layer.json", cloud_entity())
     dump(BP, "loot_tables/blocks/mazacraft/prototaxites.json", {"pools": [{"rolls": 1, "entries": [
         {"type": "item", "name": "mazacraft:prototaxites", "weight": 1}]}]})
 

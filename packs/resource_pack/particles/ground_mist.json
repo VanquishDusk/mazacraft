@@ -51,10 +51,10 @@
       },
       "minecraft:particle_appearance_tinting": {
         "color": [
-          0.98,
+          0.84,
           0.86,
-          0.82,
-          "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.34"
+          0.92,
+          "math.clamp(math.min(variable.particle_age, variable.particle_lifetime - variable.particle_age) * 0.3, 0, 1) * 0.42"
         ]
       },
       "minecraft:particle_appearance_lighting": {}

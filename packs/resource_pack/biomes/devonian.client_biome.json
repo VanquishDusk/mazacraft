@@ -6,7 +6,7 @@
     },
     "components": {
       "minecraft:sky_color": {
-        "sky_color": "#C99CB4"
+        "sky_color": "#7C6880"
       },
       "minecraft:fog_appearance": {
         "fog_identifier": "mazacraft:prehistoric_haze"
@@ -14,6 +14,12 @@
       "minecraft:water_appearance": {
         "surface_color": "#3E7A72",
         "surface_opacity": 0.75
+      },
+      "minecraft:grass_appearance": {
+        "color": "#6B7A48"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#5C6E42"
       },
       "minecraft:atmosphere_identifier": {
         "atmosphere_identifier": "mazacraft:prehistoric"

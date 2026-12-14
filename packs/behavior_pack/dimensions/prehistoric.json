@@ -10,6 +10,9 @@
       },
       "minecraft:default_biome": {
         "biome": "mazacraft:devonian"
+      },
+      "minecraft:clouds": {
+        "height": -512
       }
     }
   }

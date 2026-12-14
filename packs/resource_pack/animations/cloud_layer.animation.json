@@ -1,0 +1,44 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mazacraft.cloud_layer.drift": {
+      "loop": true,
+      "animation_length": 1200,
+      "bones": {
+        "low": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1200": [
+              2048,
+              0,
+              0
+            ]
+          }
+        },
+        "high": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "600": [
+              2048,
+              0,
+              1024.0
+            ],
+            "1200": [
+              4096,
+              0,
+              2048
+            ]
+          }
+        }
+      }
+    }
+  }
+}

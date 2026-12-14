@@ -7,14 +7,14 @@
     "color_grading": {
       "midtones": {
         "contrast": [
-          1.04,
-          1.04,
-          1.04
+          1.06,
+          1.06,
+          1.06
         ],
         "gain": [
-          1.0,
-          1.0,
-          1.0
+          0.84,
+          0.82,
+          0.86
         ],
         "gamma": [
           2.2,
@@ -27,14 +27,14 @@
           0.0
         ],
         "saturation": [
-          1.08,
-          1.06,
-          1.04
+          0.9,
+          0.9,
+          0.9
         ]
       },
       "temperature": {
         "enabled": true,
-        "temperature": 5200,
+        "temperature": 5800,
         "type": "color_temperature"
       }
     }
